@@ -4505,10 +4505,14 @@
 
       const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
       const card = cards[clamped];
-      const centeredLeft = card
-        ? Math.round(card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2)
-        : 0;
-      const targetLeft = Math.max(0, Math.min(maxScroll, centeredLeft));
+      const trackPadLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+      const desiredLeft =
+        clamped === cards.length - 1
+          ? maxScroll
+          : card
+            ? Math.round(card.offsetLeft - trackPadLeft)
+            : 0;
+      const targetLeft = Math.max(0, Math.min(maxScroll, desiredLeft));
 
       isProgrammaticScroll = true;
       if (programmaticTimer) clearTimeout(programmaticTimer);
@@ -4560,12 +4564,11 @@
             if (activeIdx !== cards.length - 1) setActiveDot(cards.length - 1);
             return;
           }
-          const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+          const trackPadLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
           let best = activeIdx;
           let bestDist = Infinity;
           cards.forEach((card, i) => {
-            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-            const dist = Math.abs(cardCenter - viewportCenter);
+            const dist = Math.abs(card.offsetLeft - trackPadLeft - track.scrollLeft);
             if (dist < bestDist) {
               bestDist = dist;
               best = i;
