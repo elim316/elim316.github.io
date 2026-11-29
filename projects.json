@@ -27,6 +27,7 @@
     "excludedRepos": [
       "elim316",
       "elim316.github.io",
+      "ntu-pathfinder-codelab",
       "resume-studio",
       "CSC2106-IoT",
       "WeatherPredictor",
@@ -106,22 +107,6 @@
       "repoLabel": "Repository",
       "secondaryRepoUrl": "https://elim316.github.io/algo-studio/",
       "secondaryRepoLabel": "Live App"
-    },
-    {
-      "id": "ntu-pathfinder-codelab",
-      "title": "NTU PathFinder Workshop Codelab",
-      "category": "agentic",
-      "categoryLabel": "Agentic & DevTools",
-      "year": "2026",
-      "summary": "Hands-on developer workshop codelab built for university students to create an interactive four-year degree and prerequisite skill tree planner powered by live module APIs, Model Context Protocol servers, and Google Cloud Run.",
-      "architecture": "Step-by-step guided engineering curriculum combining workspace agent rules, planning workflows, live module retrieval, interactive prerequisite graph rendering, and single-command serverless deployment to Google Cloud Run.",
-      "stack": [
-        "MCP Servers",
-        "Cloud Run",
-        "Gemini",
-        "Workshop Codelab"
-      ],
-      "repoUrl": "https://github.com/elim316/ntu-pathfinder-codelab"
     },
     {
       "id": "eduverse",
