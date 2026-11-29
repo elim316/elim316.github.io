@@ -803,7 +803,7 @@
     closerButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const pid = btn.getAttribute("data-closer-look-id");
-        if (pid) openCloserLookModal(pid);
+        if (pid) openCloserLookModal(pid, btn.closest(".project-card") || btn);
       });
     });
   }
@@ -2491,10 +2491,14 @@
   function initScrollReveal() {
     const items = document.querySelectorAll(".reveal-on-scroll");
     const stages = document.querySelectorAll(".scroll-stage");
+    const bezels = document.querySelectorAll(".repo-showcase.scroll-stage .hardware-bezel");
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (!("IntersectionObserver" in window)) {
       items.forEach((el) => el.classList.add("is-visible"));
       stages.forEach((el) => el.classList.add("is-inview"));
+      bezels.forEach((el) => el.classList.add("is-aperture-settled"));
       return;
     }
 
@@ -2513,6 +2517,41 @@
 
     items.forEach((el) => observer.observe(el));
     stages.forEach((el) => observer.observe(el));
+
+    // Signature Style 1: Click Path Reveal (outpacestudios.com) on below-the-fold stage bezels
+    if (!prefersReduced && bezels.length > 0) {
+      const revealBezel = (el) => {
+        el.classList.add("is-aperture-open");
+        window.setTimeout(() => {
+          el.classList.remove("is-aperture-pending", "is-aperture-open");
+          el.classList.add("is-aperture-settled");
+        }, 580);
+      };
+
+      const bezelObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              revealBezel(entry.target);
+              bezelObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      );
+
+      bezels.forEach((bezel) => {
+        const rect = bezel.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.92 && rect.bottom > 0) {
+          bezel.classList.add("is-aperture-settled");
+        } else {
+          bezel.classList.add("is-aperture-pending");
+          bezelObserver.observe(bezel);
+        }
+      });
+    } else {
+      bezels.forEach((el) => el.classList.add("is-aperture-settled"));
+    }
   }
 
   async function copyTextToClipboard(text) {
@@ -2887,16 +2926,56 @@
 
   /* Apple "Take a Closer Look" Full-Scale Architecture Sheet Modal */
   let closerLookIdx = 0;
+  let closerLookOriginEl = null;
+  let closerLookAnim = null;
+  let isClosingCloserLook = false;
   let stopSharedNarrationFn = null;
   let playProjectNarrationFn = null;
 
-  function openCloserLookModal(projectId) {
+  function isElementInViewport(el) {
+    if (!el || !el.isConnected) return false;
+    const rect = el.getBoundingClientRect();
+    return (
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.bottom > 0 &&
+      rect.top < window.innerHeight
+    );
+  }
+
+  function resolveCloserLookReturnTarget(projectId) {
+    if (projectId) {
+      const matchingBtn = document.querySelector(
+        `.closer-look-trigger-btn[data-closer-look-id="${CSS.escape(projectId)}"]`
+      );
+      const matchingCard = matchingBtn?.closest(".project-card") || matchingBtn;
+      if (isElementInViewport(matchingCard)) return matchingCard;
+    }
+    if (isElementInViewport(closerLookOriginEl)) return closerLookOriginEl;
+    return null;
+  }
+
+  function openCloserLookModal(projectId, triggerEl = null) {
     const backdrop = document.getElementById("closer-look-backdrop");
+    const sheet = backdrop?.querySelector(".closer-look-sheet");
+    const bodyEl = backdrop?.querySelector(".closer-look-body");
     if (!backdrop || PROJECTS.length === 0) return;
+
+    const wasAlreadyOpen = backdrop.classList.contains("is-open") && !isClosingCloserLook;
+    if (closerLookAnim) {
+      closerLookAnim.cancel();
+      closerLookAnim = null;
+    }
+    isClosingCloserLook = false;
+    backdrop.classList.remove("is-closing");
+    if (sheet) sheet.classList.remove("is-morphing");
 
     const foundIdx = PROJECTS.findIndex((p) => p.id === projectId);
     closerLookIdx = foundIdx >= 0 ? foundIdx : 0;
     const p = PROJECTS[closerLookIdx];
+    if (!wasAlreadyOpen) {
+      closerLookOriginEl = triggerEl || null;
+    }
 
     const eyebrowEl = document.getElementById("closer-look-eyebrow");
     const counterEl = document.getElementById("closer-look-counter");
@@ -2957,21 +3036,150 @@
     }
     if (copyLabelEl) copyLabelEl.textContent = "Copy Deep-Link";
 
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const shouldMorphOpen =
+      !wasAlreadyOpen &&
+      !prefersReduced &&
+      sheet &&
+      typeof sheet.animate === "function" &&
+      isElementInViewport(closerLookOriginEl);
+
+    if (shouldMorphOpen) {
+      sheet.classList.add("is-morphing");
+    }
+
     backdrop.classList.add("is-open");
     backdrop.setAttribute("aria-hidden", "false");
     try {
       history.replaceState(null, "", `#inspect-${p.id}`);
     } catch (_) {}
+
+    if (wasAlreadyOpen && bodyEl && !prefersReduced) {
+      bodyEl.classList.remove("is-swapping");
+      void bodyEl.offsetWidth;
+      bodyEl.classList.add("is-swapping");
+      return;
+    }
+
+    // Signature Style 2: Card-Origin Genie / FLIP Modal Morph (joshpuckett.me)
+    if (shouldMorphOpen) {
+      const from = closerLookOriginEl.getBoundingClientRect();
+      const to = sheet.getBoundingClientRect();
+      if (to.width > 0 && to.height > 0) {
+        const dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+        const dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+        const sx = Math.min(0.95, Math.max(0.28, from.width / to.width));
+        const sy = Math.min(0.95, Math.max(0.22, from.height / to.height));
+
+        const anim = sheet.animate(
+          [
+            {
+              transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
+              clipPath: "inset(0% 5% 0% 5% round 26px)",
+              opacity: 0.42,
+            },
+            {
+              transform: "translate(0px, 0px) scale(1, 1)",
+              clipPath: "inset(0% 0% 0% 0% round 26px)",
+              opacity: 1,
+            },
+          ],
+          {
+            duration: 300,
+            easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+            fill: "none",
+          }
+        );
+        closerLookAnim = anim;
+        let cleaned = false;
+        const cleanupOpenMorph = () => {
+          if (cleaned) return;
+          cleaned = true;
+          if (closerLookAnim === anim) closerLookAnim = null;
+          sheet.classList.remove("is-morphing");
+        };
+        anim.onfinish = cleanupOpenMorph;
+        anim.oncancel = cleanupOpenMorph;
+        window.setTimeout(cleanupOpenMorph, 420);
+      } else {
+        sheet.classList.remove("is-morphing");
+      }
+    }
   }
 
   function closeCloserLookModal() {
     const backdrop = document.getElementById("closer-look-backdrop");
-    if (!backdrop) return;
-    backdrop.classList.remove("is-open");
-    backdrop.setAttribute("aria-hidden", "true");
+    const sheet = backdrop?.querySelector(".closer-look-sheet");
+    if (!backdrop || !backdrop.classList.contains("is-open") || isClosingCloserLook) return;
+
     if (typeof stopSharedNarrationFn === "function") {
       stopSharedNarrationFn();
     }
+
+    const prefersReduced =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const activeProject = PROJECTS[closerLookIdx];
+    const returnEl = resolveCloserLookReturnTarget(activeProject?.id);
+
+    if (closerLookAnim) {
+      closerLookAnim.cancel();
+      closerLookAnim = null;
+    }
+
+    if (!prefersReduced && sheet && typeof sheet.animate === "function" && returnEl) {
+      const from = sheet.getBoundingClientRect();
+      const to = returnEl.getBoundingClientRect();
+      if (from.width > 0 && from.height > 0) {
+        isClosingCloserLook = true;
+        const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+        const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+        const sx = Math.min(0.95, Math.max(0.26, to.width / from.width));
+        const sy = Math.min(0.95, Math.max(0.2, to.height / from.height));
+
+        sheet.classList.add("is-morphing");
+        backdrop.classList.add("is-closing");
+        // Exit is ~25% faster than entrance (220ms out vs 300ms in)
+        const anim = sheet.animate(
+          [
+            {
+              transform: "translate(0px, 0px) scale(1, 1)",
+              clipPath: "inset(0% 0% 0% 0% round 26px)",
+              opacity: 1,
+            },
+            {
+              transform: `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
+              clipPath: "inset(0% 6% 0% 6% round 26px)",
+              opacity: 0,
+            },
+          ],
+          {
+            duration: 220,
+            easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+            fill: "forwards",
+          }
+        );
+        closerLookAnim = anim;
+        let closed = false;
+        const finalizeClose = () => {
+          if (closed) return;
+          closed = true;
+          isClosingCloserLook = false;
+          if (closerLookAnim === anim) closerLookAnim = null;
+          backdrop.classList.remove("is-open", "is-closing");
+          backdrop.setAttribute("aria-hidden", "true");
+          sheet.classList.remove("is-morphing");
+          anim.cancel();
+        };
+        anim.onfinish = finalizeClose;
+        window.setTimeout(finalizeClose, 340);
+        return;
+      }
+    }
+
+    backdrop.classList.remove("is-open", "is-closing");
+    backdrop.setAttribute("aria-hidden", "true");
+    if (sheet) sheet.classList.remove("is-morphing");
   }
 
   function initCloserLookModal() {
@@ -3902,7 +4110,7 @@
     if (inspectBtn) {
       inspectBtn.addEventListener("click", () => {
         const cfg = stageConfigs[activeStageIdx] || stageConfigs[0];
-        openCloserLookModal(cfg.projectId);
+        openCloserLookModal(cfg.projectId, inspectBtn);
       });
     }
 
@@ -4656,7 +4864,7 @@
       grid.querySelectorAll("[data-compare-inspect]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const pid = btn.getAttribute("data-compare-inspect");
-          if (pid) openCloserLookModal(pid);
+          if (pid) openCloserLookModal(pid, btn.closest(".compare-card") || btn);
         });
       });
 
