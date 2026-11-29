@@ -60,6 +60,35 @@
       repoUrl: "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
     },
     {
+      id: "algo-studio",
+      title: "Algo Studio",
+      category: "fullstack",
+      categoryLabel: "Full-Stack & DevTools",
+      year: "2026",
+      summary:
+        "Interactive 120-day software engineering interview coach shipped as an offline progressive web app and developer sidecar. Features 286 runnable problems, 596 hidden edge cases, a Python Tutor heap and AST visualiser, empirical Big-O plotting, and a Think-Aloud grader.",
+      architecture:
+        "Zero-backend browser workspace executing Python via Pyodide WebAssembly alongside a custom AST step tracer that renders stack frames, object graphs, and heap pointers live. Backed by a 60-test verification suite and synchronised offline storage.",
+      stack: ["JavaScript", "Pyodide WASM", "AST Visualiser", "Offline PWA"],
+      repoUrl: "https://github.com/elim316/algo-studio",
+      repoLabel: "Repository",
+      secondaryRepoUrl: "https://elim316.github.io/algo-studio/",
+      secondaryRepoLabel: "Live App",
+    },
+    {
+      id: "ntu-pathfinder-codelab",
+      title: "NTU PathFinder Workshop Codelab",
+      category: "agentic",
+      categoryLabel: "Agentic & DevTools",
+      year: "2026",
+      summary:
+        "Hands-on developer workshop codelab built for university students to create an interactive four-year degree and prerequisite skill tree planner powered by live module APIs, Model Context Protocol servers, and Google Cloud Run.",
+      architecture:
+        "Step-by-step guided engineering curriculum combining workspace agent rules, planning workflows, live module retrieval, interactive prerequisite graph rendering, and single-command serverless deployment to Google Cloud Run.",
+      stack: ["MCP Servers", "Cloud Run", "Gemini", "Workshop Codelab"],
+      repoUrl: "https://github.com/elim316/ntu-pathfinder-codelab",
+    },
+    {
       id: "eduverse",
       title: "EduVerse",
       category: "fullstack",
@@ -447,6 +476,60 @@
             </div>
           </div>
         `;
+      case "algo-studio":
+        return `
+          <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
+            <rect x="14" y="10" width="90" height="76" rx="7" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+            <text x="59" y="25" text-anchor="middle" class="visual-badge">STACK</text>
+            <rect x="22" y="33" width="74" height="18" rx="4" fill="var(--bg-subtle)" />
+            <text x="59" y="45" text-anchor="middle" class="deck-svg-label">p -&gt; 0x1A</text>
+            <rect x="22" y="57" width="74" height="18" rx="4" fill="var(--accent-subtle)" />
+            <text x="59" y="69" text-anchor="middle" class="visual-badge">286 Probs</text>
+
+            <path class="trace-edge" d="M 104 42 C 118 42, 120 30, 132 30" />
+            <path class="trace-packet" d="M 104 42 C 118 42, 120 30, 132 30" />
+            <path class="trace-edge" d="M 178 30 L 198 30" />
+            <rect x="132" y="14" width="46" height="32" rx="6" class="trace-node node-accent" />
+            <text x="155" y="33" text-anchor="middle" class="visual-badge">0x1A</text>
+            <rect x="198" y="14" width="38" height="32" rx="6" class="trace-node" />
+            <text x="217" y="33" text-anchor="middle" class="visual-label">0x2B</text>
+
+            <rect x="132" y="56" width="174" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.2" />
+            <path d="M 142 80 Q 196 76, 246 65 T 296 60" fill="none" stroke="var(--accent)" stroke-width="2" />
+            <text x="219" y="79" text-anchor="middle" class="deck-svg-label">Empirical O(n log n) Plotter</text>
+          </svg>
+          <div class="sandbox-bar">
+            <span class="sandbox-readout">596 edge cases, Python Tutor AST &amp; Big-O</span>
+            <span class="visual-badge">Live PWA</span>
+          </div>
+        `;
+      case "ntu-pathfinder-codelab":
+        return `
+          <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
+            <path class="trace-edge" d="M 74 30 L 116 30" />
+            <path class="trace-edge" d="M 74 66 L 116 48" />
+            <path class="trace-edge" d="M 186 38 L 228 48" />
+            <path class="trace-packet" d="M 74 30 L 116 30" />
+            <path class="trace-packet" d="M 186 38 L 228 48" />
+
+            <rect x="14" y="14" width="60" height="30" rx="6" class="trace-node node-accent" />
+            <text x="44" y="32" text-anchor="middle" class="visual-badge">Y1 CORE</text>
+            <rect x="14" y="52" width="60" height="30" rx="6" class="trace-node" />
+            <text x="44" y="70" text-anchor="middle" class="visual-label">MCP API</text>
+
+            <rect x="116" y="18" width="70" height="44" rx="7" class="trace-node node-accent" />
+            <text x="151" y="37" text-anchor="middle" class="visual-badge">SKILL TREE</text>
+            <text x="151" y="51" text-anchor="middle" class="deck-svg-label">4-Year DAG</text>
+
+            <rect x="228" y="24" width="78" height="48" rx="8" class="trace-node node-accent" />
+            <text x="267" y="45" text-anchor="middle" class="visual-badge">CLOUD RUN</text>
+            <text x="267" y="60" text-anchor="middle" class="deck-svg-label">1-Cmd Deploy</text>
+          </svg>
+          <div class="sandbox-bar">
+            <span class="sandbox-readout">Interactive prerequisite graph &amp; Cloud Run lab</span>
+            <span class="visual-badge">NTU Workshop</span>
+          </div>
+        `;
       case "eduverse":
         return `
           <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
@@ -830,10 +913,10 @@
         readout: "Tab 01 / 04",
         nextTabLabel: "Next tab: Grab \u2192",
         story:
-          "Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead for buildathons training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
+          "Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing Gemini for Science (3D protein structure visualisers powered by scientific models such as AlphaFold) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
         tags: [
           "Antigravity Tracer (1st Place)",
-          "36 / 36 Dossier Eval Checks",
+          "Gemini for Science (3D AlphaFold)",
           "4,000+ Engineers Trained",
         ],
       },
@@ -2141,7 +2224,7 @@
     if (!config.autoDiscoverNewGithubRepos || !config.githubUsername) return;
 
     try {
-      const cacheKey = `gh_repos_v5_${config.githubUsername}`;
+      const cacheKey = `gh_repos_v6_${config.githubUsername}`;
       let repos = null;
       const cachedRaw = sessionStorage.getItem(cacheKey);
       if (cachedRaw) {
@@ -2669,60 +2752,12 @@
     if (label) {
       label.textContent = clean === "dark" ? "Light" : "Dark";
     }
-    if (typeof window.__refreshPortfolioHeroParticles === "function") {
-      window.__refreshPortfolioHeroParticles();
-    }
     syncSandboxIframesTheme(clean);
   }
 
-  function toggleTheme(event) {
+  function toggleTheme() {
     const cur = document.documentElement.getAttribute("data-theme");
-    const next = cur === "dark" ? "light" : "dark";
-    const prefersReduced =
-      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    // Circular View Transitions Theme Ripple originating from #theme-toggle-btn
-    if (!prefersReduced && typeof document.startViewTransition === "function") {
-      const btn = document.getElementById("theme-toggle-btn");
-      let x = window.innerWidth - 64;
-      let y = 22;
-      if (event && typeof event.clientX === "number" && event.clientX > 0) {
-        x = event.clientX;
-        y = event.clientY;
-      } else if (btn) {
-        const rect = btn.getBoundingClientRect();
-        x = rect.left + rect.width / 2;
-        y = rect.top + rect.height / 2;
-      }
-      const endRadius = Math.hypot(
-        Math.max(x, window.innerWidth - x),
-        Math.max(y, window.innerHeight - y)
-      );
-
-      const transition = document.startViewTransition(() => {
-        applyTheme(next);
-      });
-      transition.ready
-        .then(() => {
-          document.documentElement.animate(
-            {
-              clipPath: [
-                `circle(0px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
-                `circle(${endRadius.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)`,
-              ],
-            },
-            {
-              duration: 480,
-              easing: "cubic-bezier(0.23, 1, 0.32, 1)",
-              pseudoElement: "::view-transition-new(root)",
-            }
-          );
-        })
-        .catch(() => {});
-      return;
-    }
-
-    applyTheme(next);
+    applyTheme(cur === "dark" ? "light" : "dark");
   }
 
   function initTheme() {
@@ -4507,10 +4542,11 @@
       setActiveDot(clamped);
 
       const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
-      const targetLeft =
-        cards.length > 1
-          ? Math.round((clamped / (cards.length - 1)) * maxScroll)
-          : 0;
+      const card = cards[clamped];
+      const centeredLeft = card
+        ? Math.round(card.offsetLeft - (track.clientWidth - card.offsetWidth) / 2)
+        : 0;
+      const targetLeft = Math.max(0, Math.min(maxScroll, centeredLeft));
 
       isProgrammaticScroll = true;
       if (programmaticTimer) clearTimeout(programmaticTimer);
@@ -4554,11 +4590,25 @@
           scrollTicking = false;
           if (isProgrammaticScroll) return;
           const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-          const ratio = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
-          const best = Math.min(
-            cards.length - 1,
-            Math.max(0, Math.round(ratio * (cards.length - 1)))
-          );
+          if (track.scrollLeft <= 12) {
+            if (activeIdx !== 0) setActiveDot(0);
+            return;
+          }
+          if (track.scrollLeft >= maxScroll - 12) {
+            if (activeIdx !== cards.length - 1) setActiveDot(cards.length - 1);
+            return;
+          }
+          const viewportCenter = track.scrollLeft + track.clientWidth / 2;
+          let best = activeIdx;
+          let bestDist = Infinity;
+          cards.forEach((card, i) => {
+            const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+            const dist = Math.abs(cardCenter - viewportCenter);
+            if (dist < bestDist) {
+              bestDist = dist;
+              best = i;
+            }
+          });
           if (best !== activeIdx) {
             setActiveDot(best);
           }
@@ -4571,6 +4621,18 @@
       card.addEventListener("click", () => {
         const targetSel = card.getAttribute("data-highlight-target");
         if (!targetSel) return;
+        if (targetSel.startsWith("#inspect-")) {
+          const pid = targetSel.replace("#inspect-", "");
+          openCloserLookModal(pid, card);
+          return;
+        }
+        if (targetSel.startsWith("#about-")) {
+          const chap = targetSel.replace("#about-", "");
+          const tabBtn = document.querySelector(`[data-about-tab="${chap}"]`);
+          if (tabBtn) tabBtn.click();
+          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+          return;
+        }
         const targetEl = document.querySelector(targetSel);
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: "smooth" });
@@ -4669,278 +4731,7 @@
     );
   }
 
-  /* 2B. Alcove-Inspired Light Mode Ambient Hero Particle Canvas (#about) */
-  function initAlcoveHeroParticles() {
-    const heroEl = document.getElementById("about");
-    const canvas = document.getElementById("hero-particle-canvas");
-    if (!heroEl || !canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let particles = [];
-    let rafId = 0;
-    let isHeroVisible = true;
-    let pointerX = -9999;
-    let pointerY = -9999;
-    let targetParallaxX = 0;
-    let targetParallaxY = 0;
-    let currentParallaxX = 0;
-    let currentParallaxY = 0;
-
-    const LIGHT_PALETTE = [
-      { r: 0, g: 113, b: 227, weight: 0.34 },   // Apple Sapphire
-      { r: 2, g: 132, b: 199, weight: 0.24 },   // Cerulean
-      { r: 56, g: 189, b: 248, weight: 0.18 },  // Sky Cyan
-      { r: 71, g: 85, b: 105, weight: 0.14 },   // Crisp Slate
-      { r: 217, g: 119, b: 6, weight: 0.10 },   // Warm Amber Mote
-    ];
-
-    const DARK_PALETTE = [
-      { r: 226, g: 232, b: 240, weight: 0.34 },
-      { r: 147, g: 197, b: 253, weight: 0.28 },
-      { r: 56, g: 189, b: 248, weight: 0.20 },
-      { r: 148, g: 163, b: 184, weight: 0.10 },
-      { r: 251, g: 191, b: 36, weight: 0.08 },
-    ];
-
-    function pickColour(palette) {
-      const roll = Math.random();
-      let acc = 0;
-      for (let i = 0; i < palette.length; i++) {
-        acc += palette[i].weight;
-        if (roll <= acc) return palette[i];
-      }
-      return palette[0];
-    }
-
-    function activePalette() {
-      return document.documentElement.getAttribute("data-theme") === "dark"
-        ? DARK_PALETTE
-        : LIGHT_PALETTE;
-    }
-
-    function createParticle(palette) {
-      const layerRoll = Math.random();
-      const plane = layerRoll < 0.58 ? 0 : layerRoll < 0.88 ? 1 : 2;
-      const col = pickColour(palette);
-      const radius =
-        plane === 0
-          ? 0.75 + Math.random() * 0.65
-          : plane === 1
-          ? 1.35 + Math.random() * 0.85
-          : 2.1 + Math.random() * 1.15;
-      const baseAlpha =
-        plane === 0
-          ? 0.16 + Math.random() * 0.16
-          : plane === 1
-          ? 0.24 + Math.random() * 0.22
-          : 0.34 + Math.random() * 0.24;
-      const depth = plane === 0 ? 0.35 : plane === 1 ? 0.75 : 1.25;
-
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.14 * depth,
-        vy: -(0.06 + Math.random() * 0.16) * depth,
-        dx: 0,
-        dy: 0,
-        radius,
-        baseAlpha,
-        twinkleSpeed: 0.008 + Math.random() * 0.016,
-        twinklePhase: Math.random() * Math.PI * 2,
-        swayAmp: 0.12 + Math.random() * 0.26,
-        swayFreq: 0.004 + Math.random() * 0.008,
-        plane,
-        depth,
-        r: col.r,
-        g: col.g,
-        b: col.b,
-      };
-    }
-
-    function seedParticles() {
-      if (!width || !height) return;
-      const palette = activePalette();
-      const targetCount = Math.max(60, Math.min(135, Math.round((width * height) / 6200)));
-      particles = [];
-      for (let i = 0; i < targetCount; i++) {
-        particles.push(createParticle(palette));
-      }
-    }
-
-    window.__refreshPortfolioHeroParticles = function () {
-      const palette = activePalette();
-      for (let i = 0; i < particles.length; i++) {
-        const col = pickColour(palette);
-        particles[i].r = col.r;
-        particles[i].g = col.g;
-        particles[i].b = col.b;
-      }
-      if (reducedMotionQuery.matches) drawFrame(0);
-    };
-
-    function resizeCanvas() {
-      const rect = heroEl.getBoundingClientRect();
-      width = Math.max(1, Math.round(rect.width));
-      height = Math.max(1, Math.round(rect.height));
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      seedParticles();
-      if (reducedMotionQuery.matches) drawFrame(0);
-    }
-
-    function drawFrame(tick) {
-      ctx.clearRect(0, 0, width, height);
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const alphaBoost = isDark ? 1.15 : 1.0;
-
-      currentParallaxX += (targetParallaxX - currentParallaxX) * 0.06;
-      currentParallaxY += (targetParallaxY - currentParallaxY) * 0.06;
-
-      const centerX = width * 0.5;
-      const centerY = Math.min(height * 0.24, 210);
-      const safeRx = Math.min(width * 0.28, 300);
-      const safeRy = 115;
-
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i];
-
-        if (!reducedMotionQuery.matches) {
-          p.twinklePhase += p.twinkleSpeed;
-          p.x += p.vx + Math.sin(tick * p.swayFreq + p.twinklePhase) * p.swayAmp * 0.15;
-          p.y += p.vy;
-
-          const relX = p.x + p.dx - pointerX;
-          const relY = p.y + p.dy - pointerY;
-          const distSq = relX * relX + relY * relY;
-          const radiusLimit = 130;
-          if (distSq < radiusLimit * radiusLimit && distSq > 1) {
-            const dist = Math.sqrt(distSq);
-            const force = (1 - dist / radiusLimit) * 0.55 * p.depth;
-            p.dx += (relX / dist) * force;
-            p.dy += (relY / dist) * force;
-          }
-          p.dx *= 0.92;
-          p.dy *= 0.92;
-
-          if (p.y < -16) {
-            p.y = height + 14;
-            p.x = Math.random() * width;
-          } else if (p.y > height + 16) {
-            p.y = -14;
-          }
-          if (p.x < -16) p.x = width + 14;
-          if (p.x > width + 16) p.x = -14;
-        }
-
-        const drawX = p.x + p.dx + currentParallaxX * p.depth;
-        const drawY = p.y + p.dy + currentParallaxY * p.depth;
-
-        const normDx = (drawX - centerX) / safeRx;
-        const normDy = (drawY - centerY) / safeRy;
-        const centerDistSq = normDx * normDx + normDy * normDy;
-        const textGuard = centerDistSq < 1 ? 0.36 + 0.64 * centerDistSq : 1;
-
-        const twinkle = 0.72 + 0.28 * Math.sin(p.twinklePhase);
-        const alpha = Math.min(0.85, p.baseAlpha * twinkle * alphaBoost * textGuard);
-
-        if (p.plane === 2) {
-          const glowRadius = p.radius * 3.6;
-          const grad = ctx.createRadialGradient(drawX, drawY, 0, drawX, drawY, glowRadius);
-          grad.addColorStop(0, `rgba(${p.r},${p.g},${p.b},${(alpha * 0.52).toFixed(3)})`);
-          grad.addColorStop(0.45, `rgba(${p.r},${p.g},${p.b},${(alpha * 0.16).toFixed(3)})`);
-          grad.addColorStop(1, `rgba(${p.r},${p.g},${p.b},0)`);
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(drawX, drawY, glowRadius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${alpha.toFixed(3)})`;
-        ctx.beginPath();
-        ctx.arc(drawX, drawY, p.radius, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-
-    let tickCount = 0;
-    function step() {
-      if (!isHeroVisible || document.hidden || reducedMotionQuery.matches) {
-        rafId = 0;
-        return;
-      }
-      tickCount += 1;
-      drawFrame(tickCount);
-      rafId = requestAnimationFrame(step);
-    }
-
-    function startLoop() {
-      if (!rafId && isHeroVisible && !document.hidden && !reducedMotionQuery.matches) {
-        rafId = requestAnimationFrame(step);
-      }
-    }
-
-    heroEl.addEventListener(
-      "pointermove",
-      (e) => {
-        const rect = heroEl.getBoundingClientRect();
-        pointerX = e.clientX - rect.left;
-        pointerY = e.clientY - rect.top;
-        const normX = pointerX / Math.max(1, width) - 0.5;
-        const normY = pointerY / Math.max(1, height) - 0.5;
-        targetParallaxX = -normX * 14;
-        targetParallaxY = -normY * 10;
-      },
-      { passive: true }
-    );
-
-    heroEl.addEventListener("pointerleave", () => {
-      pointerX = -9999;
-      pointerY = -9999;
-      targetParallaxX = 0;
-      targetParallaxY = 0;
-    });
-
-    window.addEventListener("resize", resizeCanvas, { passive: true });
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-      } else {
-        startLoop();
-      }
-    });
-
-    if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            isHeroVisible = entry.isIntersecting;
-            if (isHeroVisible) {
-              startLoop();
-            } else if (rafId) {
-              cancelAnimationFrame(rafId);
-              rafId = 0;
-            }
-          });
-        },
-        { threshold: 0.02 }
-      );
-      io.observe(heroEl);
-    }
-
-    resizeCanvas();
-    drawFrame(0);
-    startLoop();
-  }
-
-  /* 2C. Scoped Object Click Momentum (jhey.dev) on #stack chips and #leadership-strip */
+  /* 2B. Scoped Object Click Momentum (jhey.dev) on #stack chips and #leadership-strip */
   function initChipClickMomentum() {
     if (
       window.matchMedia &&
@@ -5430,7 +5221,6 @@
     initBentoSpecsAndSkillFilters();
     initAppleHighlightsCarousel();
     initSlidingSegmentedControls();
-    initAlcoveHeroParticles();
     initChipClickMomentum();
     initHardwareXraySpecs();
     initScrollCountUpAndBars();
