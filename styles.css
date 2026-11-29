@@ -5026,8 +5026,8 @@ select:focus-visible,
 
 @keyframes stageApertureHeroIn {
   0% {
-    clip-path: inset(6% 4% 6% 4% round 28px);
-    transform: translateY(10px) scale(0.988);
+    clip-path: inset(9% 5.5% 9% 5.5% round 28px);
+    transform: translateY(14px) scale(0.982);
   }
   100% {
     clip-path: inset(0% 0% 0% 0% round 28px);
@@ -5036,17 +5036,17 @@ select:focus-visible,
 }
 
 #about .hardware-bezel {
-  animation: stageApertureHeroIn 560ms var(--ease-out) 220ms both;
+  animation: stageApertureHeroIn 620ms var(--ease-out) 200ms both;
 }
 
 .repo-showcase.scroll-stage .hardware-bezel.is-aperture-pending {
-  clip-path: inset(7% 4.5% 7% 4.5% round 28px);
+  clip-path: inset(11% 6.5% 11% 6.5% round 28px);
   opacity: 0;
-  transform: translateY(14px) scale(0.985);
+  transform: translateY(18px) scale(0.98);
   transition:
-    clip-path 540ms var(--ease-out),
-    opacity 360ms var(--ease-out),
-    transform 540ms var(--ease-out),
+    clip-path 620ms var(--ease-out),
+    opacity 380ms var(--ease-out),
+    transform 620ms var(--ease-out),
     border-color 240ms var(--ease-smooth),
     box-shadow 280ms var(--ease-smooth);
 }
@@ -5169,12 +5169,171 @@ select:focus-visible,
   transform: translateY(-3px);
 }
 
+/* ==========================================================================
+   All-5 Visual & Motion Upgrades (?v=20261129b)
+   1. Alcove Light Mode Hero Ambient Particle Canvas (#about)
+   2. Gliding Pill Indicators (#nav-dock + all 4 .browser-tab-strip bars)
+   3. Circular View Transitions Theme Ripple (Dark / Light)
+   4. Gentle 3D Perspective Focus (#highlights-track) + Skill Chip Momentum
+   ========================================================================== */
+
+/* 1. Alcove-Inspired Light Mode Hero Particle Field */
+#about .hero-visual-stage {
+  position: relative;
+  z-index: 3;
+}
+
+.hero-alcove-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(48% 36% at 50% 16%, rgba(56, 189, 248, 0.14) 0%, rgba(0, 113, 227, 0.06) 52%, transparent 100%),
+    radial-gradient(34% 28% at 76% 42%, rgba(245, 158, 11, 0.06) 0%, transparent 72%),
+    radial-gradient(36% 30% at 24% 40%, rgba(2, 132, 199, 0.08) 0%, transparent 72%);
+}
+
+html[data-theme="dark"] .hero-alcove-glow {
+  background:
+    radial-gradient(48% 38% at 50% 18%, rgba(56, 189, 248, 0.16) 0%, rgba(0, 113, 227, 0.08) 54%, transparent 100%),
+    radial-gradient(34% 28% at 76% 44%, rgba(245, 158, 11, 0.08) 0%, transparent 72%);
+}
+
+.hero-alcove-particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: block;
+  -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.85) 66%, rgba(0, 0, 0, 0.08) 100%);
+  mask-image: radial-gradient(ellipse 92% 86% at 50% 42%, rgba(0, 0, 0, 1) 20%, rgba(0, 0, 0, 0.85) 66%, rgba(0, 0, 0, 0.08) 100%);
+}
+
+/* 2. Gliding Pill Indicators on #nav-dock and .browser-tab-strip */
+.nav-links.has-nav-glide {
+  position: relative;
+  gap: 6px;
+  padding: 3px;
+}
+
+.nav-links.has-nav-glide .nav-link {
+  position: relative;
+  z-index: 1;
+  padding: 4px 11px;
+  border-radius: 999px;
+}
+
+.nav-glide-pill {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  height: calc(100% - 6px);
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.065);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 240ms var(--ease-in-out),
+    width 240ms var(--ease-in-out),
+    opacity 180ms var(--ease-out);
+}
+
+html[data-theme="dark"] .nav-glide-pill {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.nav-links.has-nav-glide.nav-glide-ready .nav-glide-pill {
+  opacity: 1;
+}
+
+.browser-tab-strip.has-tab-glide {
+  position: relative;
+}
+
+.tab-glide-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  border-radius: 999px;
+  background: var(--apple-blue);
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 240ms var(--ease-in-out),
+    width 240ms var(--ease-in-out),
+    opacity 180ms var(--ease-out);
+}
+
+.browser-tab-strip.has-tab-glide.tab-glide-ready .tab-glide-bar {
+  opacity: 1;
+}
+
+/* 3. Circular View Transitions Theme Ripple (Dark / Light) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 4. Gentle 3D Perspective Focus on #highlights-track */
+.highlights-carousel-shell {
+  perspective: 1200px;
+}
+
+.highlight-card {
+  transition:
+    transform 340ms var(--ease-out),
+    opacity 300ms var(--ease-out),
+    box-shadow 320ms var(--ease-smooth),
+    border-color 240ms var(--ease-smooth);
+}
+
+.highlight-card.is-focused {
+  opacity: 1;
+  transform: scale(1) rotateY(0deg);
+}
+
+.highlight-card.is-receded-left {
+  opacity: 0.78;
+  transform: scale(0.96) rotateY(3.5deg);
+}
+
+.highlight-card.is-receded-right {
+  opacity: 0.78;
+  transform: scale(0.96) rotateY(-3.5deg);
+}
+
+.highlight-card:hover {
+  opacity: 1;
+  transform: translateY(-4px) scale(1) rotateY(0deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   #about .hardware-bezel,
   .repo-showcase.scroll-stage .hardware-bezel.is-aperture-pending,
   .repo-showcase.scroll-stage .hardware-bezel.is-aperture-open,
   .apple-bento-specs.reveal-on-scroll .bento-spec-tile,
-  .apple-bento-specs.reveal-on-scroll .bento-spec-tile .bento-delta-pill {
+  .apple-bento-specs.reveal-on-scroll .bento-spec-tile .bento-delta-pill,
+  .highlight-card.is-receded-left,
+  .highlight-card.is-receded-right {
     animation: none !important;
     clip-path: none !important;
     opacity: 1 !important;
