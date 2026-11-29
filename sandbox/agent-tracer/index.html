@@ -68,7 +68,7 @@
         padding: 3px 10px;
         border-radius: 999px;
         cursor: pointer;
-        transition: all 0.16s ease;
+        transition: background-color 0.16s cubic-bezier(0.23, 1, 0.32, 1), color 0.16s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.16s cubic-bezier(0.23, 1, 0.32, 1), transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
       }
       html[data-theme="dark"] .sandbox-sc-btn {
         background: #1e2230;
@@ -116,7 +116,7 @@
         padding: 2.5px 9px;
         border-radius: 999px;
         cursor: pointer;
-        transition: all 0.15s ease;
+        transition: background-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), color 0.15s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.15s cubic-bezier(0.23, 1, 0.32, 1), transform 0.15s cubic-bezier(0.23, 1, 0.32, 1);
       }
       .sandbox-tour-btn:hover {
         background: #0066cc;
@@ -284,7 +284,7 @@
         border-radius: 999px;
         white-space: nowrap;
         cursor: pointer;
-        transition: all 0.14s ease;
+        transition: background-color 0.14s cubic-bezier(0.23, 1, 0.32, 1), color 0.14s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.14s cubic-bezier(0.23, 1, 0.32, 1), transform 0.14s cubic-bezier(0.23, 1, 0.32, 1);
       }
       .coach-nav-btn:hover {
         border-color: #0066cc;
@@ -484,10 +484,39 @@
         #btnNextIssue.has-issues { border-color: #D93025; color: #D93025; background: rgba(217,48,37,0.06); }
         #btnNextIssue.has-issues:hover { background: rgba(217,48,37,0.12); }
         #btnNextIssue:disabled { opacity: 0.45; cursor: default; }
-        #btnUpdate { display: none; background: #1e8e3e; color: #fff; border: 1px solid #1e8e3e; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+        #btnUpdate { display: none; background: #1e8e3e; color: #fff; border: 1px solid #1e8e3e; border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; cursor: pointer; white-space: nowrap; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
         #btnUpdate:hover:not(:disabled) { background: #137333; color: #fff; }
+        #btnUpdate:active:not(:disabled) { transform: scale(0.97); }
+        #btnUpdate.update-blocked { background: #fef7e0; border-color: #f9ab00; color: #b06000; }
+        #btnUpdate.update-blocked:hover:not(:disabled) { background: #feefc3; color: #8c4a00; }
         html[data-theme="dark"] #btnUpdate { background: #81c995; border-color: #81c995; color: #0d652d; }
         html[data-theme="dark"] #btnUpdate:hover:not(:disabled) { background: #a8dab5; color: #0d652d; }
+        html[data-theme="dark"] #btnUpdate.update-blocked { background: rgba(249, 171, 0, 0.16); border-color: rgba(253, 214, 99, 0.45); color: #fdd663; }
+        html[data-theme="dark"] #btnUpdate.update-blocked:hover:not(:disabled) { background: rgba(249, 171, 0, 0.25); color: #feefc3; }
+        .update-popover { position: fixed; top: 44px; right: 8px; width: 300px; max-width: calc(100vw - 16px); background: var(--card, #ffffff); border: 1px solid var(--border, #cbd5e1); border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.20); z-index: 9999; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box; font-size: 12px; color: var(--foreground, #1e293b); transform-origin: top right; transition: opacity 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+        html[data-theme="dark"] .update-popover { background: #0f172a; border-color: #334155; box-shadow: 0 14px 36px rgba(0,0,0,0.65); color: #e2e8f0; }
+        .update-popover.hidden { display: none !important; }
+        .update-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        .update-pop-title { font-size: 12.5px; font-weight: 700; color: var(--foreground, #1e293b); font-variant-numeric: tabular-nums; }
+        .update-pop-close { border: none; background: transparent; color: var(--muted-foreground, #64748b); cursor: pointer; font-size: 14px; line-height: 1; padding: 2px 5px; border-radius: 4px; }
+        .update-pop-close:hover { background: rgba(148,163,184,0.16); color: var(--foreground, #1e293b); }
+        .update-pop-msg { font-size: 11.5px; line-height: 1.45; color: var(--muted-foreground, #475569); }
+        html[data-theme="dark"] .update-pop-msg { color: #cbd5e1; }
+        .update-pop-commits { margin: 0; padding: 6px 8px; list-style: none; background: var(--secondary, #f8fafc); border: 1px solid var(--border, #e2e8f0); border-radius: 6px; display: flex; flex-direction: column; gap: 3px; max-height: 92px; overflow-y: auto; }
+        html[data-theme="dark"] .update-pop-commits { background: #1e293b; border-color: #334155; }
+        .update-pop-commits li { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.35; color: var(--foreground, #334155); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        html[data-theme="dark"] .update-pop-commits li { color: #e2e8f0; }
+        .update-pop-cmd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; line-height: 1.35; padding: 6px 8px; border-radius: 6px; background: var(--secondary, #f1f5f9); border: 1px solid var(--border, #cbd5e1); color: var(--foreground, #0f172a); word-break: break-all; user-select: all; }
+        html[data-theme="dark"] .update-pop-cmd { background: #020617; border-color: #334155; color: #e2e8f0; }
+        .update-pop-actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 2px; }
+        .update-pop-btn { border: 1px solid var(--border, #cbd5e1); background: var(--card, #ffffff); color: var(--foreground, #1e293b); border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer; transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .update-pop-btn:hover:not(:disabled) { background: var(--secondary, #f1f5f9); }
+        .update-pop-btn:active:not(:disabled) { transform: scale(0.97); }
+        .update-pop-btn.primary { background: #1e8e3e; border-color: #1e8e3e; color: #fff; }
+        .update-pop-btn.primary:hover:not(:disabled) { background: #137333; }
+        html[data-theme="dark"] .update-pop-btn { background: #1e293b; border-color: #334155; color: #e2e8f0; }
+        html[data-theme="dark"] .update-pop-btn:hover:not(:disabled) { background: #334155; }
+        html[data-theme="dark"] .update-pop-btn.primary { background: #81c995; border-color: #81c995; color: #0d652d; }
         
         #graph-container { position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 1; }
 
@@ -531,6 +560,177 @@
         body.topology-mode .swimlanes-bg,
         body.topology-mode .swimlanes-labels,
         body.topology-mode #graph-container { visibility: hidden; pointer-events: none; }
+
+        /* References & Provenance Verification View */
+        #references-wrapper {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0; z-index: 4;
+            display: none; flex-direction: column;
+            background: var(--background, #f8fafc); color: var(--foreground, #0f172a);
+            overflow: hidden; box-sizing: border-box;
+        }
+        html[data-theme="dark"] #references-wrapper {
+            background: #0d1117; color: #e2e8f0;
+        }
+        body.references-mode #references-wrapper { display: flex; }
+        body.references-mode .swimlanes-bg,
+        body.references-mode .swimlanes-labels,
+        body.references-mode #graph-container,
+        body.references-mode #topology-wrapper { visibility: hidden; pointer-events: none; }
+        .refs-toolbar {
+            flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;
+            padding: 10px 14px; background: var(--card, #ffffff);
+            border-bottom: 1px solid var(--border, #e2e8f0);
+        }
+        html[data-theme="dark"] .refs-toolbar { background: #161b22; border-color: #30363d; }
+        .refs-summary-row {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+        }
+        .refs-kpi-strip { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .refs-kpi-chip {
+            display: inline-flex; align-items: center; gap: 5px;
+            padding: 4px 9px; border-radius: 6px; font-size: 11.5px; font-weight: 600;
+            border: 1px solid var(--border, #cbd5e1); background: var(--secondary, #f1f5f9);
+            color: var(--muted-foreground, #475569); cursor: pointer; font-variant-numeric: tabular-nums;
+            transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .refs-kpi-chip:hover { color: var(--foreground, #0f172a); border-color: #94a3b8; }
+        .refs-kpi-chip:active { transform: scale(0.97); }
+        .refs-kpi-chip.active { background: var(--primary, #1a73e8); border-color: var(--primary, #1a73e8); color: #ffffff; }
+        html[data-theme="dark"] .refs-kpi-chip { background: #1c222b; border-color: #30363d; color: #94a3b8; }
+        html[data-theme="dark"] .refs-kpi-chip:hover { color: #e2e8f0; border-color: #484f58; }
+        html[data-theme="dark"] .refs-kpi-chip.active { background: #2563eb; border-color: #3b82f6; color: #ffffff; }
+        .refs-kpi-chip.verified:not(.active) { border-color: rgba(16, 185, 129, 0.45); color: #047857; background: rgba(16, 185, 129, 0.08); }
+        html[data-theme="dark"] .refs-kpi-chip.verified:not(.active) { color: #34d399; background: rgba(16, 185, 129, 0.14); }
+        .refs-kpi-chip.unverified:not(.active) { border-color: rgba(245, 158, 11, 0.5); color: #b45309; background: rgba(245, 158, 11, 0.10); }
+        html[data-theme="dark"] .refs-kpi-chip.unverified:not(.active) { color: #fbbf24; background: rgba(245, 158, 11, 0.16); }
+        .refs-kpi-num { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .refs-controls-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .refs-filter-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+        .refs-cat-pills { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .refs-cat-pill {
+            border: 1px solid transparent; background: transparent; color: var(--muted-foreground, #64748b);
+            padding: 3px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+            font-variant-numeric: tabular-nums; white-space: nowrap;
+            transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .refs-cat-pill:hover { background: var(--secondary, #f1f5f9); color: var(--foreground, #0f172a); }
+        .refs-cat-pill:active { transform: scale(0.97); }
+        .refs-cat-pill.active { background: var(--secondary, #e2e8f0); border-color: var(--border, #cbd5e1); color: var(--foreground, #0f172a); }
+        html[data-theme="dark"] .refs-cat-pill:hover { background: #1c222b; color: #e2e8f0; }
+        html[data-theme="dark"] .refs-cat-pill.active { background: #21262d; border-color: #3b434d; color: #f8fafc; }
+        .refs-search-input {
+            flex: 1 1 180px; max-width: 280px; min-width: 140px;
+            padding: 5px 9px; border-radius: 6px; border: 1px solid var(--border, #cbd5e1);
+            background: var(--background, #f8fafc); color: var(--foreground, #0f172a);
+            font-size: 11.5px; font-family: inherit; outline: none; box-sizing: border-box;
+        }
+        .refs-search-input:focus { border-color: var(--primary, #1a73e8); background: var(--card, #ffffff); }
+        html[data-theme="dark"] .refs-search-input { background: #0d1117; border-color: #30363d; color: #e2e8f0; }
+        html[data-theme="dark"] .refs-search-input:focus { border-color: #58a6ff; background: #161b22; }
+        .refs-list {
+            flex: 1; min-height: 0; overflow-y: auto; padding: 12px 14px 20px;
+            display: flex; flex-direction: column; gap: 8px;
+        }
+        .ref-card {
+            display: flex; align-items: flex-start; gap: 10px;
+            background: var(--card, #ffffff); border: 1px solid var(--border, #e2e8f0);
+            border-radius: 10px; padding: 11px 12px;
+            transition: border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 150ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .ref-card:hover { border-color: #94a3b8; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05); }
+        .ref-card.selected { border-color: var(--primary, #1a73e8); box-shadow: 0 0 0 1px var(--primary, #1a73e8); }
+        html[data-theme="dark"] .ref-card { background: #161b22; border-color: #30363d; }
+        html[data-theme="dark"] .ref-card:hover { border-color: #484f58; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); }
+        .ref-icon-box {
+            width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0;
+            display: inline-flex; align-items: center; justify-content: center;
+            background: var(--secondary, #f1f5f9); color: var(--primary, #1a73e8);
+            border: 1px solid var(--border, #e2e8f0); margin-top: 1px;
+        }
+        html[data-theme="dark"] .ref-icon-box { background: #1c222b; border-color: #30363d; color: #58a6ff; }
+        .ref-icon-box.cat-file { color: #0284c7; }
+        .ref-icon-box.cat-search { color: #7c3aed; }
+        .ref-icon-box.cat-url { color: #0d9488; }
+        .ref-icon-box.cat-workspace { color: #2563eb; }
+        .ref-icon-box.cat-shortlink { color: #d97706; }
+        .ref-icon-box.cat-subagent { color: #4f46e5; }
+        html[data-theme="dark"] .ref-icon-box.cat-file { color: #38bdf8; }
+        html[data-theme="dark"] .ref-icon-box.cat-search { color: #c084fc; }
+        html[data-theme="dark"] .ref-icon-box.cat-url { color: #2dd4bf; }
+        html[data-theme="dark"] .ref-icon-box.cat-workspace { color: #60a5fa; }
+        html[data-theme="dark"] .ref-icon-box.cat-shortlink { color: #fbbf24; }
+        html[data-theme="dark"] .ref-icon-box.cat-subagent { color: #818cf8; }
+        .ref-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; }
+        .ref-head-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .ref-title { font-size: 13px; font-weight: 600; color: var(--foreground, #0f172a); word-break: break-word; }
+        html[data-theme="dark"] .ref-title { color: #f1f5f9; }
+        .ref-subtype {
+            font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 5px;
+            background: var(--secondary, #f1f5f9); color: var(--muted-foreground, #64748b);
+            border: 1px solid var(--border, #e2e8f0); white-space: nowrap;
+        }
+        html[data-theme="dark"] .ref-subtype { background: #21262d; border-color: #30363d; color: #94a3b8; }
+        .ref-badge {
+            font-size: 10.5px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap;
+        }
+        .ref-badge.verified { background: rgba(16, 185, 129, 0.12); color: #047857; border: 1px solid rgba(16, 185, 129, 0.35); }
+        .ref-badge.fetched { background: rgba(59, 130, 246, 0.10); color: #1d4ed8; border: 1px solid rgba(59, 130, 246, 0.28); }
+        .ref-badge.prompt { background: rgba(99, 102, 241, 0.10); color: #4338ca; border: 1px solid rgba(99, 102, 241, 0.28); }
+        .ref-badge.unverified { background: rgba(245, 158, 11, 0.14); color: #b45309; border: 1px solid rgba(245, 158, 11, 0.40); }
+        html[data-theme="dark"] .ref-badge.verified { background: rgba(16, 185, 129, 0.18); color: #34d399; border-color: rgba(52, 211, 153, 0.35); }
+        html[data-theme="dark"] .ref-badge.fetched { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.30); }
+        html[data-theme="dark"] .ref-badge.prompt { background: rgba(129, 140, 248, 0.16); color: #a5b4fc; border-color: rgba(129, 140, 248, 0.32); }
+        html[data-theme="dark"] .ref-badge.unverified { background: rgba(251, 191, 36, 0.16); color: #fcd34d; border-color: rgba(251, 191, 36, 0.38); }
+        .ref-target {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 11px; line-height: 1.4; color: var(--muted-foreground, #475569);
+            word-break: break-all; user-select: all;
+        }
+        html[data-theme="dark"] .ref-target { color: #94a3b8; }
+        .ref-steps-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 1px; }
+        .ref-origin-lbl { font-size: 10.5px; font-weight: 600; color: var(--muted-foreground, #64748b); margin-right: 2px; }
+        .ref-step-pill {
+            display: inline-flex; align-items: center; gap: 4px;
+            padding: 2px 7px; border-radius: 5px; font-size: 10.5px; font-weight: 600;
+            font-variant-numeric: tabular-nums; cursor: pointer;
+            background: var(--secondary, #f1f5f9); border: 1px solid var(--border, #cbd5e1);
+            color: var(--foreground, #1e293b);
+            transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .ref-step-pill:hover { border-color: var(--primary, #1a73e8); color: var(--primary, #1a73e8); }
+        .ref-step-pill:active { transform: scale(0.97); }
+        html[data-theme="dark"] .ref-step-pill { background: #1c222b; border-color: #30363d; color: #cbd5e1; }
+        html[data-theme="dark"] .ref-step-pill:hover { border-color: #58a6ff; color: #58a6ff; }
+        .ref-snippet {
+            margin-top: 2px; padding: 6px 8px; border-radius: 6px;
+            background: var(--secondary, #f8fafc); border: 1px solid var(--border, #e2e8f0);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 10.5px; line-height: 1.45; color: var(--muted-foreground, #475569);
+            white-space: pre-wrap; word-break: break-word; max-height: 68px; overflow: hidden;
+        }
+        html[data-theme="dark"] .ref-snippet { background: #0d1117; border-color: #21262d; color: #94a3b8; }
+        .ref-actions {
+            display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0; align-self: flex-start;
+        }
+        .ref-act-btn {
+            display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+            padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 600;
+            border: 1px solid var(--border, #cbd5e1); background: var(--card, #ffffff);
+            color: var(--foreground, #1e293b); cursor: pointer; white-space: nowrap; font-family: inherit;
+            transition: background-color 150ms cubic-bezier(0.23, 1, 0.32, 1), border-color 150ms cubic-bezier(0.23, 1, 0.32, 1), transform 150ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .ref-act-btn:hover { background: var(--secondary, #f1f5f9); border-color: #94a3b8; }
+        .ref-act-btn:active { transform: scale(0.97); }
+        .ref-act-btn.primary { background: rgba(26, 115, 232, 0.08); border-color: rgba(26, 115, 232, 0.35); color: var(--primary, #1a73e8); }
+        .ref-act-btn.primary:hover { background: rgba(26, 115, 232, 0.15); }
+        html[data-theme="dark"] .ref-act-btn { background: #21262d; border-color: #30363d; color: #e2e8f0; }
+        html[data-theme="dark"] .ref-act-btn:hover { background: #30363d; border-color: #484f58; }
+        html[data-theme="dark"] .ref-act-btn.primary { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.35); color: #58a6ff; }
+        @media (max-width: 620px) {
+            .ref-card { flex-direction: column; gap: 8px; }
+            .ref-actions { width: 100%; justify-content: flex-start; }
+            .refs-search-input { max-width: 100%; }
+        }
         .topo-stage { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; background: var(--topo-stage-bg); position: relative; overflow: hidden; cursor: grab; }
         .topo-stage:active { cursor: grabbing; }
         .topo-svg { width: 100%; height: 100%; max-height: 100%; display: block; }
@@ -947,6 +1147,7 @@
                     <button id="btnViewTimeline" class="view-switch-btn active" title="Horizontal swimlane timeline (v)">Timeline</button>
                     <button id="btnViewTopology" class="view-switch-btn" title="System Architecture &amp; Capability Flow (v)">Architecture</button>
                     <button id="btnViewSimpleTopo" class="view-switch-btn" title="Simplified orbital topology view based on the original repo (v)">Simplified</button>
+                    <button id="btnViewReferences" class="view-switch-btn" title="Source provenance &amp; reference verification (v)">References</button>
                 </div>
                 <div class="session-picker-wrap" id="sessionPickerWrap">
                     <button id="btnSessionPicker" class="tb-btn ghost session-picker-btn" title="Switch traced session, child subagent, or background automation (c)">
@@ -1005,6 +1206,7 @@
 
             <div class="tb-group">
                 <button id="btnUpdate" title="Update Agent Tracer to the latest version">Update</button>
+                <div id="updatePopover" class="update-popover hidden" role="dialog" aria-label="Plugin update details"></div>
                 <button id="btnOverview" class="tb-btn ghost" title="Show the session summary">Overview</button>
                 <div class="export-wrap" id="exportWrap">
                     <button id="btnExport" class="tb-btn ghost" title="Export or copy turn activity (Markdown, Mermaid diagram, or JSON)">Copy ▾</button>
@@ -1372,6 +1574,28 @@
                     <button id="btnTopoLog" class="topo-btn" title="Open the live Event Propagation Log in the side panel (l)">Event Log</button>
                 </div>
             </div>
+        </div>
+
+        <!-- Source References & Provenance Verification View -->
+        <div id="references-wrapper" aria-label="References and source provenance">
+            <div class="refs-toolbar">
+                <div class="refs-summary-row">
+                    <div class="refs-kpi-strip" id="refsKpiStrip"></div>
+                    <div class="refs-controls-right">
+                        <div class="topo-scope-switch" role="group" aria-label="Reference scope">
+                            <button type="button" id="btnRefsScopeTurn" class="topo-scope-btn" title="Show references from the currently selected turn (t)">This Turn</button>
+                            <button type="button" id="btnRefsScopeAll" class="topo-scope-btn active" title="Show all references across the entire session (t)">All Turns</button>
+                        </div>
+                        <button type="button" id="btnRefsSort" class="ref-act-btn" title="Toggle sort order between cited first and chronological step order">Cited first</button>
+                        <button type="button" id="btnRefsCopyMd" class="ref-act-btn" title="Copy filtered references and provenance steps as Markdown">Copy Markdown</button>
+                    </div>
+                </div>
+                <div class="refs-filter-row">
+                    <div class="refs-cat-pills" id="refsCatPills"></div>
+                    <input type="text" id="refsSearchInput" class="refs-search-input" placeholder="Filter by file, URL, query, tool, or output...">
+                </div>
+            </div>
+            <div class="refs-list" id="refsListContainer"></div>
         </div>
     </div>
 
@@ -2471,60 +2695,279 @@
 
     // --- Self-Update Notification & One-Click Update -----------------------
     const btnUpdate = document.getElementById('btnUpdate');
+    const updatePopover = document.getElementById('updatePopover');
     let latestUpdateState = null;
 
-    async function checkUpdateStatus() {
+    function closeUpdatePopover() {
+        if (updatePopover) updatePopover.classList.add('hidden');
+    }
+
+    function positionUpdatePopover() {
+        if (!updatePopover || !btnUpdate) return;
+        const rect = btnUpdate.getBoundingClientRect();
+        const popW = Math.min(300, Math.max(220, window.innerWidth - 16));
+        updatePopover.style.width = popW + 'px';
+        const left = Math.max(8, Math.min(window.innerWidth - popW - 8, rect.right - popW));
+        const top = Math.max(8, Math.min(window.innerHeight - 160, rect.bottom + 6));
+        updatePopover.style.left = left + 'px';
+        updatePopover.style.right = 'auto';
+        updatePopover.style.top = top + 'px';
+    }
+
+    function renderUpdateButtonState(info) {
         if (!btnUpdate) return;
-        try {
-            const res = await fetch(apiUrl('api/update-status'));
-            if (!res.ok) return;
-            const info = await res.json();
-            latestUpdateState = info;
-            if (info && info.supported && info.behind > 0) {
-                btnUpdate.style.display = 'inline-block';
-                btnUpdate.textContent = 'Update (' + info.behind + ')';
-                const logPreview = (info.commits || []).slice(0, 5).map(c => '• ' + c).join('\n');
+        if (info && info.supported && info.behind > 0) {
+            const blocked = Boolean(info.dirty || (info.ahead && info.ahead > 0));
+            btnUpdate.style.display = 'inline-block';
+            btnUpdate.classList.toggle('update-blocked', blocked);
+            btnUpdate.textContent = blocked ? (info.behind + ' behind') : ('Update (' + info.behind + ')');
+            const logPreview = (info.commits || []).slice(0, 5).map(c => '- ' + c).join('\n');
+            if (blocked) {
+                const reasonText = info.dirty
+                    ? 'Local uncommitted edits prevent automatic fast-forward.'
+                    : 'Local branch has unpushed commits; click for git sync command.';
+                btnUpdate.title = info.behind + ' new commit' + (info.behind === 1 ? '' : 's') + ' on origin/main\n' +
+                                  reasonText + (logPreview ? '\n\n' + logPreview : '');
+            } else {
                 btnUpdate.title = 'Update available (' + info.behind + ' new commit' + (info.behind === 1 ? '' : 's') + ' on GitHub):\n' +
                                   (logPreview ? logPreview + '\n\n' : '') +
-                                  'Click to update and reload.';
-            } else {
-                btnUpdate.style.display = 'none';
+                                  'Click to fast-forward and reload.';
             }
-        } catch (e) { /* ignore offline or transient errors */ }
+        } else {
+            btnUpdate.style.display = 'none';
+            btnUpdate.classList.remove('update-blocked');
+            closeUpdatePopover();
+        }
+    }
+
+    function openUpdatePopover(opts) {
+        if (!updatePopover) return;
+        const info = (opts && opts.info) || latestUpdateState || {};
+        const errorMsg = (opts && opts.error) || '';
+        const behind = Number(info.behind || 0);
+        const dirtyCount = Number(info.dirty_count || 0);
+        const isDirty = Boolean(info.dirty);
+        const isAhead = Number(info.ahead || 0) > 0;
+        const commits = Array.isArray(info.commits) ? info.commits.slice(0, 4) : [];
+
+        updatePopover.textContent = '';
+
+        const head = document.createElement('div');
+        head.className = 'update-pop-head';
+        const title = document.createElement('span');
+        title.className = 'update-pop-title';
+        title.textContent = errorMsg
+            ? 'Update could not finish'
+            : (behind > 0 ? behind + ' update' + (behind === 1 ? '' : 's') + ' available' : 'Up to date');
+        const closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'update-pop-close';
+        closeBtn.title = 'Close';
+        closeBtn.textContent = '×';
+        closeBtn.addEventListener('click', closeUpdatePopover);
+        head.appendChild(title);
+        head.appendChild(closeBtn);
+        updatePopover.appendChild(head);
+
+        const msg = document.createElement('div');
+        msg.className = 'update-pop-msg';
+        if (errorMsg) {
+            msg.textContent = errorMsg;
+        } else if (isDirty) {
+            const filesLabel = dirtyCount > 0 ? dirtyCount + ' modified file' + (dirtyCount === 1 ? '' : 's') : 'local edits';
+            msg.textContent = 'Automatic fast-forward is paused to protect your ' + filesLabel + '. Stash or commit locally, then recheck.';
+        } else if (isAhead) {
+            msg.textContent = 'Your local branch is ahead of origin/main by ' + info.ahead + ' commit' + (info.ahead === 1 ? '' : 's') + '. Rebase or merge in git, then recheck.';
+        } else {
+            msg.textContent = 'Ready to fast-forward to origin/main.';
+        }
+        updatePopover.appendChild(msg);
+
+        if (commits.length > 0) {
+            const list = document.createElement('ul');
+            list.className = 'update-pop-commits';
+            for (const c of commits) {
+                const li = document.createElement('li');
+                li.textContent = c;
+                li.title = c;
+                list.appendChild(li);
+            }
+            updatePopover.appendChild(list);
+        }
+
+        let cmdText = '';
+        if (isDirty) {
+            cmdText = 'git -C ~/.gemini/config/plugins/agent-tracer stash push -u && git -C ~/.gemini/config/plugins/agent-tracer pull --rebase && git -C ~/.gemini/config/plugins/agent-tracer stash pop';
+        } else if (isAhead) {
+            cmdText = 'git -C ~/.gemini/config/plugins/agent-tracer pull --rebase';
+        }
+        if (cmdText) {
+            const cmdEl = document.createElement('div');
+            cmdEl.className = 'update-pop-cmd';
+            cmdEl.textContent = cmdText;
+            updatePopover.appendChild(cmdEl);
+        }
+
+        const actions = document.createElement('div');
+        actions.className = 'update-pop-actions';
+
+        if (cmdText) {
+            const copyBtn = document.createElement('button');
+            copyBtn.type = 'button';
+            copyBtn.className = 'update-pop-btn';
+            copyBtn.textContent = 'Copy command';
+            copyBtn.addEventListener('click', () => {
+                let copied = typeof copySync === 'function' ? copySync(cmdText) : false;
+                if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(cmdText).catch(() => {});
+                    copied = true;
+                }
+                copyBtn.textContent = copied ? 'Copied' : 'Select above';
+                setTimeout(() => { copyBtn.textContent = 'Copy command'; }, 1600);
+            });
+            actions.appendChild(copyBtn);
+        }
+
+        const recheckBtn = document.createElement('button');
+        recheckBtn.type = 'button';
+        recheckBtn.className = 'update-pop-btn';
+        recheckBtn.textContent = 'Recheck';
+        recheckBtn.addEventListener('click', async () => {
+            recheckBtn.disabled = true;
+            recheckBtn.textContent = 'Checking…';
+            const refreshed = await checkUpdateStatus(true);
+            recheckBtn.disabled = false;
+            recheckBtn.textContent = 'Recheck';
+            if (refreshed && refreshed.supported && refreshed.behind > 0) {
+                openUpdatePopover({ info: refreshed });
+            } else {
+                closeUpdatePopover();
+            }
+        });
+        actions.appendChild(recheckBtn);
+
+        if (!isDirty && !isAhead && behind > 0) {
+            const applyBtn = document.createElement('button');
+            applyBtn.type = 'button';
+            applyBtn.className = 'update-pop-btn primary';
+            applyBtn.textContent = 'Install update';
+            applyBtn.addEventListener('click', () => runSelfUpdate());
+            actions.appendChild(applyBtn);
+        }
+
+        updatePopover.appendChild(actions);
+        positionUpdatePopover();
+        updatePopover.classList.remove('hidden');
+    }
+
+    async function waitForServerAndReload() {
+        await new Promise(r => setTimeout(r, 450));
+        for (let attempt = 0; attempt < 30; attempt++) {
+            try {
+                const probe = await fetch(apiUrl('api/update-status'), { cache: 'no-store' });
+                if (probe.ok) {
+                    window.location.reload();
+                    return;
+                }
+            } catch (e) { /* server still restarting in-place */ }
+            await new Promise(r => setTimeout(r, 250));
+        }
+        if (btnUpdate) {
+            btnUpdate.disabled = false;
+            btnUpdate.textContent = 'Reload page';
+            btnUpdate.onclick = () => window.location.reload();
+        }
+    }
+
+    async function checkUpdateStatus(force) {
+        if (!btnUpdate) return null;
+        try {
+            const endpoint = force ? 'api/update-status?force=1' : 'api/update-status';
+            const res = await fetch(apiUrl(endpoint), { cache: 'no-store' });
+            if (!res.ok) return null;
+            const info = await res.json();
+            latestUpdateState = info;
+            renderUpdateButtonState(info);
+            return info;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    async function runSelfUpdate() {
+        if (!btnUpdate) return;
+        closeUpdatePopover();
+        btnUpdate.disabled = true;
+        btnUpdate.textContent = 'Updating…';
+        try {
+            const res = await fetch(apiUrl('api/update'), {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'AgentTracer' }
+            });
+            const data = await res.json().catch(() => ({}));
+            if (res.ok && data && data.ok) {
+                if (data.up_to_date) {
+                    await checkUpdateStatus(true);
+                    btnUpdate.disabled = false;
+                    return;
+                }
+                if (data.restarting) {
+                    btnUpdate.textContent = 'Restarting…';
+                    await waitForServerAndReload();
+                } else {
+                    btnUpdate.textContent = 'Updated';
+                    setTimeout(() => window.location.reload(), 120);
+                }
+            } else {
+                btnUpdate.disabled = false;
+                if (data && data.status) {
+                    latestUpdateState = data.status;
+                    renderUpdateButtonState(data.status);
+                } else {
+                    btnUpdate.textContent = 'Retry update';
+                }
+                openUpdatePopover({
+                    info: (data && data.status) || latestUpdateState,
+                    error: (data && data.error) ? data.error : 'Update failed (HTTP ' + res.status + ').'
+                });
+            }
+        } catch (e) {
+            btnUpdate.disabled = false;
+            btnUpdate.textContent = 'Retry update';
+            openUpdatePopover({
+                info: latestUpdateState,
+                error: 'Could not reach the local Agent Tracer server.'
+            });
+        }
     }
 
     if (btnUpdate) {
-        btnUpdate.addEventListener('click', async () => {
-            if (latestUpdateState && latestUpdateState.dirty) {
-                const ok = window.confirm(
-                    'You have uncommitted local changes in your Agent Tracer plugin folder.\n\n' +
-                    'Updating will reset the plugin to the latest GitHub version (origin/main). Continue?'
-                );
-                if (!ok) return;
-            }
-            btnUpdate.disabled = true;
-            btnUpdate.textContent = 'Updating…';
-            try {
-                const res = await fetch(apiUrl('api/update'), {
-                    method: 'POST',
-                    headers: { 'X-Requested-With': 'AgentTracer' }
-                });
-                const data = await res.json();
-                if (res.ok && data && data.ok) {
-                    btnUpdate.textContent = 'Updated!';
-                    setTimeout(() => window.location.reload(), 400);
+        btnUpdate.addEventListener('click', async (ev) => {
+            ev.stopPropagation();
+            if (latestUpdateState && (latestUpdateState.dirty || (latestUpdateState.ahead && latestUpdateState.ahead > 0))) {
+                if (updatePopover && !updatePopover.classList.contains('hidden')) {
+                    closeUpdatePopover();
                 } else {
-                    btnUpdate.disabled = false;
-                    btnUpdate.textContent = 'Retry update';
-                    btnUpdate.title = (data && data.error) ? data.error : 'Update failed';
+                    openUpdatePopover({ info: latestUpdateState });
                 }
-            } catch (e) {
-                btnUpdate.disabled = false;
-                btnUpdate.textContent = 'Retry update';
+                return;
+            }
+            await runSelfUpdate();
+        });
+        document.addEventListener('click', (ev) => {
+            if (!updatePopover || updatePopover.classList.contains('hidden')) return;
+            if (!updatePopover.contains(ev.target) && ev.target !== btnUpdate) {
+                closeUpdatePopover();
             }
         });
-        setTimeout(checkUpdateStatus, 1200);
-        setInterval(checkUpdateStatus, 600000);
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape') closeUpdatePopover();
+        });
+        window.addEventListener('resize', () => {
+            if (updatePopover && !updatePopover.classList.contains('hidden')) positionUpdatePopover();
+        });
+        setTimeout(() => checkUpdateStatus(false), 1200);
+        setInterval(() => checkUpdateStatus(false), 600000);
     }
 
     // --- Search / filter ---------------------------------------------------
@@ -3383,6 +3826,9 @@
     
     const wrapper = document.getElementById('canvas-wrapper');
     wrapper.addEventListener("wheel", function(e) {
+        if (typeof viewMode !== 'undefined' && viewMode === 'references') {
+            return;
+        }
         if (typeof viewMode !== 'undefined' && (viewMode === 'topology' || viewMode === 'simple_topo')) {
             e.preventDefault();
             const delta = e.deltaY < 0 ? 0.12 : -0.12;
@@ -3416,6 +3862,9 @@
     wrapper.addEventListener("mousedown", (e) => {
         // Clicking the graph canvas should drop focus from #searchBox so single-key
         // shortcuts (d = dark mode, i = panel, v = view, o = overview) work immediately.
+        if (typeof viewMode !== 'undefined' && viewMode === 'references') {
+            return;
+        }
         if (document.activeElement && (document.activeElement.id === 'searchBox' || document.activeElement.id === 'sessionSearchInput')) {
             document.activeElement.blur();
         }
@@ -3429,6 +3878,10 @@
     window.addEventListener("mouseup", () => { isDragging = false; });
     window.addEventListener("mousemove", (e) => {
         if (!isDragging) return;
+        if (typeof viewMode !== 'undefined' && viewMode === 'references') {
+            isDragging = false;
+            return;
+        }
         if (typeof viewMode !== 'undefined' && (viewMode === 'topology' || viewMode === 'simple_topo')) {
             const dx = (e.clientX - lastX) / Math.max(0.5, topoZoom);
             const dy = (e.clientY - lastY) / Math.max(0.5, topoZoom);
@@ -4853,9 +5306,13 @@
             ? (s.curSlow + ' slow in current prompt' + (s.slow > s.curSlow ? ' · ' + s.slow + ' across all prompts' : ''))
             : (s.slow > 0 ? ('0 slow in current prompt · ' + s.slow + ' in earlier prompts (click to view)') : '0 slow tool calls');
 
+        const refTotalCount = (typeof window.getSessionReferencesTotalCount === 'function')
+            ? window.getSessionReferencesTotalCount()
+            : 0;
         html += '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">' +
                 tile('Requests', s.requests) +
                 tile('Tool calls', s.tools) +
+                tile('References', refTotalCount, refTotalCount ? '#0d9488' : undefined, 'ovTileRefs', 'Inspect source provenance and verify references') +
                 tile('Failed' + turnTag, s.curFailed, s.curFailed ? '#D93025' : undefined, s.failed ? 'ovTileFailed' : null, failedHint) +
                 tile('Slow (>10s)', s.curSlow, s.curSlow ? '#F9AB00' : undefined, s.slow ? 'ovTileSlow' : null, slowHint) +
                 '</div>';
@@ -4932,6 +5389,8 @@
         html += '<div class="empty-state" style="margin-top:24px; font-size:13px;">Select any node to inspect it, or click Failed / Slow above to drill in.</div>';
         inspectorEl.innerHTML = html;
 
+        const tileRefs = document.getElementById('ovTileRefs');
+        if (tileRefs) tileRefs.addEventListener('click', () => setViewMode('references', true));
         const tileFailed = document.getElementById('ovTileFailed');
         if (tileFailed) tileFailed.addEventListener('click', () => renderIssuesPanel());
         const tileSlow = document.getElementById('ovTileSlow');
@@ -5349,13 +5808,15 @@
             case 'v': case 'V': {
                 const nextMode = viewMode === 'timeline'
                     ? 'topology'
-                    : (viewMode === 'topology' ? 'simple_topo' : 'timeline');
+                    : (viewMode === 'topology'
+                        ? 'simple_topo'
+                        : (viewMode === 'simple_topo' ? 'references' : 'timeline'));
                 setViewMode(nextMode);
                 e.preventDefault();
                 break;
             }
             case 't': case 'T':
-                if ((viewMode === 'topology' || viewMode === 'simple_topo') && typeof setTopoScope === 'function') {
+                if ((viewMode === 'topology' || viewMode === 'simple_topo' || viewMode === 'references') && typeof setTopoScope === 'function') {
                     setTopoScope(topoScope === 'turn' ? 'all' : 'turn');
                     e.preventDefault();
                 }
@@ -5814,11 +6275,11 @@
     const _initUrlParams = new URLSearchParams(window.location.search);
     const isCompactEmbed = _initUrlParams.get('compact') === '1';
     const _urlModeParam = _initUrlParams.get('mode');
-    let viewMode = (_urlModeParam === 'topology' || _urlModeParam === 'simple_topo' || _urlModeParam === 'timeline')
+    let viewMode = (_urlModeParam === 'topology' || _urlModeParam === 'simple_topo' || _urlModeParam === 'references' || _urlModeParam === 'timeline')
         ? _urlModeParam
         : (isCompactEmbed
             ? 'timeline'
-            : ((prefs.viewMode === 'topology' || prefs.viewMode === 'simple_topo') ? prefs.viewMode : 'timeline'));
+            : ((prefs.viewMode === 'topology' || prefs.viewMode === 'simple_topo' || prefs.viewMode === 'references') ? prefs.viewMode : 'timeline'));
     let topoScope = prefs.topoScopeV2 === 'all' ? 'all' : 'turn';
     let topoReplaySpeed = (prefs.topoReplaySpeed === 2 || prefs.topoReplaySpeed === 4) ? prefs.topoReplaySpeed : 1;
     let topoClusterState = {};
@@ -5863,6 +6324,9 @@
     const btnViewTimeline = document.getElementById('btnViewTimeline');
     const btnViewTopology = document.getElementById('btnViewTopology');
     const btnViewSimpleTopo = document.getElementById('btnViewSimpleTopo');
+    const btnViewReferences = document.getElementById('btnViewReferences');
+    const btnRefsScopeTurn = document.getElementById('btnRefsScopeTurn');
+    const btnRefsScopeAll = document.getElementById('btnRefsScopeAll');
     const topoSvgEl = document.getElementById('topo-svg');
     const topoSimpleSvgEl = document.getElementById('topo-simple-svg');
     const btnTopoScopeAll = document.getElementById('btnTopoScopeAll');
@@ -5979,6 +6443,11 @@
             btnHeaderScopeTurn.classList.toggle('active', topoScope === 'turn');
             btnHeaderScopeTurn.textContent = turnLabel;
         }
+        if (btnRefsScopeAll) btnRefsScopeAll.classList.toggle('active', topoScope === 'all');
+        if (btnRefsScopeTurn) {
+            btnRefsScopeTurn.classList.toggle('active', topoScope === 'turn');
+            btnRefsScopeTurn.textContent = turnLabel;
+        }
     }
 
     let topoToolCallRecords = [];
@@ -6085,28 +6554,55 @@
         } else if (topoShowingLog) {
             renderTopoLogPanel();
         }
+        if (viewMode === 'references' && typeof window.renderReferencesView === 'function') {
+            window.renderReferencesView();
+        }
     }
 
     if (btnTopoScopeAll) btnTopoScopeAll.addEventListener('click', () => setTopoScope('all'));
     if (btnTopoScopeTurn) btnTopoScopeTurn.addEventListener('click', () => setTopoScope('turn'));
     if (btnHeaderScopeAll) btnHeaderScopeAll.addEventListener('click', () => setTopoScope('all'));
     if (btnHeaderScopeTurn) btnHeaderScopeTurn.addEventListener('click', () => setTopoScope('turn'));
+    if (btnRefsScopeAll) btnRefsScopeAll.addEventListener('click', () => setTopoScope('all'));
+    if (btnRefsScopeTurn) btnRefsScopeTurn.addEventListener('click', () => setTopoScope('turn'));
 
     function setViewMode(mode, persistPref) {
-        viewMode = (mode === 'topology' || mode === 'simple_topo') ? mode : 'timeline';
+        viewMode = (mode === 'topology' || mode === 'simple_topo' || mode === 'references') ? mode : 'timeline';
         if (persistPref !== false && !isCompactEmbed) {
             savePref('viewMode', viewMode);
         }
         const isAnyTopo = viewMode === 'topology' || viewMode === 'simple_topo';
+        const isRefs = viewMode === 'references';
         document.body.classList.toggle('topology-mode', isAnyTopo);
+        document.body.classList.toggle('references-mode', isRefs);
         if (btnViewTimeline) btnViewTimeline.classList.toggle('active', viewMode === 'timeline');
         if (btnViewTopology) btnViewTopology.classList.toggle('active', viewMode === 'topology');
         if (btnViewSimpleTopo) btnViewSimpleTopo.classList.toggle('active', viewMode === 'simple_topo');
+        if (btnViewReferences) btnViewReferences.classList.toggle('active', isRefs);
         if (topoSvgEl) topoSvgEl.style.display = viewMode === 'simple_topo' ? 'none' : 'block';
         if (topoSimpleSvgEl) topoSimpleSvgEl.style.display = viewMode === 'simple_topo' ? 'block' : 'none';
-        if (timelineTogglesGroup) timelineTogglesGroup.style.display = isAnyTopo ? 'none' : 'flex';
+        if (timelineTogglesGroup) timelineTogglesGroup.style.display = (isAnyTopo || isRefs) ? 'none' : 'flex';
         if (headerTopoScopeGroup) headerTopoScopeGroup.style.display = isAnyTopo ? 'inline-flex' : 'none';
         if (zoomSlider) zoomSlider.value = isAnyTopo ? topoZoom : currentZoom;
+
+        if (isRefs) {
+            topoShowingLog = false;
+            const turns = window.graphTurns || [];
+            if (!activeGoalTurn && turns.length && typeof paintGoalBar === 'function') {
+                activeGoalTurn = turns[turns.length - 1];
+                paintGoalBar(activeGoalTurn);
+            }
+            updateScopeSwitchUI();
+            if (typeof window.renderReferencesView === 'function') {
+                window.renderReferencesView();
+            }
+            if (selectedNodeId && hasSelection && rawDataMap[selectedNodeId]) {
+                renderInspector(rawDataMap[selectedNodeId], selectedNodeId, false);
+            } else if (!hasSelection) {
+                renderOverview();
+            }
+            return;
+        }
 
         if (isAnyTopo) {
             if (topoDirty && window.lastTranscript && window.lastTranscript.length) {
@@ -6163,6 +6659,7 @@
     if (btnViewTimeline) btnViewTimeline.addEventListener('click', () => setViewMode('timeline', true));
     if (btnViewTopology) btnViewTopology.addEventListener('click', () => setViewMode('topology', true));
     if (btnViewSimpleTopo) btnViewSimpleTopo.addEventListener('click', () => setViewMode('simple_topo', true));
+    if (btnViewReferences) btnViewReferences.addEventListener('click', () => setViewMode('references', true));
 
     function updatePlayPauseBtnUI() {
         if (!btnTopoPlayPause) return;
@@ -8795,15 +9292,1293 @@
         }
     }
 
-    // Hook updateGraph, updateGoalBar, and goToTurn so Topology stays synchronized with every poll and turn jump
+    /* === REFERENCES_PROVENANCE_ENGINE_START === */
+    function extractReferencesFromTranscript(steps, rawDataMapObj) {
+        const list = Array.isArray(steps) ? steps : [];
+        const nodeMap = rawDataMapObj || {};
+        const stepToolNodeLookup = {};
+        const stepPlannerNodeLookup = {};
+        Object.keys(nodeMap).forEach((nid) => {
+            const d = nodeMap[nid];
+            if (!d) return;
+            if (d.type === 'PLANNER_RESPONSE' && d.step_index != null) {
+                stepPlannerNodeLookup[d.step_index] = nid;
+            } else if (d.type === 'TOOL_CALL' && d.step && d.step.step_index != null && d.tool) {
+                const tcArr = d.step.tool_calls || [];
+                const idx = tcArr.indexOf(d.tool);
+                if (idx >= 0) stepToolNodeLookup[d.step.step_index + ':' + idx] = nid;
+            } else if (d.type === 'TOOL_GROUP' && d.step && d.step.step_index != null && Array.isArray(d.items)) {
+                d.items.forEach((it) => {
+                    if (!it || !it.tool) return;
+                    const tcArr = d.step.tool_calls || [];
+                    const idx = tcArr.indexOf(it.tool);
+                    if (idx >= 0) stepToolNodeLookup[d.step.step_index + ':' + idx] = it.toolId || nid;
+                });
+            }
+        });
+
+        const stripQuotes = (v) => (typeof v === 'string' ? v.replace(/^"+|"+$/g, '').trim() : '');
+        const parseArgs = (tc) => {
+            if (!tc) return {};
+            const raw = tc.arguments !== undefined ? tc.arguments : tc.args;
+            if (raw && typeof raw === 'object') return raw;
+            if (typeof raw === 'string' && raw.trim()) {
+                try {
+                    const p = JSON.parse(raw);
+                    if (p && typeof p === 'object') return p;
+                } catch (_) {}
+            }
+            return {};
+        };
+        const stripResultMeta = (txt) => {
+            if (!txt) return '';
+            let s = String(txt)
+                .replace(/^\s*Created At:\s*\S+\s*$/gm, '')
+                .replace(/^\s*Completed At:\s*\S+\s*$/gm, '')
+                .replace(/^\s*Command exited with code\s*-?\d+\.?\s*$/gim, '')
+                .replace(/^\s*The command exited with code\s*-?\d+\.?\s*$/gim, '')
+                .replace(/^\s*Command output:\s*$/gim, '')
+                .replace(/^\s*Output:\s*$/gim, '')
+                .trim();
+            return s;
+        };
+        const makeSnippet = (txt, maxLines, maxChars) => {
+            const cleaned = stripResultMeta(txt);
+            if (!cleaned) return '';
+            const lines = cleaned
+                .split('\n')
+                .map((l) => l.replace(/\s+/g, ' ').trim())
+                .filter((l) => l && !/^Showing lines \d+/.test(l) && !/^Total files:/.test(l));
+            if (!lines.length) return '';
+            const joined = lines.slice(0, maxLines || 2).join('\n');
+            return joined.length > (maxChars || 200) ? joined.slice(0, (maxChars || 200) - 1) + '…' : joined;
+        };
+        const piperRelFromPath = (p) => {
+            if (!p) return '';
+            const clean = String(p).split('#')[0].trim();
+            const m1 = clean.match(/^\/\/depot\/google3\/(.+)$/);
+            if (m1) return m1[1];
+            const m2 = clean.match(/\/depot\/google3\/(.+)$/);
+            if (m2) return m2[1];
+            const m3 = clean.match(/\/google\/src\/cloud\/[^/]+\/[^/]+\/google3\/(.+)$/);
+            if (m3) return m3[1];
+            return '';
+        };
+        const normalizeFilePath = (rawPath) => {
+            if (!rawPath) return '';
+            let s = String(rawPath).trim().replace(/^file:\/\//i, '');
+            try { s = decodeURIComponent(s); } catch (_) {}
+            s = s.split('#')[0].replace(/\/+/g, '/').trim();
+            return s;
+        };
+        const parseLineAnchor = (rawStr) => {
+            if (!rawStr) return null;
+            const m = String(rawStr).match(/#L(\d+)(?:-[L]?(\d+))?/i);
+            if (!m) return null;
+            return { start: parseInt(m[1], 10), end: m[2] ? parseInt(m[2], 10) : null };
+        };
+        const isNoiseUrl = (u) => {
+            if (!u || !/^https?:\/\//i.test(u)) return true;
+            if (/[\s<>"{}|\\^`*]/.test(u)) return true;
+            try {
+                const parsed = new URL(u);
+                const h = (parsed.hostname || '').toLowerCase();
+                if (!h || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0') return true;
+                if (
+                    h === 'www.w3.org' ||
+                    h === 'fonts.googleapis.com' ||
+                    h === 'fonts.gstatic.com' ||
+                    h === 'cdn.jsdelivr.net' ||
+                    h === 'unpkg.com' ||
+                    h === 'img.shields.io' ||
+                    h === 'example.com' ||
+                    h === 'www.example.com'
+                ) return true;
+                return false;
+            } catch (_) {
+                return true;
+            }
+        };
+        const normalizeHttpUrl = (u) => {
+            if (!u) return '';
+            let s = String(u).trim().replace(/[.,;:!?)]+$/, '');
+            try {
+                const parsed = new URL(s);
+                if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') return '';
+                parsed.hash = '';
+                return parsed.toString().replace(/\/$/, '');
+            } catch (_) {
+                return '';
+            }
+        };
+        const classifyFileSubtype = (normPath) => {
+            if (/\/SKILL\.md$/i.test(normPath) || /\/skills\//i.test(normPath)) return 'Skill';
+            if (/\/memory\//i.test(normPath)) return 'Memory';
+            if (piperRelFromPath(normPath)) return 'Google3';
+            return 'Workspace file';
+        };
+        const buildCodeSearchFileUrl = (normPath, startLine) => {
+            const rel = piperRelFromPath(normPath);
+            if (!rel) return '';
+            return 'https://source.corp.google.com/piper///depot/google3/' + rel + (startLine ? ';l=' + startLine : '');
+        };
+        const mcpProductLabel = (srv) => {
+            const s = String(srv || '').toLowerCase();
+            if (s.includes('drive')) return 'Google Drive';
+            if (s.includes('docs')) return 'Google Docs';
+            if (s.includes('sheets')) return 'Google Sheets';
+            if (s.includes('slides')) return 'Google Slides';
+            if (s.includes('gmail')) return 'Gmail';
+            if (s.includes('chat')) return 'Google Chat';
+            if (s.includes('calendar')) return 'Google Calendar';
+            if (s.includes('people')) return 'Google Directory';
+            if (s.includes('universal_search')) return 'Workspace Search';
+            if (s.includes('developer-knowledge') || s.includes('developer_knowledge')) return 'Developer Knowledge';
+            if (s.includes('chrome-devtools') || s.includes('devtools')) return 'Chrome DevTools';
+            return srv || 'MCP Server';
+        };
+
+        const resultsFor = {};
+        for (let i = 0; i < list.length; i++) {
+            const st = list[i];
+            if (!st || st.type !== 'PLANNER_RESPONSE' || !Array.isArray(st.tool_calls) || !st.tool_calls.length) continue;
+            const found = [];
+            for (let j = i + 1; j < list.length && found.length < st.tool_calls.length; j++) {
+                if (!list[j] || list[j].type !== 'GENERIC') break;
+                found.push(list[j]);
+            }
+            if (found.length) resultsFor[st.step_index] = found;
+        }
+
+        const refsByKey = new Map();
+        const fileKeyAliases = new Map();
+        const promptKeys = new Set();
+
+        function registerFileAliases(key, normPath) {
+            if (!normPath) return;
+            fileKeyAliases.set(normPath, key);
+            const rel = piperRelFromPath(normPath);
+            if (rel) fileKeyAliases.set('piper:' + rel, key);
+            const segs = normPath.split('/').filter(Boolean);
+            if (segs.length >= 2) {
+                const tail2 = 'tail2:' + segs.slice(-2).join('/');
+                if (!fileKeyAliases.has(tail2)) fileKeyAliases.set(tail2, key);
+            }
+            if (segs.length >= 1) {
+                const base = 'base:' + segs[segs.length - 1];
+                if (!fileKeyAliases.has(base)) fileKeyAliases.set(base, key);
+                else if (fileKeyAliases.get(base) !== key) fileKeyAliases.set(base, null);
+            }
+        }
+
+        function resolveExistingFileKey(normPath) {
+            if (!normPath) return null;
+            const exact = 'file:' + normPath;
+            if (refsByKey.has(exact)) return exact;
+            const rel = piperRelFromPath(normPath);
+            if (rel && fileKeyAliases.get('piper:' + rel)) return fileKeyAliases.get('piper:' + rel);
+            const segs = normPath.split('/').filter(Boolean);
+            if (segs.length >= 2) {
+                const t2 = fileKeyAliases.get('tail2:' + segs.slice(-2).join('/'));
+                if (t2) return t2;
+            }
+            if (segs.length === 1) {
+                const b = fileKeyAliases.get('base:' + segs[0]);
+                if (b) return b;
+            }
+            return null;
+        }
+
+        function upsertRef(spec) {
+            if (!spec || !spec.key) return null;
+            let entry = refsByKey.get(spec.key);
+            if (!entry) {
+                entry = {
+                    key: spec.key,
+                    category: spec.category || 'file',
+                    subtype: spec.subtype || '',
+                    title: spec.title || spec.target || spec.key,
+                    target: spec.target || '',
+                    filePath: spec.filePath || '',
+                    verifyUrl: spec.verifyUrl || '',
+                    verifyLabel: spec.verifyLabel || '',
+                    subagentId: spec.subagentId || '',
+                    subagentRole: spec.subagentRole || '',
+                    fetchedByTool: false,
+                    citedInReply: false,
+                    fromPrompt: promptKeys.has(spec.key),
+                    turns: new Set(),
+                    citedTurns: new Set(),
+                    provenance: [],
+                    snippet: '',
+                    firstStepIndex: spec.stepIndex != null ? spec.stepIndex : 999999,
+                };
+                refsByKey.set(spec.key, entry);
+                if (spec.filePath) registerFileAliases(spec.key, spec.filePath);
+            }
+            if (spec.title && (!entry.title || entry.title === entry.target || entry.title.length < 4)) {
+                entry.title = spec.title;
+            }
+            if (spec.subtype && !entry.subtype) entry.subtype = spec.subtype;
+            if (spec.verifyUrl && !entry.verifyUrl) {
+                entry.verifyUrl = spec.verifyUrl;
+                entry.verifyLabel = spec.verifyLabel || 'Open link ↗';
+            }
+            if (spec.filePath && !entry.filePath) {
+                entry.filePath = spec.filePath;
+                registerFileAliases(entry.key, spec.filePath);
+            }
+            if (spec.subagentId && !entry.subagentId) {
+                entry.subagentId = spec.subagentId;
+                entry.subagentRole = spec.subagentRole || entry.title;
+            }
+            if (spec.turnNum > 0) entry.turns.add(spec.turnNum);
+            if (spec.stepIndex != null && spec.stepIndex < entry.firstStepIndex) {
+                entry.firstStepIndex = spec.stepIndex;
+            }
+            if (spec.fetchedByTool) entry.fetchedByTool = true;
+            if (spec.citedInReply) {
+                entry.citedInReply = true;
+                if (spec.turnNum > 0) entry.citedTurns.add(spec.turnNum);
+            }
+            if (spec.fromPrompt) entry.fromPrompt = true;
+            if (spec.snippet && (!entry.snippet || (entry.snippet.length < 45 && spec.snippet.length > entry.snippet.length))) {
+                entry.snippet = spec.snippet;
+            }
+            if (spec.prov) {
+                const dup = entry.provenance.some((p) =>
+                    p.stepIndex === spec.prov.stepIndex &&
+                    p.toolName === spec.prov.toolName &&
+                    p.detail === spec.prov.detail
+                );
+                if (!dup) entry.provenance.push(spec.prov);
+            }
+            return entry;
+        }
+
+        function scanShortlinksAndUrlsInText(text, ctx) {
+            if (!text) return;
+            const slice = String(text).slice(0, 24000);
+
+            // 1. Markdown links [label](url)
+            const mdRe = /\[([^\]]{1,140})\]\(((?:https?:\/\/|file:\/\/|conversation:\/\/)[^)\s]+)\)/gi;
+            let m;
+            while ((m = mdRe.exec(slice)) !== null) {
+                const label = m[1].trim();
+                const rawTarget = m[2].trim();
+                if (/^file:\/\//i.test(rawTarget)) {
+                    const normP = normalizeFilePath(rawTarget);
+                    const anchor = parseLineAnchor(rawTarget);
+                    if (!normP) continue;
+                    const existingKey = resolveExistingFileKey(normP) || ('file:' + normP);
+                    const baseName = normP.split('/').pop() || normP;
+                    const lineNote = anchor ? ('lines ' + anchor.start + (anchor.end ? ' to ' + anchor.end : '')) : '';
+                    upsertRef({
+                        key: existingKey,
+                        category: 'file',
+                        subtype: classifyFileSubtype(normP),
+                        title: baseName,
+                        target: normP + (anchor ? ('#L' + anchor.start + (anchor.end ? '-L' + anchor.end : '')) : ''),
+                        filePath: normP,
+                        verifyUrl: buildCodeSearchFileUrl(normP, anchor ? anchor.start : null),
+                        verifyLabel: 'Code Search ↗',
+                        turnNum: ctx.turnNum,
+                        stepIndex: ctx.stepIndex,
+                        fetchedByTool: Boolean(ctx.isTool),
+                        citedInReply: Boolean(ctx.isReply),
+                        fromPrompt: Boolean(ctx.isPrompt),
+                        prov: ctx.makeProv(ctx.isReply ? ('Cited in reply' + (lineNote ? ' (' + lineNote + ')' : '')) : 'Referenced'),
+                    });
+                } else if (/^conversation:\/\//i.test(rawTarget)) {
+                    const cid = rawTarget.replace(/^conversation:\/\//i, '').split(/[/?#]/)[0].trim();
+                    if (!cid) continue;
+                    upsertRef({
+                        key: 'subagent:' + cid,
+                        category: 'subagent',
+                        subtype: 'Subagent trace',
+                        title: label || ('Subagent ' + cid.slice(0, 8)),
+                        target: cid,
+                        subagentId: cid,
+                        subagentRole: label || 'Subagent',
+                        turnNum: ctx.turnNum,
+                        stepIndex: ctx.stepIndex,
+                        fetchedByTool: Boolean(ctx.isTool),
+                        citedInReply: Boolean(ctx.isReply),
+                        fromPrompt: Boolean(ctx.isPrompt),
+                        prov: ctx.makeProv(ctx.isReply ? 'Cited subagent' : 'Subagent'),
+                    });
+                } else if (/^https?:\/\//i.test(rawTarget) && !isNoiseUrl(rawTarget)) {
+                    const normU = normalizeHttpUrl(rawTarget);
+                    if (!normU) continue;
+                    let host = '';
+                    try { host = new URL(normU).hostname; } catch (_) {}
+                    const isWs = /(?:docs|drive|mail|chat|calendar)\.google\.com$/i.test(host);
+                    upsertRef({
+                        key: 'url:' + normU,
+                        category: isWs ? 'workspace' : 'url',
+                        subtype: isWs ? 'Google Workspace' : (host || 'Web link'),
+                        title: (label && !/^https?:\/\//i.test(label)) ? label : (host || normU),
+                        target: rawTarget,
+                        verifyUrl: rawTarget,
+                        verifyLabel: isWs ? 'Open in Workspace ↗' : 'Open link ↗',
+                        turnNum: ctx.turnNum,
+                        stepIndex: ctx.stepIndex,
+                        fetchedByTool: Boolean(ctx.isTool),
+                        citedInReply: Boolean(ctx.isReply),
+                        fromPrompt: Boolean(ctx.isPrompt),
+                        prov: ctx.makeProv(ctx.isReply ? 'Cited in reply' : 'Returned URL'),
+                    });
+                }
+            }
+
+            // 2. Bare HTTP(S) URLs
+            const urlRe = /(?<![(\["'])(https?:\/\/[^\s<>)"'`\]]+)/gi;
+            let um;
+            let urlCount = 0;
+            while ((um = urlRe.exec(slice)) !== null && urlCount < 14) {
+                const rawU = um[1].replace(/[.,;:!?)]+$/, '');
+                if (isNoiseUrl(rawU)) continue;
+                const normU = normalizeHttpUrl(rawU);
+                if (!normU) continue;
+                urlCount++;
+                let host = '';
+                try { host = new URL(normU).hostname; } catch (_) {}
+                const isWs = /(?:docs|drive|mail|chat|calendar)\.google\.com$/i.test(host);
+                let pName = '';
+                try {
+                    const pn = new URL(normU).pathname;
+                    pName = pn && pn !== '/' ? (pn.length > 44 ? pn.slice(0, 43) + '…' : pn) : '';
+                } catch (_) {}
+                upsertRef({
+                    key: 'url:' + normU,
+                    category: isWs ? 'workspace' : 'url',
+                    subtype: isWs ? 'Google Workspace' : (host || 'Web link'),
+                    title: host ? (host + pName) : normU,
+                    target: rawU,
+                    verifyUrl: rawU,
+                    verifyLabel: isWs ? 'Open in Workspace ↗' : 'Open link ↗',
+                    turnNum: ctx.turnNum,
+                    stepIndex: ctx.stepIndex,
+                    fetchedByTool: Boolean(ctx.isTool),
+                    citedInReply: Boolean(ctx.isReply),
+                    fromPrompt: Boolean(ctx.isPrompt),
+                    prov: ctx.makeProv(ctx.isReply ? 'Cited in reply' : 'Output URL'),
+                });
+            }
+
+            // 3. Internal shortlinks (go/..., cl/123456, b/123456, xid/123456)
+            const slRe = /(?:^|[\s([{"'`])((?:go\/[a-zA-Z0-9][a-zA-Z0-9._/-]{1,55})|(?:cl\/\d{5,12})|(?:b\/\d{5,12})|(?:xid\/\d{4,12}))(?=$|[\s)\]}"'.,;:!?`])/g;
+            let sm;
+            let slCount = 0;
+            while ((sm = slRe.exec(slice)) !== null && slCount < 16) {
+                const slug = sm[1].replace(/[.,;:!?/]+$/, '');
+                if (!slug || slug.includes('..') || /^go\/(?:src|bin|pkg|lib|test|mod)\b/i.test(slug)) continue;
+                if (/^(?:cl|b)\/123456(?:789)?$/.test(slug) || slug === 'go/...') continue;
+                slCount++;
+                const kindLabel = slug.startsWith('cl/')
+                    ? 'Critique CL'
+                    : (slug.startsWith('b/') ? 'Buganizer' : (slug.startsWith('xid/') ? 'XID' : 'Go link'));
+                const openLabel = slug.startsWith('cl/')
+                    ? 'Open CL ↗'
+                    : (slug.startsWith('b/') ? 'Open bug ↗' : 'Open shortlink ↗');
+                upsertRef({
+                    key: 'shortlink:' + slug.toLowerCase(),
+                    category: 'shortlink',
+                    subtype: kindLabel,
+                    title: slug,
+                    target: 'http://' + slug,
+                    verifyUrl: 'http://' + slug,
+                    verifyLabel: openLabel,
+                    turnNum: ctx.turnNum,
+                    stepIndex: ctx.stepIndex,
+                    fetchedByTool: Boolean(ctx.isTool),
+                    citedInReply: Boolean(ctx.isReply),
+                    fromPrompt: Boolean(ctx.isPrompt),
+                    prov: ctx.makeProv(ctx.isReply ? 'Cited in reply' : 'Found in output'),
+                });
+            }
+        }
+
+        let turnNum = 0;
+        for (let i = 0; i < list.length; i++) {
+            const step = list[i];
+            if (!step) continue;
+            const sIdx = step.step_index != null ? step.step_index : i;
+
+            if (step.type === 'USER_INPUT') {
+                turnNum++;
+                const rawUser = String(step.content || '')
+                    .replace(/<ADDITIONAL_METADATA>[\s\S]*?<\/ADDITIONAL_METADATA>/g, '')
+                    .replace(/<SYSTEM_MESSAGE>[\s\S]*?<\/SYSTEM_MESSAGE>/g, '')
+                    .replace(/<CONTEXT_SUMMARY>[\s\S]*?<\/CONTEXT_SUMMARY>/g, '')
+                    .replace(/<\/?USER_REQUEST>/g, '')
+                    .trim();
+                // Record prompt-supplied URLs, files, and shortlinks so prompt citations are recognised
+                const mdRe = /\[([^\]]*)\]\(((?:https?:\/\/|file:\/\/)[^)\s]+)\)/gi;
+                let pm;
+                while ((pm = mdRe.exec(rawUser)) !== null) {
+                    const t = pm[2].trim();
+                    if (/^file:\/\//i.test(t)) promptKeys.add('file:' + normalizeFilePath(t));
+                    else if (!isNoiseUrl(t)) promptKeys.add('url:' + normalizeHttpUrl(t));
+                }
+                const bareUrlRe = /(https?:\/\/[^\s<>)"'`\]]+)/gi;
+                while ((pm = bareUrlRe.exec(rawUser)) !== null) {
+                    const u = normalizeHttpUrl(pm[1]);
+                    if (u && !isNoiseUrl(u)) promptKeys.add('url:' + u);
+                }
+                const slRe = /(?:^|[\s([{"'`])((?:go\/[a-zA-Z0-9][a-zA-Z0-9._/-]{1,55})|(?:cl\/\d{5,12})|(?:b\/\d{5,12}))/g;
+                while ((pm = slRe.exec(rawUser)) !== null) {
+                    promptKeys.add('shortlink:' + pm[1].replace(/[.,;:!?/]+$/, '').toLowerCase());
+                }
+                continue;
+            }
+
+            if (step.type !== 'PLANNER_RESPONSE') continue;
+            const curTurn = turnNum || 1;
+            const tcalls = Array.isArray(step.tool_calls) ? step.tool_calls : [];
+            const pairedResults = resultsFor[step.step_index] || [];
+
+            tcalls.forEach((tc, tIdx) => {
+                if (!tc || !tc.name) return;
+                const tName = tc.name;
+                const targs = parseArgs(tc);
+                const resStep = pairedResults[tIdx] || null;
+                const resText = resStep ? String(resStep.content || '') : '';
+                const nid = stepToolNodeLookup[step.step_index + ':' + tIdx] || stepPlannerNodeLookup[step.step_index] || ('agent_' + i);
+                const failed = /\bexited with code\s*[1-9]|^\s*(?:Error|Failed)\b/im.test(resText.split('\nOutput:')[0] || '');
+
+                const makeToolProv = (detailStr) => ({
+                    turnNum: curTurn,
+                    stepIndex: sIdx,
+                    toolIndex: tIdx,
+                    toolName: tName,
+                    detail: detailStr || '',
+                    nodeId: nid,
+                    failed: failed,
+                    syntheticInspectorData: nodeMap[nid] ? null : {
+                        type: 'TOOL_CALL',
+                        step: step,
+                        tool: tc,
+                        result: resText,
+                        resultStep: resStep,
+                        failed: failed,
+                        running: !resStep,
+                    },
+                });
+
+                // A. File read / edit / write tools
+                if (
+                    tName === 'read_file' || tName === 'view_file' || tName === 'view_file_outline' ||
+                    tName === 'view_code_item' || tName === 'edit_file' || tName === 'replace_file_content' ||
+                    tName === 'multi_replace_file_content' || tName === 'write_file' || tName === 'write_to_file'
+                ) {
+                    const rawP = stripQuotes(targs.Path || targs.AbsolutePath || targs.TargetFile || targs.File || '');
+                    const normP = normalizeFilePath(rawP);
+                    if (normP) {
+                        const sLine = targs.StartLine != null ? parseInt(targs.StartLine, 10) : null;
+                        const eLine = targs.EndLine != null ? parseInt(targs.EndLine, 10) : null;
+                        const isWrite = tName === 'write_file' || tName === 'write_to_file';
+                        const isEdit = tName === 'edit_file' || tName === 'replace_file_content' || tName === 'multi_replace_file_content';
+                        const opWord = isWrite ? 'Created' : (isEdit ? 'Edited' : 'Read');
+                        const rangeDetail = sLine ? (opWord + ' lines ' + sLine + (eLine ? ' to ' + eLine : '')) : opWord;
+                        const baseName = normP.split('/').pop() || normP;
+                        upsertRef({
+                            key: 'file:' + normP,
+                            category: 'file',
+                            subtype: classifyFileSubtype(normP),
+                            title: baseName,
+                            target: normP + (sLine ? ('#L' + sLine + (eLine ? '-L' + eLine : '')) : ''),
+                            filePath: normP,
+                            verifyUrl: buildCodeSearchFileUrl(normP, sLine),
+                            verifyLabel: 'Code Search ↗',
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: isWrite || isEdit ? '' : makeSnippet(resText, 2, 210),
+                            prov: makeToolProv(rangeDetail),
+                        });
+                    }
+                }
+
+                // B. Terminal commands: Code Search (cs), git repo inspection, nbedit, gbrowser
+                if (tName === 'run_command') {
+                    const cmd = stripQuotes(targs.CommandLine || '');
+                    const summary = stripQuotes(targs.toolSummary || '');
+                    if (/\bcs\b/.test(cmd) && (/\x2d\x2dtool_tag/.test(cmd) || /\x2d\x2dcorpus/.test(cmd))) {
+                        let csQuery = '';
+                        const qm = cmd.match(/\s\x2d\x2d\s+(?:'([^']+)'|"([^"]+)"|(\S+))/);
+                        if (qm) csQuery = (qm[1] || qm[2] || qm[3] || '').trim();
+                        if (csQuery) {
+                            upsertRef({
+                                key: 'search:cs:' + csQuery,
+                                category: 'search',
+                                subtype: 'Code Search query',
+                                title: 'Code Search: ' + (csQuery.length > 68 ? csQuery.slice(0, 67) + '…' : csQuery),
+                                target: csQuery,
+                                verifyUrl: 'https://source.corp.google.com/search?q=' + encodeURIComponent(csQuery),
+                                verifyLabel: 'Run in Code Search ↗',
+                                turnNum: curTurn,
+                                stepIndex: sIdx,
+                                fetchedByTool: true,
+                                snippet: makeSnippet(resText, 2, 210),
+                                prov: makeToolProv('cs query'),
+                            });
+                        }
+                        // Extract matched Google3 files from cs output
+                        if (!failed && resText) {
+                            const lines = stripResultMeta(resText).split('\n');
+                            let matchedFiles = 0;
+                            for (let li = 0; li < lines.length && matchedFiles < 10; li++) {
+                                const fm = lines[li].match(/^(\/google\/src\/[^\s:(]+\/depot\/google3\/[^\s:(]+|\/\/depot\/google3\/[^\s:(]+)/);
+                                if (fm) {
+                                    const mPath = normalizeFilePath(fm[1]);
+                                    let hitLine = null;
+                                    let hitSnippet = '';
+                                    if (li + 1 < lines.length) {
+                                        const lm = lines[li + 1].match(/^\s*(\d+):\s*(.+)$/);
+                                        if (lm) {
+                                            hitLine = parseInt(lm[1], 10);
+                                            hitSnippet = lm[1] + ': ' + lm[2].trim();
+                                        }
+                                    }
+                                    matchedFiles++;
+                                    upsertRef({
+                                        key: 'file:' + mPath,
+                                        category: 'file',
+                                        subtype: 'Google3',
+                                        title: mPath.split('/').pop() || mPath,
+                                        target: mPath + (hitLine ? '#L' + hitLine : ''),
+                                        filePath: mPath,
+                                        verifyUrl: buildCodeSearchFileUrl(mPath, hitLine),
+                                        verifyLabel: 'Code Search ↗',
+                                        turnNum: curTurn,
+                                        stepIndex: sIdx,
+                                        fetchedByTool: true,
+                                        snippet: hitSnippet,
+                                        prov: makeToolProv('Matched by cs' + (hitLine ? ' at line ' + hitLine : '')),
+                                    });
+                                }
+                            }
+                        }
+                    }
+                    const nbMatch = cmd.match(/\bnbedit\b[\s\S]*?\x2d\x2dfilepath(?:=|\s+)['"]?([^\s'"]+)/);
+                    if (nbMatch && nbMatch[1]) {
+                        const nbPath = normalizeFilePath(nbMatch[1]);
+                        upsertRef({
+                            key: 'file:' + nbPath,
+                            category: 'file',
+                            subtype: 'Notebook',
+                            title: nbPath.split('/').pop() || nbPath,
+                            target: nbPath,
+                            filePath: nbPath,
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            prov: makeToolProv('Edited notebook'),
+                        });
+                    }
+                    const gitMatch = cmd.match(/\bgit\s+-C\s+['"]?([^\s'"]+)['"]?\s+([a-z-]+)/);
+                    if (gitMatch && gitMatch[1]) {
+                        const repoDir = normalizeFilePath(gitMatch[1]);
+                        const gitSub = gitMatch[2];
+                        upsertRef({
+                            key: 'file:' + repoDir,
+                            category: 'file',
+                            subtype: 'Git repository',
+                            title: (repoDir.split('/').pop() || repoDir) + ' (git)',
+                            target: repoDir,
+                            filePath: repoDir,
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 200),
+                            prov: makeToolProv('git ' + gitSub + (summary ? ' (' + summary + ')' : '')),
+                        });
+                    }
+                }
+
+                // C. Dedicated search & URL tools
+                if (tName === 'search_web') {
+                    const q = stripQuotes(targs.query || targs.Query || '');
+                    if (q) {
+                        upsertRef({
+                            key: 'search:web:' + q.toLowerCase(),
+                            category: 'search',
+                            subtype: 'Web search',
+                            title: 'Web search: ' + q,
+                            target: q + (targs.domain ? ' (site: ' + stripQuotes(targs.domain) + ')' : ''),
+                            verifyUrl: 'https://www.google.com/search?q=' + encodeURIComponent(q),
+                            verifyLabel: 'Google Search ↗',
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 210),
+                            prov: makeToolProv('search_web'),
+                        });
+                    }
+                } else if (tName === 'moma_search') {
+                    const q = stripQuotes(targs.query || '');
+                    if (q) {
+                        upsertRef({
+                            key: 'search:moma:' + q.toLowerCase(),
+                            category: 'search',
+                            subtype: 'Moma search',
+                            title: 'Moma search: ' + q,
+                            target: q,
+                            verifyUrl: 'https://moma.corp.google.com/search?q=' + encodeURIComponent(q),
+                            verifyLabel: 'Search Moma ↗',
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 210),
+                            prov: makeToolProv('moma_search'),
+                        });
+                    }
+                } else if (tName === 'skill_search') {
+                    const q = stripQuotes(targs.query || '');
+                    if (q) {
+                        upsertRef({
+                            key: 'search:skill:' + q.toLowerCase(),
+                            category: 'search',
+                            subtype: 'Skill search',
+                            title: 'Skill search: ' + q,
+                            target: q,
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 200),
+                            prov: makeToolProv('skill_search'),
+                        });
+                    }
+                } else if (tName === 'read_url_content' || tName === 'navigate_page') {
+                    const rawU = stripQuotes(targs.Url || targs.url || '');
+                    if (rawU && !isNoiseUrl(rawU)) {
+                        const normU = normalizeHttpUrl(rawU) || rawU;
+                        let host = '';
+                        try { host = new URL(rawU).hostname; } catch (_) {}
+                        upsertRef({
+                            key: 'url:' + normU,
+                            category: 'url',
+                            subtype: host || 'Web page',
+                            title: host ? (host + new URL(rawU).pathname.slice(0, 42)) : rawU,
+                            target: rawU,
+                            verifyUrl: rawU,
+                            verifyLabel: 'Open page ↗',
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 210),
+                            prov: makeToolProv(tName),
+                        });
+                    }
+                } else if (tName === 'grep_search' || tName === 'code_search' || tName === 'find_by_name') {
+                    const q = stripQuotes(targs.Query || targs.query || targs.Pattern || '');
+                    if (q) {
+                        upsertRef({
+                            key: 'search:' + tName + ':' + q.toLowerCase(),
+                            category: 'search',
+                            subtype: tName,
+                            title: tName + ': ' + q,
+                            target: q,
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: makeSnippet(resText, 2, 200),
+                            prov: makeToolProv(tName),
+                        });
+                    }
+                }
+
+                // D. MCP & Google Workspace calls
+                if (tName === 'call_mcp_tool' || tName.startsWith('mcp_')) {
+                    let srv = stripQuotes(targs.ServerName || '');
+                    let subTool = stripQuotes(targs.ToolName || '');
+                    let inner = targs.Arguments;
+                    if (typeof inner === 'string') {
+                        try { inner = JSON.parse(inner); } catch (_) { inner = {}; }
+                    }
+                    if (!inner || typeof inner !== 'object') inner = targs;
+                    if (!srv && tName.startsWith('mcp_')) {
+                        const parts = tName.slice(4).split('_');
+                        srv = parts.slice(0, 2).join('_');
+                        subTool = parts.slice(2).join('_') || tName;
+                    }
+                    const prod = mcpProductLabel(srv);
+                    const docId = stripQuotes(inner.documentId || inner.docId || '');
+                    const sheetId = stripQuotes(inner.spreadsheetId || '');
+                    const slideId = stripQuotes(inner.presentationId || '');
+                    const fileId = stripQuotes(inner.fileId || inner.id || '');
+                    const threadId = stripQuotes(inner.threadId || inner.messageId || '');
+                    const queryStr = stripQuotes(inner.query || inner.q || inner.name || inner.uri || inner.url || '');
+                    let directUrl = '';
+                    let directLbl = 'Open in ' + prod + ' ↗';
+                    if (docId) directUrl = 'https://docs.google.com/document/d/' + encodeURIComponent(docId) + '/edit';
+                    else if (sheetId) directUrl = 'https://docs.google.com/spreadsheets/d/' + encodeURIComponent(sheetId) + '/edit';
+                    else if (slideId) directUrl = 'https://docs.google.com/presentation/d/' + encodeURIComponent(slideId) + '/edit';
+                    else if (fileId && srv.toLowerCase().includes('drive')) directUrl = 'https://drive.google.com/open?id=' + encodeURIComponent(fileId);
+                    else if (threadId && srv.toLowerCase().includes('gmail')) directUrl = 'https://mail.google.com/mail/u/0/#all/' + encodeURIComponent(threadId);
+                    const targetDesc = queryStr || docId || sheetId || slideId || fileId || threadId || subTool || srv;
+                    upsertRef({
+                        key: 'workspace:' + srv + ':' + subTool + ':' + targetDesc,
+                        category: 'workspace',
+                        subtype: prod,
+                        title: prod + (subTool ? ' (' + subTool + ')' : ''),
+                        target: targetDesc,
+                        verifyUrl: directUrl,
+                        verifyLabel: directUrl ? directLbl : '',
+                        turnNum: curTurn,
+                        stepIndex: sIdx,
+                        fetchedByTool: true,
+                        snippet: makeSnippet(resText, 2, 210),
+                        prov: makeToolProv(subTool || tName),
+                    });
+                }
+
+                // E. Subagent delegations
+                if (tName === 'invoke_subagent') {
+                    let specs = targs.Subagents;
+                    if (typeof specs === 'string') {
+                        try { specs = JSON.parse(specs); } catch (_) { specs = null; }
+                    }
+                    const items = Array.isArray(specs) && specs.length ? specs : [targs];
+                    const uuidRe = /(?:conversation[\s_]*id"?\s*[:=]\s*"?|conversation:\/\/|brain\/)([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/gi;
+                    const foundIds = [];
+                    let um;
+                    while ((um = uuidRe.exec(resText)) !== null) {
+                        if (!foundIds.includes(um[1])) foundIds.push(um[1]);
+                    }
+                    items.forEach((sp, sIdxSub) => {
+                        if (!sp || typeof sp !== 'object') return;
+                        const role = stripQuotes(sp.Role || sp.TypeName || 'Subagent');
+                        const typeN = stripQuotes(sp.TypeName || 'subagent');
+                        const promptStr = stripQuotes(sp.Prompt || '');
+                        const cid = foundIds[sIdxSub] || '';
+                        upsertRef({
+                            key: 'subagent:' + (cid || (sIdx + ':' + role)),
+                            category: 'subagent',
+                            subtype: typeN,
+                            title: role,
+                            target: cid ? ('Session ' + cid) : promptStr.slice(0, 90),
+                            subagentId: cid,
+                            subagentRole: role,
+                            turnNum: curTurn,
+                            stepIndex: sIdx,
+                            fetchedByTool: true,
+                            snippet: promptStr ? promptStr.slice(0, 180) : makeSnippet(resText, 2, 180),
+                            prov: makeToolProv('Delegated subagent'),
+                        });
+                    });
+                }
+
+                // F. Scan non-failed tool output for URLs and shortlinks
+                if (!failed && resText && tName !== 'edit_file' && tName !== 'replace_file_content' && tName !== 'write_file' && tName !== 'write_to_file') {
+                    scanShortlinksAndUrlsInText(resText, {
+                        turnNum: curTurn,
+                        stepIndex: sIdx,
+                        isTool: true,
+                        isReply: false,
+                        isPrompt: false,
+                        makeProv: (lbl) => makeToolProv(lbl),
+                    });
+                }
+            });
+
+            // G. Scan agent reply content for cited files, URLs, shortlinks, and subagent links
+            if (step.content && String(step.content).trim()) {
+                const replyNodeId = stepPlannerNodeLookup[step.step_index] || ('agent_' + i);
+                scanShortlinksAndUrlsInText(step.content, {
+                    turnNum: curTurn,
+                    stepIndex: sIdx,
+                    isTool: false,
+                    isReply: true,
+                    isPrompt: false,
+                    makeProv: (lbl) => ({
+                        turnNum: curTurn,
+                        stepIndex: sIdx,
+                        toolIndex: -1,
+                        toolName: 'agent_reply',
+                        detail: lbl || 'Cited in reply',
+                        nodeId: replyNodeId,
+                        failed: false,
+                        syntheticInspectorData: nodeMap[replyNodeId] ? null : step,
+                    }),
+                });
+            }
+        }
+
+        // Disambiguate file titles when multiple files share the same basename (e.g. tracer/index.html vs tracer-studio/index.html)
+        const baseTitleCounts = {};
+        refsByKey.forEach((entry) => {
+            if (entry.category === 'file' && entry.title) {
+                baseTitleCounts[entry.title] = (baseTitleCounts[entry.title] || 0) + 1;
+            }
+        });
+        refsByKey.forEach((entry) => {
+            if (entry.category === 'file' && entry.filePath && baseTitleCounts[entry.title] > 1) {
+                const segs = entry.filePath.split('/').filter(Boolean);
+                if (segs.length >= 2) {
+                    entry.title = segs.slice(-2).join('/');
+                }
+            }
+        });
+
+        // Compute final verification state for every consolidated reference
+        const allItems = [];
+        refsByKey.forEach((entry) => {
+            let verification = 'fetched';
+            if (entry.citedInReply && entry.fetchedByTool) {
+                verification = 'verified';
+            } else if (entry.citedInReply && !entry.fetchedByTool) {
+                verification = entry.fromPrompt ? 'prompt' : 'unverified';
+            } else if (entry.fromPrompt && !entry.fetchedByTool) {
+                verification = 'prompt';
+            }
+            allItems.push({
+                key: entry.key,
+                category: entry.category,
+                subtype: entry.subtype,
+                title: entry.title,
+                target: entry.target,
+                filePath: entry.filePath,
+                verifyUrl: entry.verifyUrl,
+                verifyLabel: entry.verifyLabel,
+                subagentId: entry.subagentId,
+                subagentRole: entry.subagentRole,
+                fetchedByTool: entry.fetchedByTool,
+                citedInReply: entry.citedInReply,
+                fromPrompt: entry.fromPrompt,
+                verification: verification,
+                turns: Array.from(entry.turns).sort((a, b) => a - b),
+                citedTurns: Array.from(entry.citedTurns).sort((a, b) => a - b),
+                provenance: entry.provenance,
+                snippet: entry.snippet,
+                firstStepIndex: entry.firstStepIndex,
+            });
+        });
+
+        const byTurn = {};
+        allItems.forEach((it) => {
+            it.turns.forEach((t) => {
+                if (!byTurn[t]) byTurn[t] = [];
+                byTurn[t].push(it);
+            });
+        });
+
+        return {
+            items: allItems,
+            byTurn: byTurn,
+            totalTurns: turnNum,
+        };
+    }
+
+    let _refsIndexCache = { sig: '', data: { items: [], byTurn: {}, totalTurns: 0 } };
+    let refsActiveCategory = 'all';
+    let refsActiveVerifFilter = 'all';
+    let refsSortMode = 'cited';
+    let refsSearchQuery = '';
+    let refsSelectedKey = '';
+
+    function getReferencesIndex() {
+        const steps = window.lastTranscript || transcriptStore || [];
+        const lastStep = steps.length ? steps[steps.length - 1] : null;
+        const sig = (activeConvId || '') + '|' + steps.length + '|' +
+                    (lastStep ? (lastStep.step_index + ':' + ((lastStep.content || '').length)) : '0') + '|' +
+                    Object.keys(rawDataMap || {}).length;
+        if (_refsIndexCache.sig !== sig) {
+            _refsIndexCache = {
+                sig: sig,
+                data: extractReferencesFromTranscript(steps, rawDataMap),
+            };
+        }
+        return _refsIndexCache.data;
+    }
+
+    window.getSessionReferencesTotalCount = function() {
+        return getReferencesIndex().items.length;
+    };
+    window.getTurnReferencesCount = function(reqNum) {
+        if (!reqNum) return getReferencesIndex().items.length;
+        const idx = getReferencesIndex();
+        return (idx.byTurn[reqNum] || []).length;
+    };
+
+    function refCategoryIconSvg(cat) {
+        if (cat === 'file') {
+            return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>';
+        }
+        if (cat === 'search') {
+            return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20 20-4.2-4.2"/></svg>';
+        }
+        if (cat === 'workspace') {
+            return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>';
+        }
+        if (cat === 'shortlink') {
+            return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+        }
+        if (cat === 'subagent') {
+            return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19v-1.2a4.5 4.5 0 0 1 4.5-4.5h2a4.5 4.5 0 0 1 4.5 4.5V19"/><circle cx="17.5" cy="9.5" r="2.5"/><path d="M16 14.5a3.5 3.5 0 0 1 3.5 3.5v1"/></svg>';
+        }
+        return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18"/></svg>';
+    }
+
+    function refVerificationMeta(verif) {
+        if (verif === 'verified') return { cls: 'verified', label: 'Cited and verified', rank: 0 };
+        if (verif === 'unverified') return { cls: 'unverified', label: 'Cited without tool fetch', rank: 1 };
+        if (verif === 'prompt') return { cls: 'prompt', label: 'From your prompt', rank: 2 };
+        return { cls: 'fetched', label: 'Read in trace', rank: 3 };
+    }
+
+    function getScopedReferenceItems() {
+        const idx = getReferencesIndex();
+        const reqNum = activeTurnReqNum();
+        if (topoScope === 'turn' && reqNum) {
+            return idx.byTurn[reqNum] || [];
+        }
+        return idx.items;
+    }
+
+    function inspectReferenceProv(prov) {
+        if (!prov) return;
+        const d = (prov.nodeId && rawDataMap[prov.nodeId]) ? rawDataMap[prov.nodeId] : prov.syntheticInspectorData;
+        if (d) {
+            renderInspector(d, prov.nodeId || null, true);
+        }
+    }
+
+    function jumpToReferenceNodeOnTimeline(prov) {
+        if (!prov || !prov.nodeId) return;
+        selectedNodeId = prov.nodeId;
+        hasSelection = true;
+        setViewMode('timeline', true);
+        setTimeout(() => {
+            if (network && nodes.get(prov.nodeId)) {
+                const n = nodes.get(prov.nodeId);
+                network.selectNodes([prov.nodeId]);
+                if (typeof n.x === 'number') jumpToX(n.x);
+            }
+            if (rawDataMap[prov.nodeId]) {
+                renderInspector(rawDataMap[prov.nodeId], prov.nodeId, true);
+            }
+        }, 45);
+    }
+
+    function formatReferencesAsMarkdown(items, scopeDesc) {
+        const lines = ['# Session references (' + scopeDesc + ')', ''];
+        if (!items.length) {
+            lines.push('No references recorded for this scope.');
+            return lines.join('\n');
+        }
+        items.forEach((it, idx) => {
+            const vm = refVerificationMeta(it.verification);
+            const stepsDesc = it.provenance
+                .slice(0, 4)
+                .map((p) => 'Turn ' + p.turnNum + ' Step ' + p.stepIndex + ' (' + p.toolName + (p.detail ? ': ' + p.detail : '') + ')')
+                .join(', ');
+            const linkPart = it.verifyUrl ? (' [' + it.title + '](' + it.verifyUrl + ')') : (' `' + (it.target || it.title) + '`');
+            lines.push((idx + 1) + '.' + linkPart + ' [' + vm.label + ']');
+            if (it.target && it.verifyUrl && it.target !== it.verifyUrl) {
+                lines.push('   Target: `' + it.target + '`');
+            }
+            if (stepsDesc) {
+                lines.push('   Provenance: ' + stepsDesc);
+            }
+        });
+        return lines.join('\n');
+    }
+
+    function renderReferencesView() {
+        const kpiStrip = document.getElementById('refsKpiStrip');
+        const catPills = document.getElementById('refsCatPills');
+        const listEl = document.getElementById('refsListContainer');
+        const sortBtn = document.getElementById('btnRefsSort');
+        if (!kpiStrip || !catPills || !listEl) return;
+
+        const scoped = getScopedReferenceItems();
+        const countsByVerif = { all: scoped.length, verified: 0, fetched: 0, unverified: 0 };
+        const countsByCat = { all: scoped.length, file: 0, search: 0, url: 0, workspace: 0, shortlink: 0, subagent: 0 };
+        scoped.forEach((it) => {
+            if (it.verification === 'verified') countsByVerif.verified++;
+            else if (it.verification === 'unverified') countsByVerif.unverified++;
+            else countsByVerif.fetched++;
+            if (countsByCat[it.category] != null) countsByCat[it.category]++;
+        });
+
+        const kpiDefs = [
+            { id: 'all', label: 'All sources', count: countsByVerif.all, cls: '' },
+            { id: 'verified', label: 'Cited and verified', count: countsByVerif.verified, cls: 'verified' },
+            { id: 'fetched', label: 'Read in trace', count: countsByVerif.fetched, cls: '' },
+        ];
+        if (countsByVerif.unverified > 0 || refsActiveVerifFilter === 'unverified') {
+            kpiDefs.push({ id: 'unverified', label: 'Cited without tool fetch', count: countsByVerif.unverified, cls: 'unverified' });
+        }
+
+        kpiStrip.innerHTML = kpiDefs.map((k) =>
+            '<button type="button" class="refs-kpi-chip ' + k.cls + (refsActiveVerifFilter === k.id ? ' active' : '') + '" data-verif-filter="' + k.id + '">' +
+            '<span>' + escapeHtml(k.label) + '</span>' +
+            '<span class="refs-kpi-num">' + k.count + '</span></button>'
+        ).join('');
+
+        const catDefs = [
+            { id: 'all', label: 'All' },
+            { id: 'file', label: 'Files and code' },
+            { id: 'search', label: 'Searches' },
+            { id: 'url', label: 'Web and docs' },
+            { id: 'workspace', label: 'Workspace and MCP' },
+            { id: 'shortlink', label: 'Shortlinks and CLs' },
+            { id: 'subagent', label: 'Subagents' },
+        ];
+        catPills.innerHTML = catDefs
+            .filter((c) => c.id === 'all' || countsByCat[c.id] > 0 || refsActiveCategory === c.id)
+            .map((c) =>
+                '<button type="button" class="refs-cat-pill' + (refsActiveCategory === c.id ? ' active' : '') + '" data-cat-filter="' + c.id + '">' +
+                escapeHtml(c.label) + ' (' + (countsByCat[c.id] || 0) + ')</button>'
+            ).join('');
+
+        if (sortBtn) {
+            sortBtn.textContent = refsSortMode === 'cited' ? 'Sort: Cited first' : 'Sort: Step order';
+        }
+
+        const qLower = refsSearchQuery.trim().toLowerCase();
+        const filtered = scoped.filter((it) => {
+            if (refsActiveCategory !== 'all' && it.category !== refsActiveCategory) return false;
+            if (refsActiveVerifFilter === 'verified' && it.verification !== 'verified') return false;
+            if (refsActiveVerifFilter === 'unverified' && it.verification !== 'unverified') return false;
+            if (refsActiveVerifFilter === 'fetched' && (it.verification === 'verified' || it.verification === 'unverified')) return false;
+            if (qLower) {
+                const hay = (
+                    (it.title || '') + ' ' +
+                    (it.target || '') + ' ' +
+                    (it.subtype || '') + ' ' +
+                    (it.snippet || '') + ' ' +
+                    it.provenance.map((p) => p.toolName + ' ' + p.detail).join(' ')
+                ).toLowerCase();
+                if (!hay.includes(qLower)) return false;
+            }
+            return true;
+        });
+
+        filtered.sort((a, b) => {
+            if (refsSortMode === 'cited') {
+                const ra = refVerificationMeta(a.verification).rank;
+                const rb = refVerificationMeta(b.verification).rank;
+                if (ra !== rb) return ra - rb;
+            }
+            return a.firstStepIndex - b.firstStepIndex;
+        });
+
+        // Update top tab label with live count when > 0
+        if (btnViewReferences) {
+            const totalAll = getReferencesIndex().items.length;
+            const shortSpan = btnViewReferences.querySelector('.ref-tab-short');
+            const fullSpan = btnViewReferences.querySelector('.ref-tab-full');
+            if (fullSpan && shortSpan) {
+                fullSpan.textContent = totalAll > 0 ? ('References (' + totalAll + ')') : 'References';
+                shortSpan.textContent = totalAll > 0 ? ('Refs (' + totalAll + ')') : 'Refs';
+            } else {
+                btnViewReferences.textContent = totalAll > 0 ? ('References (' + totalAll + ')') : 'References';
+            }
+        }
+
+        if (!filtered.length) {
+            const reqNum = activeTurnReqNum();
+            const totalSession = getReferencesIndex().items.length;
+            let emptyMsg = 'No source references matched the current filter.';
+            if (!scoped.length) {
+                emptyMsg = (topoScope === 'turn' && totalSession > 0)
+                    ? ('No external sources or file reads were used in Request ' + (reqNum || 1) + '. Switch to All Turns to inspect ' + totalSession + ' session reference' + (totalSession === 1 ? '' : 's') + '.')
+                    : 'No file reads, searches, Workspace calls, or external links have been recorded in this session yet.';
+            }
+            listEl.innerHTML = '<div class="empty-state" style="margin-top:48px; font-size:13px; max-width:440px; align-self:center; text-align:center;">' + escapeHtml(emptyMsg) + '</div>';
+        } else {
+            const canOpenAuxFile = Boolean(window.sidecar && window.sidecar.ui && typeof window.sidecar.ui.toggleAuxPane === 'function');
+            listEl.innerHTML = filtered.map((it, idx) => {
+                const vm = refVerificationMeta(it.verification);
+                const isSel = refsSelectedKey === it.key;
+                const provHtml = it.provenance.slice(0, 5).map((p, pIdx) => {
+                    const stepLbl = 'T' + p.turnNum + ' S' + p.stepIndex + ': ' + (p.toolName === 'agent_reply' ? 'reply' : p.toolName) + (p.detail ? ' (' + p.detail + ')' : '');
+                    return '<button type="button" class="ref-step-pill" data-ref-idx="' + idx + '" data-prov-idx="' + pIdx + '" title="Inspect verbatim step output in the side panel">' + escapeHtml(stepLbl) + '</button>';
+                }).join('');
+                const moreCount = it.provenance.length > 5 ? ('<span class="ref-origin-lbl">+' + (it.provenance.length - 5) + ' more</span>') : '';
+
+                let actionsHtml = '';
+                if (it.verifyUrl && /^https?:\/\//i.test(it.verifyUrl)) {
+                    actionsHtml += '<a class="ref-act-btn primary" href="' + escapeHtml(it.verifyUrl) + '" target="_blank" rel="noopener noreferrer" title="Open source in a new browser tab to verify">' + escapeHtml(it.verifyLabel || 'Open link ↗') + '</a>';
+                }
+                if (it.filePath && canOpenAuxFile && !it.filePath.startsWith('//depot/')) {
+                    actionsHtml += '<button type="button" class="ref-act-btn primary" data-open-aux-file="' + escapeHtml(it.filePath) + '" title="Open file in Jetski auxiliary pane">Open file</button>';
+                }
+                if (it.category === 'subagent' && it.subagentId) {
+                    actionsHtml += '<button type="button" class="ref-act-btn primary" data-drill-sub="' + escapeHtml(it.subagentId) + '" data-drill-role="' + escapeHtml(it.subagentRole || it.title) + '" title="Open this subagent trajectory in Agent Tracer">Trace subagent</button>';
+                }
+                if (it.provenance.length > 0) {
+                    actionsHtml += '<button type="button" class="ref-act-btn" data-inspect-ref="' + idx + '" title="Open raw tool arguments and output in Step Inspector">Inspect output</button>';
+                    if (it.provenance[0].nodeId) {
+                        actionsHtml += '<button type="button" class="ref-act-btn" data-timeline-ref="' + idx + '" title="Locate this step on the Timeline graph">Timeline</button>';
+                    }
+                }
+                if (it.target || it.filePath || it.verifyUrl) {
+                    actionsHtml += '<button type="button" class="ref-act-btn" data-copy-ref="' + escapeHtml(it.verifyUrl || it.filePath || it.target) + '" title="Copy path, URL, or query">Copy</button>';
+                }
+
+                return (
+                    '<div class="ref-card' + (isSel ? ' selected' : '') + '" data-card-key="' + escapeHtml(it.key) + '">' +
+                        '<div class="ref-icon-box cat-' + escapeHtml(it.category) + '">' + refCategoryIconSvg(it.category) + '</div>' +
+                        '<div class="ref-body">' +
+                            '<div class="ref-head-row">' +
+                                '<span class="ref-title">' + escapeHtml(it.title) + '</span>' +
+                                (it.subtype ? '<span class="ref-subtype">' + escapeHtml(it.subtype) + '</span>' : '') +
+                                '<span class="ref-badge ' + vm.cls + '">' + escapeHtml(vm.label) + '</span>' +
+                            '</div>' +
+                            (it.target ? '<div class="ref-target">' + escapeHtml(it.target) + '</div>' : '') +
+                            (provHtml ? '<div class="ref-steps-row"><span class="ref-origin-lbl">From:</span>' + provHtml + moreCount + '</div>' : '') +
+                            (it.snippet ? '<div class="ref-snippet">' + escapeHtml(it.snippet) + '</div>' : '') +
+                        '</div>' +
+                        '<div class="ref-actions">' + actionsHtml + '</div>' +
+                    '</div>'
+                );
+            }).join('');
+
+            listEl.querySelectorAll('[data-ref-idx]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const item = filtered[parseInt(btn.dataset.refIdx, 10)];
+                    const prov = item && item.provenance[parseInt(btn.dataset.provIdx, 10)];
+                    if (item && prov) {
+                        refsSelectedKey = item.key;
+                        inspectReferenceProv(prov);
+                        renderReferencesView();
+                    }
+                });
+            });
+            listEl.querySelectorAll('[data-inspect-ref]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const item = filtered[parseInt(btn.dataset.inspectRef, 10)];
+                    if (item && item.provenance[0]) {
+                        refsSelectedKey = item.key;
+                        inspectReferenceProv(item.provenance[0]);
+                        renderReferencesView();
+                    }
+                });
+            });
+            listEl.querySelectorAll('[data-timeline-ref]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const item = filtered[parseInt(btn.dataset.timelineRef, 10)];
+                    if (item && item.provenance[0]) {
+                        jumpToReferenceNodeOnTimeline(item.provenance[0]);
+                    }
+                });
+            });
+            listEl.querySelectorAll('[data-open-aux-file]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const fp = btn.dataset.openAuxFile;
+                    if (fp && window.sidecar && window.sidecar.ui && typeof window.sidecar.ui.toggleAuxPane === 'function') {
+                        window.sidecar.ui.toggleAuxPane({ tabType: 'fileView', uri: 'file://' + fp });
+                    }
+                });
+            });
+            listEl.querySelectorAll('[data-drill-sub]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    if (btn.dataset.drillSub && typeof window.drillIntoSubagent === 'function') {
+                        window.drillIntoSubagent(btn.dataset.drillSub, btn.dataset.drillRole || 'Subagent');
+                    }
+                });
+            });
+            listEl.querySelectorAll('[data-copy-ref]').forEach((btn) => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = btn.dataset.copyRef || '';
+                    let ok = typeof copySync === 'function' ? copySync(val) : false;
+                    if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(val).catch(() => {});
+                        ok = true;
+                    }
+                    const prev = btn.textContent;
+                    btn.textContent = ok ? 'Copied' : 'Failed';
+                    setTimeout(() => { btn.textContent = prev; }, 1300);
+                });
+            });
+        }
+
+        kpiStrip.querySelectorAll('[data-verif-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                refsActiveVerifFilter = btn.dataset.verifFilter || 'all';
+                renderReferencesView();
+            });
+        });
+        catPills.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                refsActiveCategory = btn.dataset.catFilter || 'all';
+                renderReferencesView();
+            });
+        });
+    }
+    window.renderReferencesView = renderReferencesView;
+
+    (function wireReferencesControls() {
+        const searchEl = document.getElementById('refsSearchInput');
+        const sortBtn = document.getElementById('btnRefsSort');
+        const copyMdBtn = document.getElementById('btnRefsCopyMd');
+        if (searchEl) {
+            searchEl.addEventListener('input', () => {
+                refsSearchQuery = searchEl.value || '';
+                renderReferencesView();
+            });
+        }
+        if (sortBtn) {
+            sortBtn.addEventListener('click', () => {
+                refsSortMode = refsSortMode === 'cited' ? 'steps' : 'cited';
+                renderReferencesView();
+            });
+        }
+        if (copyMdBtn) {
+            copyMdBtn.addEventListener('click', () => {
+                const scoped = getScopedReferenceItems();
+                const reqNum = activeTurnReqNum();
+                const scopeDesc = topoScope === 'turn' && reqNum ? ('Request ' + reqNum) : 'All turns';
+                const md = formatReferencesAsMarkdown(scoped, scopeDesc);
+                let ok = typeof copySync === 'function' ? copySync(md) : false;
+                if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(md).catch(() => {});
+                    ok = true;
+                }
+                const prev = copyMdBtn.textContent;
+                copyMdBtn.textContent = ok ? 'Copied Markdown' : 'Copy failed';
+                setTimeout(() => { copyMdBtn.textContent = prev; }, 1500);
+            });
+        }
+    })();
+    /* === REFERENCES_PROVENANCE_ENGINE_END === */
+
+    // Hook updateGraph, updateGoalBar, and goToTurn so Topology & References stay synchronized with every poll and turn jump
     const _origUpdateGraph = updateGraph;
     updateGraph = function(data) {
         _origUpdateGraph(data);
+        if (typeof renderReferencesView === 'function') {
+            if (viewMode === 'references') {
+                renderReferencesView();
+            } else if (btnViewReferences) {
+                const totalAll = window.getSessionReferencesTotalCount ? window.getSessionReferencesTotalCount() : 0;
+                const shortSpan = btnViewReferences.querySelector('.ref-tab-short');
+                const fullSpan = btnViewReferences.querySelector('.ref-tab-full');
+                if (fullSpan && shortSpan) {
+                    fullSpan.textContent = totalAll > 0 ? ('References (' + totalAll + ')') : 'References';
+                    shortSpan.textContent = totalAll > 0 ? ('Refs (' + totalAll + ')') : 'Refs';
+                } else {
+                    btnViewReferences.textContent = totalAll > 0 ? ('References (' + totalAll + ')') : 'References';
+                }
+            }
+        }
         if (viewMode === 'timeline' && !topoShowingLog) {
             topoDirty = true;
-        } else {
+        } else if (viewMode === 'topology' || viewMode === 'simple_topo' || topoShowingLog) {
             topoDirty = false;
             updateTopology(data);
+        } else {
+            topoDirty = true;
         }
     };
 
@@ -8815,6 +10590,9 @@
             recomputeTopoAggregates();
             renderTopologySVG();
             renderTopoLegend();
+            if (viewMode === 'references' && typeof renderReferencesView === 'function') {
+                renderReferencesView();
+            }
         }
         renderTopoWaterfall();
     };
@@ -8826,6 +10604,9 @@
         if (topoScope === 'turn') {
             recomputeTopoAggregates();
             renderTopoLegend();
+            if (viewMode === 'references' && typeof renderReferencesView === 'function') {
+                renderReferencesView();
+            }
         }
         renderTopoWaterfall();
         if ((viewMode === 'topology' || viewMode === 'simple_topo') && turn && turn.num > 0) {
@@ -8841,7 +10622,7 @@
 
     // Initialize view mode from saved preference (without overwriting localStorage from compact embeds)
     updateScopeSwitchUI();
-    if (viewMode === 'topology' || viewMode === 'simple_topo') {
+    if (viewMode === 'topology' || viewMode === 'simple_topo' || viewMode === 'references') {
         setViewMode(viewMode, false);
     } else {
         renderTopologySVG();
@@ -8884,6 +10665,21 @@
                 if (!isNaN(sIdx) && typeof window.loadFullStep === 'function') {
                     window.loadFullStep(sIdx);
                 }
+                return;
+            }
+            const openRefsBtn = e.target.closest('[data-open-turn-refs]');
+            if (openRefsBtn) {
+                e.preventDefault();
+                const tNum = parseInt(openRefsBtn.dataset.openTurnRefs, 10);
+                if (!isNaN(tNum) && tNum > 0 && window.graphTurns) {
+                    const matchTurn = window.graphTurns.find((t) => t.num === tNum);
+                    if (matchTurn) {
+                        activeGoalTurn = matchTurn;
+                        if (typeof paintGoalBar === 'function') paintGoalBar(matchTurn);
+                    }
+                    setTopoScope('turn');
+                }
+                setViewMode('references', true);
                 return;
             }
             const collapseBtn = e.target.closest('[data-collapse-pid]');
@@ -9024,6 +10820,17 @@
             }
 
             if (isFinalReply && data.content) {
+                const replyReqNum = data._requestNum || activeTurnReqNum() || 0;
+                const turnRefCnt = (replyReqNum && typeof window.getTurnReferencesCount === 'function')
+                    ? window.getTurnReferencesCount(replyReqNum)
+                    : 0;
+                if (turnRefCnt > 0) {
+                    text += '<div class="inspector-section">' +
+                            '<div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--secondary,#f8f9fa); border:1px solid var(--border,#e2e8f0); border-radius:6px; padding:9px 12px;">' +
+                            '<span style="font-size:12.5px; font-weight:600; color:var(--foreground,#202124); font-variant-numeric:tabular-nums;">' + turnRefCnt + ' source reference' + (turnRefCnt === 1 ? '' : 's') + ' recorded in Request ' + replyReqNum + '</span>' +
+                            '<button type="button" class="subagent-trace-btn" data-open-turn-refs="' + replyReqNum + '" style="padding:4px 10px; font-size:11px;">Verify in References</button>' +
+                            '</div></div>';
+                }
                 text += '<div class="inspector-section"><div class="inspector-label">Output Message</div>' +
                      '<div class="markdown-body">' + renderMarkdown(data.content) + '</div></div>';
             }
