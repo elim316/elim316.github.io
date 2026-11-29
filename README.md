@@ -109,10 +109,11 @@ dependencies:
 4. HOW TO ADD OR UPDATE PROJECTS
 --------------------------------------------------------------------------------
 - Curated Projects (`PROJECTS` in `app.js` & `projects` in `projects.json`):
-  There are 15 visible curated projects (plus commented-out `jumpgate-agentic-lz`)
+  There are 14 visible curated projects (plus commented-out `jumpgate-agentic-lz`)
   across 3 categories (`agentic`, `fullstack`, `ml`), including `algo-studio`
   (linked to both `elim316/algo-studio` and live app
-  `https://elim316.github.io/algo-studio/`) and `ntu-pathfinder-codelab`.
+  `https://elim316.github.io/algo-studio/`). Keep `ntu-pathfinder-codelab` in
+  `excludedRepos` so it does not appear on the portfolio.
 - Custom SVG Visualisations (`getProjectVisual(project)` in `app.js`):
   IMPORTANT: Never use a generic "3 boxes lined up" diagram for any project.
   Every project in `#projects-grid` has a bespoke SVG schematic in
@@ -133,15 +134,16 @@ dependencies:
 - Cache Busting on Every Update:
   Whenever you edit `styles.css` or `app.js`, increment the version query string
   in `index.html` (`styles.css?v=YYYYMMDD-N` and `app.js?v=YYYYMMDD-N`) and bump
-  `cacheKey` (`gh_repos_v6_elim316`) in `app.js` if the project list changed.
+  `cacheKey` (`gh_repos_v7_elim316`) in `app.js` if the project list changed.
 
 5. CURRENT STATE & CHANGELOG (UPDATE THIS BEFORE ENDING YOUR SESSION)
 --------------------------------------------------------------------------------
 - Last updated: 2026-11-29
-- Asset version in `index.html`: `?v=20261129c`
-- SessionStorage cache key in `app.js`: `gh_repos_v6_elim316`
+- Asset version in `index.html`: `?v=20261129d`
+- SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
-  * Refined visual cleanliness and expanded live content (`?v=20261129c`): removed the Alcove ambient hero particle canvas (`#hero-particle-canvas` / `.hero-alcove-glow` / `initAlcoveHeroParticles()`) and the circular View Transitions theme-toggle ripple (`document.startViewTransition` / `::view-transition-*`) per owner preference to preserve Apple-clean Light Mode clarity (NEVER re-add ambient hero particles or theme-toggle ripple animations here); expanded `#highlights-track` from 3 to 6 cards (`#highlights-dots` 0..5) with viewport-centred 3D perspective focus and Genie modal triggers (adding Algo Studio, Gemini AI for Science 3D AlphaFold protein viewer showcase at A*STAR, and Verified Meeting Dossier Suite); added `algo-studio` (with Live App link) and `ntu-pathfinder-codelab` to `PROJECTS` & `projects.json` with bespoke SVG schematics; and updated `#about` and `#milestone-gcloud` copy with A*STAR Gemini for Science 3D protein showcase and NTU faculty showcase details.
+  * Excluded `ntu-pathfinder-codelab` from `PROJECTS`, `projects.json`, and GitHub auto-discovery (`excludedRepos`) per owner preference (`?v=20261129d`), keeping 14 visible curated projects led by `agent-tracer` and `algo-studio`.
+  * Refined visual cleanliness and expanded live content (`?v=20261129c`): removed the Alcove ambient hero particle canvas (`#hero-particle-canvas` / `.hero-alcove-glow` / `initAlcoveHeroParticles()`) and the circular View Transitions theme-toggle ripple (`document.startViewTransition` / `::view-transition-*`) per owner preference to preserve Apple-clean Light Mode clarity (NEVER re-add ambient hero particles or theme-toggle ripple animations here); expanded `#highlights-track` from 3 to 6 cards (`#highlights-dots` 0..5) with viewport-centred 3D perspective focus and Genie modal triggers (adding Algo Studio, Gemini AI for Science 3D AlphaFold protein viewer showcase at A*STAR, and Verified Meeting Dossier Suite); added `algo-studio` (with Live App link) to `PROJECTS` & `projects.json` with a bespoke SVG schematic; and updated `#about` and `#milestone-gcloud` copy with A*STAR Gemini for Science 3D protein showcase and NTU faculty showcase details.
   * Shipped 5 high-impact visual, UI, and motion upgrades (`?v=20261129b`): kept smooth-gliding pill indicators on `#nav-dock` (`.nav-glide-pill`) and all 4 `.browser-tab-strip` bars (`.tab-glide-bar`, auto-synced via `MutationObserver`), subtle 3D perspective focus (`.is-focused` / `.is-receded-left` / `.is-receded-right`) on `#highlights-track`, scoped Object Click Momentum (`initChipClickMomentum()`) on `#stack` `.skill-chip` and `#leadership-strip` `.award-row-btn`, and the visual declutter pass (removing redundant eyebrows and `.skill-index` counters, updating `Explore GitHub` to `View GitHub`, and dialling up hardware bezel Click Path Reveal aperture).
   * Added three zero-dependency signature interaction upgrades from the `ui-unslop` v2.1.0 Decision Matrix (`?v=20261129a`): (1) Click Path Reveal (`clip-path: inset(...)` via `IntersectionObserver`) across `#about` and the three scroll-stage hardware bezels (`#showcase-agent-tracer`, `#showcase-meeting-prep`, `#showcase-uq-xai`), settling cleanly to `clip-path: none` once revealed; (2) Card-Origin Genie / FLIP modal morph on `#closer-look-backdrop` / `.closer-look-sheet` using the Web Animations API (`300ms` ease-out expansion from the clicked card, `170ms` subtle body cross-settle on Prev/Next, and `220ms` reverse collapse back into the visible card on close); and (3) scoped Gigantic Build staged assembly (`50ms` per-tile stagger + `50ms` trailing `.bento-delta-pill` settle + top hairline sweep) on `#bento-specs-grid`, with full `@media (prefers-reduced-motion: reduce)` fallbacks and 0 findings in `unslop_audit.py` across all 8 files (including fixing 3 remaining `transition: all` lines in `sandbox/agent-tracer/index.html`).
   * Completed the `ui-unslop` v2.0.0 audit (`unslop_audit.py` v2.0 + 110-Point Checklist) across all 9 repository files and all 3 embedded sandboxes to reach 0 findings (`?v=20261109a`): consolidated all scroll listeners in `app.js` into a single coalesced `onViewportScroll()` `requestAnimationFrame` loop, replaced dead anchor links and scroll listeners in `sandbox/agent-tracer/index.html` with accessible `<button type="button">` and `focusin` handlers, replaced stock placeholder company names in `index.html` and `sandbox/meeting-prep/index.html` with realistic sample enterprise names (`Meridian Financial`, `Kestrel Logistics`, `Solstice Bio`, `Vendor Tool Demo`), updated stage/sandbox viewports from `100vh` to `100dvh`, and added `@media (prefers-reduced-transparency: reduce)` solid surface fallbacks plus `:focus-visible` keyboard focus rings in `styles.css`.
