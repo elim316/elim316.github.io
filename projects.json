@@ -89,6 +89,41 @@
       "repoUrl": "https://github.com/elim316/Antigravity-Meeting-Prep-Agent"
     },
     {
+      "id": "algo-studio",
+      "title": "Algo Studio",
+      "category": "fullstack",
+      "categoryLabel": "Full-Stack & DevTools",
+      "year": "2026",
+      "summary": "Interactive 120-day software engineering interview coach shipped as an offline progressive web app and developer sidecar. Features 286 runnable problems, 596 hidden edge cases, a Python Tutor heap and AST visualiser, empirical Big-O plotting, and a Think-Aloud grader.",
+      "architecture": "Zero-backend browser workspace executing Python via Pyodide WebAssembly alongside a custom AST step tracer that renders stack frames, object graphs, and heap pointers live. Backed by a 60-test verification suite and synchronised offline storage.",
+      "stack": [
+        "JavaScript",
+        "Pyodide WASM",
+        "AST Visualiser",
+        "Offline PWA"
+      ],
+      "repoUrl": "https://github.com/elim316/algo-studio",
+      "repoLabel": "Repository",
+      "secondaryRepoUrl": "https://elim316.github.io/algo-studio/",
+      "secondaryRepoLabel": "Live App"
+    },
+    {
+      "id": "ntu-pathfinder-codelab",
+      "title": "NTU PathFinder Workshop Codelab",
+      "category": "agentic",
+      "categoryLabel": "Agentic & DevTools",
+      "year": "2026",
+      "summary": "Hands-on developer workshop codelab built for university students to create an interactive four-year degree and prerequisite skill tree planner powered by live module APIs, Model Context Protocol servers, and Google Cloud Run.",
+      "architecture": "Step-by-step guided engineering curriculum combining workspace agent rules, planning workflows, live module retrieval, interactive prerequisite graph rendering, and single-command serverless deployment to Google Cloud Run.",
+      "stack": [
+        "MCP Servers",
+        "Cloud Run",
+        "Gemini",
+        "Workshop Codelab"
+      ],
+      "repoUrl": "https://github.com/elim316/ntu-pathfinder-codelab"
+    },
+    {
       "id": "eduverse",
       "title": "EduVerse",
       "category": "fullstack",
