@@ -5017,6 +5017,172 @@ select:focus-visible,
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   Signature Bespoke Interaction Styles (ui-unslop v2.1 Decision Matrix)
+   1. Click Path Reveal (outpacestudios.com) on the 4 hardware stage bezels
+   2. Card-Origin Genie / FLIP Modal Morph (joshpuckett.me) on Closer Look
+   3. Scoped Gigantic Build Assembly (joelcalifa.com) on #bento-specs-grid
+   ========================================================================== */
+
+@keyframes stageApertureHeroIn {
+  0% {
+    clip-path: inset(6% 4% 6% 4% round 28px);
+    transform: translateY(10px) scale(0.988);
+  }
+  100% {
+    clip-path: inset(0% 0% 0% 0% round 28px);
+    transform: translateY(0) scale(1);
+  }
+}
+
+#about .hardware-bezel {
+  animation: stageApertureHeroIn 560ms var(--ease-out) 220ms both;
+}
+
+.repo-showcase.scroll-stage .hardware-bezel.is-aperture-pending {
+  clip-path: inset(7% 4.5% 7% 4.5% round 28px);
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  transition:
+    clip-path 540ms var(--ease-out),
+    opacity 360ms var(--ease-out),
+    transform 540ms var(--ease-out),
+    border-color 240ms var(--ease-smooth),
+    box-shadow 280ms var(--ease-smooth);
+}
+
+.repo-showcase.scroll-stage .hardware-bezel.is-aperture-open {
+  clip-path: inset(0% 0% 0% 0% round 28px);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.repo-showcase.scroll-stage .hardware-bezel.is-aperture-settled {
+  clip-path: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* Style 2: Card-Origin Genie / FLIP Modal Morph support */
+.closer-look-sheet.is-morphing {
+  transition: none !important;
+  will-change: transform, clip-path, opacity;
+}
+
+.closer-look-backdrop.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-out);
+}
+
+@keyframes closerBodySwap {
+  0% {
+    opacity: 0.45;
+    filter: blur(2px);
+    transform: translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+.closer-look-body.is-swapping {
+  animation: closerBodySwap 170ms var(--ease-out) both;
+}
+
+/* Style 3: Scoped Gigantic Build Assembly on #bento-specs-grid */
+.apple-bento-specs.reveal-on-scroll .bento-spec-tile {
+  position: relative;
+  opacity: 0;
+  transform: translateY(14px) scale(0.975);
+  transition:
+    opacity 300ms var(--ease-out),
+    transform 320ms var(--ease-out),
+    border-color 220ms var(--ease-smooth),
+    box-shadow 240ms var(--ease-smooth);
+}
+
+.apple-bento-specs.reveal-on-scroll .bento-spec-tile::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 18px;
+  right: 18px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), rgba(56, 189, 248, 0.55), transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 320ms var(--ease-out);
+}
+
+.apple-bento-specs.reveal-on-scroll .bento-spec-tile .bento-delta-pill {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
+}
+
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile::before {
+  transform: scaleX(1);
+  opacity: 0.72;
+}
+
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile .bento-delta-pill {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(1) { transition-delay: 0ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(2) { transition-delay: 50ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(3) { transition-delay: 100ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(4) { transition-delay: 150ms; }
+
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(1)::before { transition-delay: 40ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(2)::before { transition-delay: 90ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(3)::before { transition-delay: 140ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(4)::before { transition-delay: 190ms; }
+
+/* Rule 6: Secondary delta pills settle 50ms after their parent tile */
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(1) .bento-delta-pill { transition-delay: 50ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(2) .bento-delta-pill { transition-delay: 100ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(3) .bento-delta-pill { transition-delay: 150ms; }
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:nth-child(4) .bento-delta-pill { transition-delay: 200ms; }
+
+/* Hover response stays instant (0ms delay) once tiles are settled */
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:hover {
+  transition-delay: 0ms;
+  transform: translateY(-3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #about .hardware-bezel,
+  .repo-showcase.scroll-stage .hardware-bezel.is-aperture-pending,
+  .repo-showcase.scroll-stage .hardware-bezel.is-aperture-open,
+  .apple-bento-specs.reveal-on-scroll .bento-spec-tile,
+  .apple-bento-specs.reveal-on-scroll .bento-spec-tile .bento-delta-pill {
+    animation: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition-delay: 0ms !important;
+  }
+}
+
 /* Reduced-transparency solid surface fallback for frosted glass (Check #108) */
 @media (prefers-reduced-transparency: reduce) {
   .global-nav,
