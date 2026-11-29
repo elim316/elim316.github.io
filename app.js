@@ -76,19 +76,6 @@
       secondaryRepoLabel: "Live App",
     },
     {
-      id: "ntu-pathfinder-codelab",
-      title: "NTU PathFinder Workshop Codelab",
-      category: "agentic",
-      categoryLabel: "Agentic & DevTools",
-      year: "2026",
-      summary:
-        "Hands-on developer workshop codelab built for university students to create an interactive four-year degree and prerequisite skill tree planner powered by live module APIs, Model Context Protocol servers, and Google Cloud Run.",
-      architecture:
-        "Step-by-step guided engineering curriculum combining workspace agent rules, planning workflows, live module retrieval, interactive prerequisite graph rendering, and single-command serverless deployment to Google Cloud Run.",
-      stack: ["MCP Servers", "Cloud Run", "Gemini", "Workshop Codelab"],
-      repoUrl: "https://github.com/elim316/ntu-pathfinder-codelab",
-    },
-    {
       id: "eduverse",
       title: "EduVerse",
       category: "fullstack",
@@ -501,33 +488,6 @@
           <div class="sandbox-bar">
             <span class="sandbox-readout">596 edge cases, Python Tutor AST &amp; Big-O</span>
             <span class="visual-badge">Live PWA</span>
-          </div>
-        `;
-      case "ntu-pathfinder-codelab":
-        return `
-          <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
-            <path class="trace-edge" d="M 74 30 L 116 30" />
-            <path class="trace-edge" d="M 74 66 L 116 48" />
-            <path class="trace-edge" d="M 186 38 L 228 48" />
-            <path class="trace-packet" d="M 74 30 L 116 30" />
-            <path class="trace-packet" d="M 186 38 L 228 48" />
-
-            <rect x="14" y="14" width="60" height="30" rx="6" class="trace-node node-accent" />
-            <text x="44" y="32" text-anchor="middle" class="visual-badge">Y1 CORE</text>
-            <rect x="14" y="52" width="60" height="30" rx="6" class="trace-node" />
-            <text x="44" y="70" text-anchor="middle" class="visual-label">MCP API</text>
-
-            <rect x="116" y="18" width="70" height="44" rx="7" class="trace-node node-accent" />
-            <text x="151" y="37" text-anchor="middle" class="visual-badge">SKILL TREE</text>
-            <text x="151" y="51" text-anchor="middle" class="deck-svg-label">4-Year DAG</text>
-
-            <rect x="228" y="24" width="78" height="48" rx="8" class="trace-node node-accent" />
-            <text x="267" y="45" text-anchor="middle" class="visual-badge">CLOUD RUN</text>
-            <text x="267" y="60" text-anchor="middle" class="deck-svg-label">1-Cmd Deploy</text>
-          </svg>
-          <div class="sandbox-bar">
-            <span class="sandbox-readout">Interactive prerequisite graph &amp; Cloud Run lab</span>
-            <span class="visual-badge">NTU Workshop</span>
           </div>
         `;
       case "eduverse":
@@ -2188,6 +2148,8 @@
       excludedRepos: [
         "elim316",
         "elim316.github.io",
+        "ntu-pathfinder-codelab",
+        "resume-studio",
         "CSC2106-IoT",
         "WeatherPredictor",
         "yolov6-object-detector",
@@ -2224,7 +2186,7 @@
     if (!config.autoDiscoverNewGithubRepos || !config.githubUsername) return;
 
     try {
-      const cacheKey = `gh_repos_v6_${config.githubUsername}`;
+      const cacheKey = `gh_repos_v7_${config.githubUsername}`;
       let repos = null;
       const cachedRaw = sessionStorage.getItem(cacheKey);
       if (cachedRaw) {
