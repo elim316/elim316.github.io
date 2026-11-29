@@ -873,10 +873,10 @@
         readout: "Tab 01 / 04",
         nextTabLabel: "Next tab: Grab \u2192",
         story:
-          "Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing Gemini for Science (3D protein structure visualisers powered by scientific models such as AlphaFold) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
+          "Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing FoldRun (Gemini and ADK orchestration of AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
         tags: [
           "Antigravity Tracer (1st Place)",
-          "Gemini for Science (3D AlphaFold)",
+          "FoldRun (3D AlphaFold + Gemini)",
           "4,000+ Engineers Trained",
         ],
       },
