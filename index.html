@@ -63,10 +63,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130b" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261130a" />
+  <link rel="stylesheet" href="styles.css?v=20261130b" />
 </head>
 <body>
   <!-- Frosted Global Navigation Bar -->
@@ -126,15 +126,10 @@
       <div class="iphone-studio-shell">
         <div class="iphone-3d-viewport" id="iphone-3d-viewport">
           <div class="iphone-3d-rig" id="iphone-3d-rig">
-            <!-- Extruded Natural Titanium 3D Chassis Depth Slices -->
+            <!-- Extruded Natural Titanium 3D Chassis Depth Slices (GPU-optimised 4-plane stack) -->
             <span class="iphone-depth-slice s1" aria-hidden="true"></span>
             <span class="iphone-depth-slice s2" aria-hidden="true"></span>
             <span class="iphone-depth-slice s3" aria-hidden="true"></span>
-            <span class="iphone-depth-slice s4" aria-hidden="true"></span>
-            <span class="iphone-depth-slice s5" aria-hidden="true"></span>
-            <span class="iphone-depth-slice s6" aria-hidden="true"></span>
-            <span class="iphone-depth-slice s7" aria-hidden="true"></span>
-            <span class="iphone-depth-slice s8" aria-hidden="true"></span>
             <span class="iphone-depth-back" aria-hidden="true"></span>
 
             <!-- Machined Side Hardware Buttons -->
@@ -148,7 +143,7 @@
             <div class="iphone-front-shell">
               <div class="iphone-screen-bezel">
                 <div class="iphone-screen" id="iphone-intro-screen">
-                  <div class="iphone-glass-glint" aria-hidden="true"></div>
+                  <div class="iphone-glass-glint" id="iphone-glass-glint" aria-hidden="true"></div>
 
                   <!-- Status Bar + Dynamic Island -->
                   <div class="iphone-status-bar">
@@ -2539,6 +2534,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261130a"></script>
+  <script src="app.js?v=20261130b"></script>
 </body>
 </html>
