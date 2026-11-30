@@ -496,6 +496,10 @@ textarea {
   color: #79c0ff;
 }
 
+.apple-pill.solid .brand-icon {
+  color: #ffffff;
+}
+
 .chapter-pill,
 .mini-card-title,
 .timeline-tag,
@@ -5327,37 +5331,39 @@ html[data-theme="dark"] .nav-glide-pill {
 }
 
 /* ==========================================================================
-   3D Titanium iPhone Studio Intro (#iphone-intro) & Algo Studio 3D Showcase
-   (?v=20261130b)
+   3D Titanium iPhone Pocket Card inside #closing-cta (?v=20261130c)
    ========================================================================== */
 
-.iphone-intro-stage {
+.closing-cta-card.closing-cta-with-phone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 36px;
+  padding: 36px 40px;
+}
+
+.closing-cta-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  min-width: 0;
+}
+
+.iphone-pocket-hint {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.iphone-pocket-stage {
   position: relative;
-  min-height: calc(100dvh - 44px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 24px 26px;
-  background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
-  border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
   contain: layout style;
   user-select: none;
   -webkit-user-select: none;
-}
-
-html[data-theme="dark"] .iphone-intro-stage {
-  background: linear-gradient(180deg, #000000 0%, #0b0b0e 100%);
-}
-
-.iphone-studio-shell {
-  width: 100%;
-  max-width: var(--max-width);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
 }
 
 .iphone-3d-viewport {
@@ -5366,8 +5372,8 @@ html[data-theme="dark"] .iphone-intro-stage {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  perspective: 1400px;
-  padding: 10px 44px 28px;
+  perspective: 1300px;
+  padding: 12px 24px 18px;
   cursor: grab;
   touch-action: pan-y;
   user-select: none;
@@ -5380,20 +5386,19 @@ html[data-theme="dark"] .iphone-intro-stage {
 
 .iphone-3d-rig {
   position: relative;
-  width: 266px;
-  height: 544px;
+  width: 218px;
+  height: 442px;
   transform-style: preserve-3d;
-  transform: scale3d(1, 1, 1) rotateX(4deg) rotateY(-10deg);
+  transform: scale3d(1, 1, 1) rotateX(4deg) rotateY(-12deg);
   will-change: transform;
-  transition: opacity 420ms var(--ease-out);
+  transition: opacity 320ms var(--ease-out);
 }
 
 .iphone-3d-rig.is-diving {
   transition:
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 420ms var(--ease-out);
-  transform: scale3d(2.35, 2.35, 1) translateZ(90px) rotateX(0deg) rotateY(0deg) !important;
-  opacity: 0 !important;
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms var(--ease-out);
+  transform: scale3d(1.08, 1.08, 1) rotateX(0deg) rotateY(0deg) !important;
 }
 
 /* Machined Natural Titanium Extruded Depth Slices (GPU-optimised 4-plane stack) */
@@ -5401,7 +5406,7 @@ html[data-theme="dark"] .iphone-intro-stage {
 .iphone-depth-back {
   position: absolute;
   inset: 0;
-  border-radius: 48px;
+  border-radius: 40px;
   pointer-events: none;
   backface-visibility: hidden;
 }
@@ -5448,7 +5453,7 @@ html[data-theme="dark"] .iphone-depth-back {
 /* Physical Machined Side Buttons */
 .iphone-hw-btn {
   position: absolute;
-  width: 4px;
+  width: 3.5px;
   border-radius: 3px;
   background: linear-gradient(180deg, #e7e5e0 0%, #9b9891 52%, #d4d2cc 100%);
   transform: translateZ(-6px);
@@ -5462,32 +5467,32 @@ html[data-theme="dark"] .iphone-hw-btn {
 
 .iphone-hw-btn.btn-action {
   left: -3px;
-  top: 108px;
-  height: 24px;
+  top: 88px;
+  height: 20px;
 }
 
 .iphone-hw-btn.btn-vol-up {
   left: -3px;
-  top: 148px;
-  height: 44px;
+  top: 120px;
+  height: 36px;
 }
 
 .iphone-hw-btn.btn-vol-down {
   left: -3px;
-  top: 202px;
-  height: 44px;
+  top: 164px;
+  height: 36px;
 }
 
 .iphone-hw-btn.btn-power {
   right: -3px;
-  top: 162px;
-  height: 66px;
+  top: 132px;
+  height: 54px;
 }
 
 .iphone-hw-btn.btn-camera {
   right: -3px;
-  top: 344px;
-  height: 42px;
+  top: 280px;
+  height: 34px;
 }
 
 /* Ceramic Shield Front Titanium Rim & Glass Bezel */
@@ -5495,8 +5500,8 @@ html[data-theme="dark"] .iphone-hw-btn {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 48px;
-  padding: 4px;
+  border-radius: 40px;
+  padding: 3.5px;
   background: linear-gradient(
     135deg,
     #f3f2ee 0%,
@@ -5529,8 +5534,8 @@ html[data-theme="dark"] .iphone-front-shell {
 .iphone-screen-bezel {
   width: 100%;
   height: 100%;
-  border-radius: 44px;
-  padding: 8px;
+  border-radius: 36px;
+  padding: 6.5px;
   background: #0d0d10;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
@@ -5539,8 +5544,8 @@ html[data-theme="dark"] .iphone-front-shell {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 36px;
-  padding: 12px 14px 10px;
+  border-radius: 30px;
+  padding: 10px 11px 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -5593,12 +5598,12 @@ html[data-theme="dark"] .iphone-glass-glint {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4px;
-  height: 22px;
+  padding: 0 3px;
+  height: 18px;
 }
 
 .iphone-status-time {
-  font-size: 0.72rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
@@ -5608,20 +5613,20 @@ html[data-theme="dark"] .iphone-glass-glint {
   left: 50%;
   top: 0;
   transform: translateX(-50%);
-  width: 76px;
-  height: 22px;
+  width: 62px;
+  height: 18px;
   border-radius: 999px;
   background: #0a0a0c;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: 7px;
+  padding-right: 6px;
   box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.1);
 }
 
 .iphone-island-lens {
-  width: 8px;
-  height: 8px;
+  width: 6.5px;
+  height: 6.5px;
   border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #3b82f6 0%, #111827 55%, #020617 100%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
@@ -5630,7 +5635,7 @@ html[data-theme="dark"] .iphone-glass-glint {
 .iphone-status-icons {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   opacity: 0.85;
 }
 
@@ -5642,19 +5647,19 @@ html[data-theme="dark"] .iphone-glass-glint {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-top: 10px;
-  gap: 2px;
+  margin-top: 6px;
+  gap: 1px;
 }
 
 .iphone-lock-date {
-  font-size: 0.72rem;
+  font-size: 0.63rem;
   font-weight: 500;
   color: var(--text-muted);
 }
 
 .iphone-lock-clock {
   font-family: var(--font-display);
-  font-size: 2.75rem;
+  font-size: 2.15rem;
   font-weight: 700;
   line-height: 1.02;
   letter-spacing: -0.04em;
@@ -5662,16 +5667,16 @@ html[data-theme="dark"] .iphone-glass-glint {
 }
 
 .iphone-identity-chip {
-  margin-top: 10px;
+  margin-top: 8px;
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 10px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.76);
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.78);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
   text-align: left;
 }
 
@@ -5681,13 +5686,13 @@ html[data-theme="dark"] .iphone-identity-chip {
 }
 
 .iphone-mini-monogram {
-  width: 30px;
-  height: 30px;
-  border-radius: 9px;
+  width: 26px;
+  height: 26px;
+  border-radius: 7.5px;
   background: #1d1d1f;
   color: #ffffff;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.68rem;
   font-weight: 700;
   display: inline-flex;
   align-items: center;
@@ -5708,37 +5713,37 @@ html[data-theme="dark"] .iphone-mini-monogram {
 
 .iphone-identity-name {
   font-family: var(--font-display);
-  font-size: 0.84rem;
+  font-size: 0.74rem;
   font-weight: 600;
   line-height: 1.2;
 }
 
 .iphone-identity-role {
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   color: var(--text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* Primary Interactive Entry Card on Screen */
+/* Primary Quick-Jump Card on Screen */
 .iphone-entry-card {
   position: relative;
   z-index: 3;
   width: 100%;
   text-align: left;
-  padding: 13px 13px 12px;
-  border-radius: 20px;
+  padding: 10px 10px 9px;
+  border-radius: 16px;
   border: 1px solid rgba(0, 113, 227, 0.24);
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
-    0 10px 24px rgba(0, 113, 227, 0.12);
+    0 8px 18px rgba(0, 113, 227, 0.1);
   color: inherit;
   cursor: pointer;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
   transition:
     transform 220ms var(--ease-out),
     border-color 200ms var(--ease-smooth),
@@ -5750,13 +5755,13 @@ html[data-theme="dark"] .iphone-entry-card {
   border-color: rgba(41, 151, 255, 0.34);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 12px 26px rgba(0, 0, 0, 0.45);
+    0 10px 20px rgba(0, 0, 0, 0.42);
 }
 
 .iphone-entry-card:hover {
   transform: translateY(-2px);
   border-color: var(--apple-blue);
-  box-shadow: 0 14px 28px rgba(0, 113, 227, 0.2);
+  box-shadow: 0 10px 22px rgba(0, 113, 227, 0.18);
 }
 
 .iphone-entry-card:active {
@@ -5771,7 +5776,7 @@ html[data-theme="dark"] .iphone-entry-card {
 }
 
 .iphone-entry-kicker {
-  font-size: 0.6rem;
+  font-size: 0.54rem;
   font-weight: 700;
   letter-spacing: 0.05em;
   color: var(--apple-blue);
@@ -5779,11 +5784,11 @@ html[data-theme="dark"] .iphone-entry-card {
 }
 
 .iphone-entry-pill {
-  padding: 3px 9px;
+  padding: 2.5px 8px;
   border-radius: 999px;
   background: var(--apple-blue);
   color: #ffffff;
-  font-size: 0.68rem;
+  font-size: 0.6rem;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -5791,22 +5796,22 @@ html[data-theme="dark"] .iphone-entry-card {
 
 .iphone-entry-title {
   font-family: var(--font-display);
-  font-size: 0.9rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  line-height: 1.28;
+  line-height: 1.25;
   letter-spacing: -0.015em;
 }
 
 .iphone-entry-orgs {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .iphone-entry-orgs span {
-  font-size: 0.62rem;
+  font-size: 0.54rem;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 5.5px;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.06);
   color: var(--text-secondary);
@@ -5823,9 +5828,9 @@ html[data-theme="dark"] .iphone-entry-orgs span {
   z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
-  padding: 8px;
-  border-radius: 22px;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 18px;
   background: rgba(255, 255, 255, 0.64);
   border: 1px solid rgba(15, 23, 42, 0.08);
 }
@@ -5839,10 +5844,10 @@ html[data-theme="dark"] .iphone-app-dock {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 6px 4px;
+  gap: 3px;
+  padding: 4px 2px;
   border: none;
-  border-radius: 14px;
+  border-radius: 11px;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -5865,9 +5870,9 @@ html[data-theme="dark"] .iphone-app-tile:hover {
 }
 
 .iphone-app-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8.5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -5887,7 +5892,7 @@ html[data-theme="dark"] .iphone-app-tile:hover {
 }
 
 .iphone-app-label {
-  font-size: 0.64rem;
+  font-size: 0.56rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -5896,9 +5901,9 @@ html[data-theme="dark"] .iphone-app-tile:hover {
   position: relative;
   z-index: 2;
   display: block;
-  width: 88px;
-  height: 4px;
-  margin: 4px auto 0;
+  width: 72px;
+  height: 3.5px;
+  margin: 3px auto 0;
   border-radius: 999px;
   background: rgba(15, 23, 42, 0.28);
 }
@@ -5908,14 +5913,14 @@ html[data-theme="dark"] .iphone-home-bar {
 }
 
 .iphone-studio-shadow {
-  width: 248px;
-  height: 26px;
-  margin-top: 18px;
+  width: 196px;
+  height: 20px;
+  margin-top: 14px;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(15, 23, 42, 0.22) 0%,
-    rgba(15, 23, 42, 0.08) 46%,
+    rgba(15, 23, 42, 0.2) 0%,
+    rgba(15, 23, 42, 0.07) 46%,
     transparent 74%
   );
   transform: translate3d(8px, 0, 0) scaleX(0.96);
@@ -5932,50 +5937,15 @@ html[data-theme="dark"] .iphone-studio-shadow {
   );
 }
 
-.iphone-intro-caption {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.iphone-intro-hint {
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.iphone-skip-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-elevated);
-  color: var(--text-secondary);
-  font-size: 0.8rem;
-  font-weight: 500;
-  transition:
-    color 180ms var(--ease-smooth),
-    border-color 180ms var(--ease-smooth),
-    transform 180ms var(--ease-out);
-}
-
-.iphone-skip-link:hover {
-  color: var(--apple-blue);
-  border-color: var(--apple-blue);
-  transform: translateY(1px);
-}
-
-@media (max-height: 760px) {
-  .iphone-3d-rig {
-    width: 236px;
-    height: 482px;
+@media (max-width: 860px) {
+  .closing-cta-card.closing-cta-with-phone {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 28px 24px;
   }
 
-  .iphone-lock-clock {
-    font-size: 2.3rem;
+  .iphone-3d-viewport {
+    padding: 8px 12px 12px;
   }
 }
 
@@ -5984,329 +5954,15 @@ html[data-theme="dark"] .iphone-studio-shadow {
     height: auto;
   }
 
-  .iphone-intro-stage {
-    padding: 14px 16px 22px;
-  }
-
-  .iphone-3d-viewport {
-    padding: 6px 12px 20px;
-  }
-
   .iphone-3d-rig {
-    width: 248px;
-    height: 506px;
+    width: 208px;
+    height: 422px;
   }
-}
-
-/* ==========================================================================
-   Option 1: Algo Studio Interactive 3D iPhone PWA Showcase (Card & Modal)
-   ========================================================================== */
-
-.algo-device-stage {
-  display: grid;
-  grid-template-columns: 78px minmax(0, 1fr);
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  height: 112px;
-  padding: 0 6px;
-  text-align: left;
-  perspective: 900px;
-}
-
-#closer-look-visual .algo-device-stage {
-  grid-template-columns: 164px minmax(0, 1fr);
-  height: auto;
-  gap: 24px;
-  padding: 14px 18px 12px;
-}
-
-.algo-3d-phone-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  perspective: 900px;
-}
-
-.algo-3d-phone {
-  position: relative;
-  width: 66px;
-  height: 106px;
-  border-radius: 14px;
-  padding: 2.5px;
-  background: linear-gradient(135deg, #e7e5e0 0%, #9b9891 45%, #d6d4ce 100%);
-  transform-style: preserve-3d;
-  transform: rotateX(5deg) rotateY(-14deg);
-  will-change: transform;
-  box-shadow:
-    -4px 6px 14px rgba(15, 23, 42, 0.18),
-    -2px 0 0 #9f9c95;
-  transition:
-    transform 280ms var(--ease-out),
-    box-shadow 280ms var(--ease-out);
-}
-
-.algo-3d-phone.is-tilting {
-  transition: none;
-}
-
-#closer-look-visual .algo-3d-phone {
-  width: 138px;
-  height: 218px;
-  border-radius: 24px;
-  padding: 4px;
-  box-shadow:
-    -5px 8px 18px rgba(15, 23, 42, 0.2),
-    -3px 0 0 #9f9c95;
-}
-
-html[data-theme="dark"] .algo-3d-phone {
-  background: linear-gradient(135deg, #56565c 0%, #242428 50%, #44444a 100%);
-  box-shadow:
-    -4px 8px 16px rgba(0, 0, 0, 0.6),
-    -2px 0 0 #2e2e33;
-}
-
-.algo-3d-phone[data-mode="ast"] {
-  transform: rotateX(4deg) rotateY(14deg);
-  box-shadow:
-    4px 6px 14px rgba(15, 23, 42, 0.18),
-    2px 0 0 #9f9c95;
-}
-
-.algo-3d-phone[data-mode="bigo"] {
-  transform: rotateX(3deg) rotateY(0deg);
-  box-shadow: 0 8px 18px rgba(0, 113, 227, 0.2);
-}
-
-.algo-3d-bezel {
-  width: 100%;
-  height: 100%;
-  border-radius: 11.5px;
-  padding: 3px;
-  background: #0d0d10;
-}
-
-#closer-look-visual .algo-3d-bezel {
-  border-radius: 20px;
-  padding: 5px;
-}
-
-.algo-3d-screen {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 9px;
-  padding: 5px 4px 4px;
-  background: linear-gradient(180deg, #f8fafd 0%, #eef4fb 100%);
-  color: #1d1d1f;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  overflow: hidden;
-  text-align: center;
-}
-
-#closer-look-visual .algo-3d-screen {
-  border-radius: 16px;
-  padding: 10px 9px 8px;
-}
-
-html[data-theme="dark"] .algo-3d-screen {
-  background: linear-gradient(180deg, #131620 0%, #0d1017 100%);
-  color: #f5f5f7;
-}
-
-.algo-mini-island {
-  width: 18px;
-  height: 4px;
-  border-radius: 999px;
-  background: #0a0a0c;
-  margin: 0 auto 3px;
-  flex-shrink: 0;
-}
-
-#closer-look-visual .algo-mini-island {
-  width: 38px;
-  height: 8px;
-  margin-bottom: 8px;
-}
-
-.algo-screen-pane {
-  display: none;
-  flex-direction: column;
-  gap: 3px;
-  flex: 1;
-  min-height: 0;
-}
-
-#closer-look-visual .algo-screen-pane {
-  gap: 5px;
-}
-
-.algo-screen-pane.is-active {
-  display: flex;
-}
-
-.algo-scr-kicker {
-  font-size: 0.42rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--apple-blue);
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-#closer-look-visual .algo-scr-kicker {
-  font-size: 0.64rem;
-}
-
-.algo-scr-stat {
-  font-family: var(--font-display);
-  font-size: 0.56rem;
-  font-weight: 700;
-  line-height: 1.12;
-}
-
-#closer-look-visual .algo-scr-stat {
-  font-size: 0.92rem;
-}
-
-.algo-scr-card {
-  padding: 2px 3px;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid rgba(15, 23, 42, 0.08);
-  font-size: 0.41rem;
-  font-weight: 600;
-  line-height: 1.15;
-}
-
-.algo-scr-card--extra {
-  display: none;
-}
-
-#closer-look-visual .algo-scr-card {
-  padding: 6px 7px;
-  border-radius: 6px;
-  font-size: 0.68rem;
-}
-
-#closer-look-visual .algo-scr-card--extra {
-  display: block;
-}
-
-html[data-theme="dark"] .algo-scr-card {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.12);
-}
-
-.algo-scr-pass {
-  margin-top: auto;
-  padding: 2px 4px;
-  border-radius: 4px;
-  background: rgba(16, 185, 129, 0.14);
-  color: #047857;
-  font-size: 0.43rem;
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-html[data-theme="dark"] .algo-scr-pass {
-  color: #34d399;
-}
-
-#closer-look-visual .algo-scr-pass {
-  font-size: 0.64rem;
-  padding: 5px 6px;
-  border-radius: 6px;
-}
-
-.algo-bigo-svg {
-  width: 100%;
-  height: 36px;
-  display: block;
-}
-
-#closer-look-visual .algo-bigo-svg {
-  height: 90px;
-}
-
-.algo-device-specs {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 4px;
-  min-width: 0;
-}
-
-#closer-look-visual .algo-device-specs {
-  gap: 6px;
-}
-
-.algo-spec-title {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-
-#closer-look-visual .algo-spec-title {
-  font-size: 1rem;
-}
-
-.algo-spec-desc {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  line-height: 1.36;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-#closer-look-visual .algo-spec-desc {
-  font-size: 0.85rem;
-  line-height: 1.4;
-  display: block;
-  overflow: visible;
-}
-
-.algo-spec-metrics {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-top: 2px;
-}
-
-#closer-look-visual .algo-spec-metrics {
-  gap: 5px;
-}
-
-.algo-spec-chip {
-  font-size: 0.62rem;
-  font-weight: 600;
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-subtle);
-  white-space: nowrap;
-}
-
-#closer-look-visual .algo-spec-chip {
-  font-size: 0.74rem;
-  padding: 3px 9px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .iphone-3d-rig,
-  .iphone-3d-rig.is-diving,
-  .algo-3d-phone {
+  .iphone-3d-rig.is-diving {
     transform: none !important;
     transition: none !important;
     opacity: 1 !important;
