@@ -2,24 +2,6 @@
   "use strict";
 
   const PROJECTS = [
-    /* [JUMPGATE HIDDEN: UNCOMMENT THIS OBJECT TO RE-ENABLE JUMPGATE IN PROJECTS]
-    {
-      id: "jumpgate-agentic-lz",
-      title: "Jumpgate: Zero-Trust Agentic AI Landing Zone & Vending Machine",
-      category: "agentic",
-      categoryLabel: "Agentic & Cloud Security",
-      year: "2026",
-      summary:
-        "Self-service Dual-VPC cloud landing zone and 14-step Vending Machine Agent that compresses 4 to 6 weeks of setup and IM8 security verification into under 3 minutes, driving $1.96M in realised public sector ARR (+$1.46M pipeline).",
-      architecture:
-        "Separates Ingress (Regional HTTPS ALB with TLS 1.3, Cloud Armor OWASP WAF, Serverless NEG, IAM-locked Cloud Run) from Egress (Secure Web Proxy Layer 7 domain allowlisting, Private Service Connect to the Gemini platform, non-root SHA-256 pinned containers) in Terraform. Paired with a 4-agent, 14-step ADLC pipeline enforcing an >=0.85 LLM-as-a-Judge quality gate and passing 14/14 Ingress runtime and 18/18 Egress static security checks.",
-      stack: ["Terraform", "Dual-VPC & PSC", "14-Step ADLC", "IM8 Security"],
-      repoUrl: "https://github.com/RZOWQ/trainee-project-jumpgate-agentic-lz",
-      repoLabel: "Landing Zone Repo",
-      secondaryRepoUrl: "https://github.com/jarrettyeo/vending-machine-agent",
-      secondaryRepoLabel: "Vending Machine Repo",
-    },
-    */
     {
       id: "agent-tracer",
       title: "Antigravity Agent Tracer Plugin",
@@ -224,6 +206,420 @@
 }`,
   };
 
+  const PROJECT_TRADEOFFS = {
+    "agent-tracer":
+      "Chose passive local JSONL log tailing over runtime monkey-patching so teams can inspect any multi-agent run with zero SDK lock-in, zero latency overhead on agent execution, and clean separation between host tooling and user code.",
+    "antigravity-harness":
+      "Built on direct Connect-RPC token telemetry and CSS Grid panes instead of heavy Electron wrappers so engineers can monitor 200k-token context pressure across four live sessions with minimal memory footprint.",
+    "meeting-prep-agent":
+      "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, guaranteeing zero fabricated URLs or speaker titles before delivery.",
+    "algo-studio":
+      "Compiled Python 3 and SQLite 3 directly in browser WebAssembly (Pyodide) rather than hosting a remote code-execution backend, eliminating server cost, cold starts, and sandbox security surface while enabling full offline PWA support.",
+    eduverse:
+      "Deployed the frontend on Cloudflare Workers edge runtimes while isolating PyTorch knowledge-tracing inference in Python, keeping lesson interactions sub-50ms globally without over-provisioning GPU compute.",
+    mindsync:
+      "Standardised on PostgreSQL Row-Level Security inside Supabase instead of a bespoke multi-tenant auth layer, cutting boilerplate for four volunteer roles while enforcing strict centre-level data boundaries.",
+    "multi-cloud-serverless":
+      "Kept frontend hosting on Vercel while declaring AWS serverless backend primitives in reusable Terraform modules so infrastructure stays cloud-portable and reproducible through GitHub Actions.",
+    "uq-xai-battery":
+      "Selected distribution-free Adaptive Conformal Inference over raw Monte Carlo Dropout alone so 95.2% coverage holds even under battery degradation distribution shift across unseen McMaster and Oxford cells.",
+    "semantic-segmentation":
+      "Paired a single DeepLabV3+ ResNet50 segmentation backbone with lightweight BLIP captioning rather than running a heavy end-to-end multimodal transformer per frame, keeping webcam inference smooth on commodity hardware.",
+    "transport-gpt":
+      "Decoupled real-time YOLOv3 frame counting from LangChain natural-language synthesis so camera detection never stalls waiting on LLM token generation during peak traffic bursts.",
+    "panasonic-hvac":
+      "Chose Svelte compiled reactivity and persistent WebSockets over polling REST endpoints so live 3D Three.js floor plans reflect multi-floor thermal shifts without DOM diffing bottlenecks.",
+    "operation-guardian":
+      "Containerised Whisper ASR, structured NLP parsing, and vision-language detection into modular stages so each model could be benchmarked and swapped independently under competition latency budgets.",
+    onlynotes:
+      "Adopted Jetpack Compose with unidirectional MVVM state and Firestore offline caching so study groups keep annotating flashcards cleanly on flaky campus networks.",
+    lobangcube:
+      "Built in pure Python and Streamlit instead of a full SPA stack to prioritise rapid cashflow scenario modelling and transparent spreadsheet-free variance charts.",
+    "foldrun-showcase":
+      "Orchestrates GPU-heavy folding models (AlphaFold 2/3, OpenFold 3, Boltz-2) asynchronously on Google Cloud Batch and GKE while keeping interactive 3Dmol.js rendering client-side so researchers get responsive structural exploration through natural conversation.",
+  };
+
+  const SPECIAL_SHOWCASES = {
+    "foldrun-showcase": {
+      id: "foldrun-showcase",
+      title: "FoldRun: Conversational 3D Protein Structure Prediction",
+      category: "ml",
+      categoryLabel: "Gemini AI for Science",
+      year: "2026",
+      summary:
+        "Showcased at the A*STAR Champions of AI booth for 100+ scientists and researchers. Orchestrates AlphaFold 2/3, OpenFold 3, and Boltz-2 through Gemini and Google ADK with an interactive browser 3D protein viewer and automated pLDDT, PAE, and ipTM structural analysis.",
+      architecture:
+        "Combines a Gemini and Google Agent Development Kit (ADK) conversational agent with asynchronous Google Cloud Batch and GKE GPU folding pipelines across AlphaFold 2, AlphaFold 3, OpenFold 3, and Boltz-2. Renders predicted PDB and mmCIF structures interactively in the browser with per-residue pLDDT confidence colouring and interface PAE / ipTM diagnostics.",
+      tradeoff: PROJECT_TRADEOFFS["foldrun-showcase"],
+      stack: ["Gemini + ADK", "AlphaFold 2 / 3", "OpenFold 3 & Boltz-2", "3Dmol.js", "Cloud Batch"],
+      repoUrl:
+        "https://github.com/GoogleCloudPlatform/LifeSciences/tree/main/applications/protein-structure-prediction",
+      repoLabel: "Google Cloud LifeSciences Repo",
+    },
+  };
+
+  const FOLDRUN_MODELS = {
+    af3: {
+      name: "AlphaFold 3",
+      plddt: "92.4",
+      iptm: "0.89",
+      pae: "1.8 \u00C5",
+      readout: "AlphaFold 3: Complex + ligand diffusion (pLDDT 92.4)",
+      twist: 1.0,
+      pocketShift: 0,
+      confBias: 4,
+    },
+    of3: {
+      name: "OpenFold 3",
+      plddt: "89.7",
+      iptm: "0.84",
+      pae: "2.3 \u00C5",
+      readout: "OpenFold 3: Open-weights biomolecular fold (pLDDT 89.7)",
+      twist: 1.12,
+      pocketShift: 0.35,
+      confBias: -2,
+    },
+    boltz2: {
+      name: "Boltz-2",
+      plddt: "91.1",
+      iptm: "0.87",
+      pae: "2.0 \u00C5",
+      readout: "Boltz-2: Binding affinity & structure prediction (pLDDT 91.1)",
+      twist: 0.92,
+      pocketShift: -0.3,
+      confBias: 1,
+    },
+  };
+
+  let activeFoldRunCleanup = null;
+  let activeFoldRunRedraw = null;
+  let pendingFoldRunInitRaf = 0;
+
+  function stopFoldRunViewer() {
+    if (pendingFoldRunInitRaf) {
+      cancelAnimationFrame(pendingFoldRunInitRaf);
+      pendingFoldRunInitRaf = 0;
+    }
+    activeFoldRunRedraw = null;
+    if (typeof activeFoldRunCleanup === "function") {
+      try {
+        activeFoldRunCleanup();
+      } catch (_err) {
+        /* Ignore cleanup error */
+      }
+      activeFoldRunCleanup = null;
+    }
+  }
+
+  function plddtToColor(score) {
+    if (score >= 90) return "#0053d6";
+    if (score >= 70) return "#65cbf3";
+    if (score >= 50) return "#f5c400";
+    return "#ff7d45";
+  }
+
+  function initFoldRun3DViewer(container) {
+    stopFoldRunViewer();
+    if (!container) return;
+    const canvas = container.querySelector("#foldrun-3d-canvas");
+    const wrap = container.querySelector(".foldrun-canvas-wrap");
+    if (!canvas || !wrap) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let rotY = 0.45;
+    let rotX = 0.24;
+    let isDragging = false;
+    let pointerId = null;
+    let lastX = 0;
+    let lastY = 0;
+    let rafId = 0;
+    let disposed = false;
+
+    function buildProteinPoints(modelKey) {
+      const cfg = Object.prototype.hasOwnProperty.call(FOLDRUN_MODELS, modelKey)
+        ? FOLDRUN_MODELS[modelKey]
+        : FOLDRUN_MODELS.af3;
+      const pts = [];
+      const count = 148;
+      for (let i = 0; i < count; i += 1) {
+        const t = i / (count - 1);
+        let x = 0;
+        let y = 0;
+        let z = 0;
+        let plddt = 92;
+
+        if (t < 0.38) {
+          /* Alpha-helix domain A */
+          const u = t / 0.38;
+          const ang = u * Math.PI * 6.5 * cfg.twist;
+          x = -1.58 + u * 1.1 + Math.cos(ang) * 0.26;
+          y = -0.68 + u * 1.1 + Math.sin(ang) * 0.14;
+          z = Math.sin(ang) * 0.32;
+          plddt = 94 - Math.abs(u - 0.5) * 6 + cfg.confBias;
+        } else if (t < 0.62) {
+          /* Flexible catalytic linker loop */
+          const u = (t - 0.38) / 0.24;
+          const arc = Math.sin(u * Math.PI);
+          x = -0.48 + u * 1.04;
+          y = 0.42 + arc * (0.4 + cfg.pocketShift * 0.16);
+          z = Math.cos(u * Math.PI * 2) * 0.38 + cfg.pocketShift * 0.26;
+          plddt = 58 + (1 - arc) * 26 + cfg.confBias;
+        } else {
+          /* Alpha-helix + beta-hairpin domain B */
+          const u = (t - 0.62) / 0.38;
+          const ang = u * Math.PI * 7.2 * cfg.twist;
+          x = 0.56 + u * 1.1 + Math.sin(ang) * 0.24;
+          y = 0.42 - u * 1.12 + Math.cos(ang) * 0.16;
+          z = Math.cos(ang) * 0.34 - 0.1;
+          plddt = (u > 0.86 ? 46 : 89 - Math.abs(u - 0.45) * 14) + cfg.confBias;
+        }
+
+        pts.push({
+          x,
+          y,
+          z,
+          plddt: Math.max(32, Math.min(98, plddt)),
+          isPocket: i === 74 || i === 75,
+        });
+      }
+      return pts;
+    }
+
+    let backbone = buildProteinPoints("af3");
+    let cssW = 540;
+    let cssH = 248;
+
+    function resizeCanvas() {
+      const nextW = Math.max(240, Math.round(wrap.clientWidth || wrap.getBoundingClientRect().width));
+      const nextH = Math.max(180, Math.round(wrap.clientHeight || wrap.getBoundingClientRect().height));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const targetW = Math.round(nextW * dpr);
+      const targetH = Math.round(nextH * dpr);
+      if (cssW !== nextW || cssH !== nextH || canvas.width !== targetW || canvas.height !== targetH) {
+        cssW = nextW;
+        cssH = nextH;
+        canvas.width = targetW;
+        canvas.height = targetH;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame();
+    }
+
+    function projectPoint(pt, cosY, sinY, cosX, sinX, scale, cx, cy) {
+      const x1 = pt.x * cosY - pt.z * sinY;
+      const z1 = pt.x * sinY + pt.z * cosY;
+      const y2 = pt.y * cosX - z1 * sinX;
+      const z2 = pt.y * sinX + z1 * cosX;
+      const depth = 4.6 + z2;
+      const persp = 4.2 / Math.max(1.2, depth);
+      return {
+        sx: cx + x1 * scale * persp,
+        sy: cy + y2 * scale * persp,
+        z: z2,
+        persp,
+        plddt: pt.plddt,
+        isPocket: pt.isPocket,
+      };
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, cssW, cssH);
+      const cx = cssW * 0.5;
+      const cy = cssH * 0.48;
+      const scale = Math.min(cssW * 0.21, cssH * 0.36);
+      const cosY = Math.cos(rotY);
+      const sinY = Math.sin(rotY);
+      const cosX = Math.cos(rotX);
+      const sinX = Math.sin(rotX);
+
+      const projected = backbone.map((pt) =>
+        projectPoint(pt, cosY, sinY, cosX, sinX, scale, cx, cy)
+      );
+
+      const segments = [];
+      for (let i = 0; i < projected.length - 1; i += 1) {
+        const a = projected[i];
+        const b = projected[i + 1];
+        segments.push({
+          a,
+          b,
+          z: (a.z + b.z) * 0.5,
+          color: plddtToColor((a.plddt + b.plddt) * 0.5),
+          width: Math.max(3.2, 6.2 * ((a.persp + b.persp) * 0.5)),
+        });
+      }
+      segments.sort((u, v) => v.z - u.z);
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      for (let i = 0; i < segments.length; i += 1) {
+        const seg = segments[i];
+        /* Subtle outer rim for 3D depth separation */
+        ctx.beginPath();
+        ctx.moveTo(seg.a.sx, seg.a.sy);
+        ctx.lineTo(seg.b.sx, seg.b.sy);
+        ctx.strokeStyle = isDark ? "rgba(0, 0, 0, 0.42)" : "rgba(15, 23, 42, 0.14)";
+        ctx.lineWidth = seg.width + 2.2;
+        ctx.stroke();
+
+        /* pLDDT confidence ribbon body */
+        ctx.beginPath();
+        ctx.moveTo(seg.a.sx, seg.a.sy);
+        ctx.lineTo(seg.b.sx, seg.b.sy);
+        ctx.strokeStyle = seg.color;
+        ctx.lineWidth = seg.width;
+        ctx.stroke();
+
+        /* Top specular highlight filament */
+        ctx.beginPath();
+        ctx.moveTo(seg.a.sx, seg.a.sy - seg.width * 0.18);
+        ctx.lineTo(seg.b.sx, seg.b.sy - seg.width * 0.18);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.34)";
+        ctx.lineWidth = Math.max(1, seg.width * 0.24);
+        ctx.stroke();
+      }
+
+      /* Highlight ligand pocket anchor residue */
+      const pocket = projected[74];
+      if (pocket) {
+        ctx.beginPath();
+        ctx.arc(pocket.sx, pocket.sy, 7.5 * pocket.persp, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(0, 113, 227, 0.18)";
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = isDark ? "#60a5fa" : "#0071e3";
+        ctx.stroke();
+      }
+    }
+
+    function tick() {
+      if (disposed) return;
+      if (!isDragging && !reducedMotion && !document.hidden) {
+        rotY += 0.0065;
+      }
+      drawFrame();
+      if (!reducedMotion) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function onPointerDown(e) {
+      if (e.button !== 0 || isDragging) return;
+      isDragging = true;
+      pointerId = e.pointerId;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      wrap.classList.add("is-dragging");
+      if (typeof wrap.setPointerCapture === "function") {
+        try {
+          wrap.setPointerCapture(pointerId);
+        } catch (_err) {
+          /* Ignore pointer capture failure */
+        }
+      }
+    }
+
+    function onPointerMove(e) {
+      if (!isDragging || e.pointerId !== pointerId) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      rotY += dx * 0.012;
+      rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.01));
+      if (reducedMotion) drawFrame();
+    }
+
+    function onPointerUp(e) {
+      if (!isDragging) return;
+      if (e && pointerId !== null && e.pointerId !== pointerId) return;
+      if (pointerId !== null && typeof wrap.releasePointerCapture === "function") {
+        try {
+          wrap.releasePointerCapture(pointerId);
+        } catch (_err) {
+          /* Ignore release failure */
+        }
+      }
+      isDragging = false;
+      pointerId = null;
+      wrap.classList.remove("is-dragging");
+    }
+
+    function selectModel(modelKey) {
+      if (!Object.prototype.hasOwnProperty.call(FOLDRUN_MODELS, modelKey)) return;
+      const cfg = FOLDRUN_MODELS[modelKey];
+      backbone = buildProteinPoints(modelKey);
+      container.querySelectorAll("[data-foldrun-model]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-foldrun-model") === modelKey);
+      });
+      const plddtEl = container.querySelector('[data-role="foldrun-plddt"]');
+      const iptmEl = container.querySelector('[data-role="foldrun-iptm"]');
+      const paeEl = container.querySelector('[data-role="foldrun-pae"]');
+      const readoutEl = container.querySelector('[data-role="readout-foldrun"]');
+      if (plddtEl) plddtEl.textContent = `pLDDT ${cfg.plddt}`;
+      if (iptmEl) iptmEl.textContent = `ipTM ${cfg.iptm}`;
+      if (paeEl) paeEl.textContent = `PAE ${cfg.pae}`;
+      if (readoutEl) readoutEl.textContent = cfg.readout;
+      drawFrame();
+    }
+
+    const modelBtns = Array.from(container.querySelectorAll("[data-foldrun-model]"));
+    const btnHandlers = modelBtns.map((btn) => {
+      const handler = (e) => {
+        e.stopPropagation();
+        selectModel(btn.getAttribute("data-foldrun-model"));
+      };
+      btn.addEventListener("click", handler);
+      return { btn, handler };
+    });
+
+    wrap.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerup", onPointerUp);
+    window.addEventListener("pointercancel", onPointerUp);
+    window.addEventListener("resize", resizeCanvas, { passive: true });
+
+    let ro = null;
+    if (typeof ResizeObserver === "function") {
+      ro = new ResizeObserver(() => {
+        if (!disposed) resizeCanvas();
+      });
+      ro.observe(wrap);
+    }
+
+    activeFoldRunRedraw = drawFrame;
+    resizeCanvas();
+    if (!reducedMotion) {
+      rafId = requestAnimationFrame(tick);
+    }
+
+    activeFoldRunCleanup = () => {
+      disposed = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (ro) {
+        ro.disconnect();
+        ro = null;
+      }
+      wrap.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerUp);
+      window.removeEventListener("pointercancel", onPointerUp);
+      window.removeEventListener("resize", resizeCanvas);
+      btnHandlers.forEach(({ btn, handler }) => btn.removeEventListener("click", handler));
+    };
+  }
+
   let activeFilter = "all";
 
   let visualInstanceCounter = 0;
@@ -315,45 +711,6 @@
     const uid = ++visualInstanceCounter;
 
     switch (id) {
-      case "jumpgate-agentic-lz":
-        return `
-          <svg class="visual-svg" viewBox="0 0 320 98" aria-hidden="true">
-            <path class="trace-edge" d="M 88 50 L 114 50" />
-            <path class="trace-edge" d="M 206 38 L 232 28" />
-            <path class="trace-edge" d="M 206 62 L 232 72" />
-            <path class="trace-packet" d="M 88 50 L 114 50" />
-            <path class="trace-packet" d="M 206 38 L 232 28" />
-            <path class="trace-packet" d="M 206 62 L 232 72" />
-            <g class="clickable-node is-selected" data-jg="vpc">
-              <rect class="trace-node node-accent" x="10" y="28" width="78" height="44" rx="7" />
-              <text x="49" y="46" text-anchor="middle" class="visual-badge">INGRESS VPC</text>
-              <text x="49" y="59" text-anchor="middle" class="deck-svg-label">14/14 WAF</text>
-            </g>
-            <g class="clickable-node" data-jg="adlc">
-              <rect class="trace-node node-accent" x="114" y="26" width="92" height="48" rx="8" />
-              <text x="160" y="46" text-anchor="middle" class="visual-badge">14-STEP ADLC</text>
-              <text x="160" y="61" text-anchor="middle" class="visual-label">&lt; 3m, &gt;=0.85</text>
-            </g>
-            <g class="clickable-node" data-jg="egress">
-              <rect class="trace-node" x="232" y="10" width="78" height="36" rx="6" />
-              <text x="271" y="25" text-anchor="middle" class="visual-badge">PSC + SWP</text>
-              <text x="271" y="37" text-anchor="middle" class="deck-svg-label">18/18 Egress</text>
-            </g>
-            <g class="clickable-node" data-jg="arr">
-              <rect class="trace-node" x="232" y="54" width="78" height="36" rx="6" />
-              <text x="271" y="69" text-anchor="middle" class="visual-label">IMPACT</text>
-              <text x="271" y="81" text-anchor="middle" class="deck-svg-label">$1.96M ARR</text>
-            </g>
-          </svg>
-          <div class="sandbox-bar" data-sandbox="jumpgate">
-            <span class="sandbox-readout" data-role="readout-jumpgate">Dual-VPC: 14/14 Ingress &amp; 18/18 Egress IM8 PASS</span>
-            <div class="sandbox-pills">
-              <button type="button" class="sandbox-pill active" data-jg-btn="vpc">32/32 IM8</button>
-              <button type="button" class="sandbox-pill" data-jg-btn="adlc">&lt; 3m ADLC</button>
-              <button type="button" class="sandbox-pill" data-jg-btn="arr">$1.96M ARR</button>
-            </div>
-          </div>
-        `;
       case "agent-tracer":
         return `
           <svg class="visual-svg" viewBox="0 0 320 98" aria-hidden="true">
@@ -738,6 +1095,36 @@
             <span class="visual-badge">Streamlit + Python</span>
           </div>
         `;
+      case "foldrun-showcase":
+        return `
+          <div class="foldrun-viewer-shell">
+            <div class="foldrun-topbar">
+              <div class="foldrun-metrics-row">
+                <span class="foldrun-metric-chip is-primary" data-role="foldrun-plddt">pLDDT 92.4</span>
+                <span class="foldrun-metric-chip" data-role="foldrun-iptm">ipTM 0.89</span>
+                <span class="foldrun-metric-chip" data-role="foldrun-pae">PAE 1.8 \u00C5</span>
+              </div>
+              <div class="foldrun-plddt-legend" aria-label="AlphaFold pLDDT confidence legend">
+                <span class="foldrun-legend-item"><span class="foldrun-swatch sw-vhigh"></span>&gt;90 Very high</span>
+                <span class="foldrun-legend-item"><span class="foldrun-swatch sw-conf"></span>70-90 Confident</span>
+                <span class="foldrun-legend-item"><span class="foldrun-swatch sw-low"></span>50-70 Low</span>
+                <span class="foldrun-legend-item"><span class="foldrun-swatch sw-vlow"></span>&lt;50 Very low</span>
+              </div>
+            </div>
+            <div class="foldrun-canvas-wrap">
+              <canvas id="foldrun-3d-canvas" class="foldrun-3d-canvas" aria-label="Interactive 3D protein ribbon structure coloured by pLDDT confidence"></canvas>
+              <span class="foldrun-canvas-hint">Drag to spin 3D structure</span>
+            </div>
+          </div>
+          <div class="sandbox-bar" data-sandbox="foldrun-showcase">
+            <span class="sandbox-readout" data-role="readout-foldrun">AlphaFold 3: Complex + ligand diffusion (pLDDT 92.4)</span>
+            <div class="sandbox-pills">
+              <button type="button" class="sandbox-pill active" data-foldrun-model="af3">AlphaFold 3</button>
+              <button type="button" class="sandbox-pill" data-foldrun-model="of3">OpenFold 3</button>
+              <button type="button" class="sandbox-pill" data-foldrun-model="boltz2">Boltz-2</button>
+            </div>
+          </div>
+        `;
       default:
         return renderAutoBlueprintVisual(p);
     }
@@ -773,6 +1160,7 @@
           <div class="project-meta-line">
             <span class="project-category">${escapeHtml(getCategoryLabel(p.category, p.categoryLabel))}</span>
             <span class="project-year">${escapeHtml(p.year || "2026")}</span>
+            ${p.pushedLabel ? `<span class="project-freshness">${escapeHtml(p.pushedLabel)}</span>` : ""}
           </div>
           <h3 class="project-title">
             <a href="${escapeHtml(sanitizeHttpUrl(p.repoUrl))}" target="_blank" rel="noopener noreferrer">${escapeHtml(p.title)}</a>
@@ -842,12 +1230,13 @@
       )
       .join("");
 
-    attachCardInteractions();
+    attachCardInteractions(grid);
     attachSandboxControls();
   }
 
-  function attachCardInteractions() {
-    const toggleButtons = document.querySelectorAll(".arch-toggle-btn");
+  function attachCardInteractions(scopeEl) {
+    const root = scopeEl || document.getElementById("projects-grid") || document;
+    const toggleButtons = root.querySelectorAll(".arch-toggle-btn");
     toggleButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetId = btn.getAttribute("data-drawer-target");
@@ -858,7 +1247,7 @@
       });
     });
 
-    const closerButtons = document.querySelectorAll(".closer-look-trigger-btn");
+    const closerButtons = root.querySelectorAll(".closer-look-trigger-btn");
     closerButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const pid = btn.getAttribute("data-closer-look-id");
@@ -873,15 +1262,6 @@
 
     const chapters = {
       google: {
-        /* [JUMPGATE HIDDEN: UNCOMMENT ORIGINAL FIELDS TO RE-ENABLE JUMPGATE IN GOOGLE CHAPTER]
-        paneLabel: "JUMPGATE DUAL-VPC LANDING ZONE & 14-STEP AGENT VENDING MACHINE",
-        paneBadge: "< 3 min, 32/32 IM8, $1.96M ARR",
-        story: "At Google in Singapore, I co-architected Jumpgate, an IM8-compliant Dual-VPC AI agent landing zone and 14-step Vending Machine Agent that compresses 4 to 6 weeks of setup into under 3 minutes (passing 14/14 Ingress and 18/18 Egress security checks), driving $1.96M in realised public sector ARR (+$1.46M pipeline) and training over 4,000 engineers and students across NTU, GovTech, DBS, and A*STAR.",
-        bar1Label: "Jumpgate Dual-VPC & IM8 Security Posture",
-        bar1Val: "< 3 min, 32 / 32 Checks",
-        bar2Label: "Public Sector ARR & Buildathon Reach",
-        bar2Val: "$1.96M ARR, 4,000+ Trained",
-        */
         bezelTitle: "INTERACTIVE ENGINEERING PROFILE, GOOGLE CLOUD SINGAPORE",
         bezelStatus: "APR 2026 TO PRESENT",
         paneLabel: "CLOUD RUN, GEMINI PLATFORM & AGENT TOOLING",
@@ -962,7 +1342,6 @@
 
     const order = ["google", "grab", "astar", "beyond"];
     let currentIdx = 0;
-    let autoTimer = null;
 
     function selectChapter(key) {
       const data = chapters[key];
@@ -1000,16 +1379,8 @@
       }
     }
 
-    function stopAutoCycle() {
-      if (autoTimer) {
-        clearInterval(autoTimer);
-        autoTimer = null;
-      }
-    }
-
     tabBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        stopAutoCycle();
         const key = btn.getAttribute("data-about-tab");
         if (key) selectChapter(key);
       });
@@ -1017,7 +1388,6 @@
 
     if (nextTabBtn) {
       nextTabBtn.addEventListener("click", () => {
-        stopAutoCycle();
         currentIdx = (currentIdx + 1) % order.length;
         selectChapter(order[currentIdx]);
       });
@@ -1025,7 +1395,6 @@
 
     cardBtns.forEach((card) => {
       card.addEventListener("click", () => {
-        stopAutoCycle();
         const key = card.getAttribute("data-about-card");
         if (key) selectChapter(key);
       });
@@ -1075,7 +1444,6 @@
       const hNextLabel = document.getElementById("hero-next-tab-label");
       const hOrder = ["tracer", "research", "dossier"];
       let hIdx = 0;
-      let hTimer = null;
 
       function selectHeroTab(key) {
         const cfg = heroTabs[key];
@@ -1100,117 +1468,16 @@
 
       hTabBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
-          if (hTimer) clearInterval(hTimer);
           selectHeroTab(btn.getAttribute("data-hero-tab"));
         });
       });
 
       if (hNextBtn) {
         hNextBtn.addEventListener("click", () => {
-          if (hTimer) clearInterval(hTimer);
           hIdx = (hIdx + 1) % hOrder.length;
           selectHeroTab(hOrder[hIdx]);
         });
       }
-    }
-
-    const fJumpgate = document.getElementById("flagship-jumpgate-sandbox");
-    if (fJumpgate) {
-      const fJgStages = {
-        vpc: {
-          readout: "Dual-VPC: 14/14 Ingress & 18/18 Egress IM8 PASS",
-          badge: "14/14 IN, 18/18 OUT",
-          b1Val: "4 to 6 Weeks -> < 3 Min",
-          b1Width: "100%",
-          b2Val: "14/14 Ingress, 18/18 Egress",
-          b2Width: "100%",
-          b3Val: "$1.96M Realised + $1.46M Pipe",
-          b3Width: "96%",
-        },
-        adlc: {
-          readout: "14-Step ADLC: 4-6 wks -> < 3 min (>=0.85 Judge)",
-          badge: "14-STEP VENDING MACHINE",
-          b1Val: "3 Parallel Terraform Workstreams",
-          b1Width: "100%",
-          b2Val: "LLM-as-a-Judge >= 0.85 Gate",
-          b2Width: "98%",
-          b3Val: "70% Build Effort Reduction",
-          b3Width: "94%",
-        },
-        egress: {
-          readout: "Egress VPC: SWP L7 + PSC Gemini platform (0 Bypasses)",
-          badge: "SWP L7, PSC & DLP",
-          b1Val: "Private Service Connect (Gemini)",
-          b1Width: "100%",
-          b2Val: "Model Armor + DLP Redaction",
-          b2Width: "100%",
-          b3Val: "Zero Direct Internet Egress",
-          b3Width: "100%",
-        },
-        arr: {
-          readout: "Public Sector: $1.96M Realised + $1.46M Pipeline ARR",
-          badge: "$1.96M ARR, 4,000+ TRAINED",
-          b1Val: "$1.96M Realised Public Sector ARR",
-          b1Width: "100%",
-          b2Val: "+$1.46M Qualified Pipeline",
-          b2Width: "95%",
-          b3Val: "4,000+ Engineers & Students",
-          b3Width: "98%",
-        },
-      };
-
-      const jgReadout = document.getElementById("flagship-jg-readout");
-      const jgBadge = document.getElementById("flagship-jg-badge");
-      const jgB1Val = document.getElementById("flagship-jg-bar1-val");
-      const jgB1Fill = document.getElementById("flagship-jg-bar1-fill");
-      const jgB2Val = document.getElementById("flagship-jg-bar2-val");
-      const jgB2Fill = document.getElementById("flagship-jg-bar2-fill");
-      const jgB3Val = document.getElementById("flagship-jg-bar3-val");
-      const jgB3Fill = document.getElementById("flagship-jg-bar3-fill");
-      const jgBtns = fJumpgate.querySelectorAll("[data-fjg-btn]");
-      const jgNodes = fJumpgate.querySelectorAll("[data-fjg]");
-      const jgOrder = ["vpc", "adlc", "egress", "arr"];
-      let jgIdx = 0;
-      let jgTimer = null;
-
-      function selectFlagshipJg(key) {
-        const cfg = fJgStages[key];
-        if (!cfg) return;
-        jgIdx = Math.max(0, jgOrder.indexOf(key));
-        jgBtns.forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-fjg-btn") === key)
-        );
-        jgNodes.forEach((n) =>
-          n.classList.toggle("is-selected", n.getAttribute("data-fjg") === key)
-        );
-        if (jgReadout) jgReadout.textContent = cfg.readout;
-        if (jgBadge) jgBadge.textContent = cfg.badge;
-        if (jgB1Val) jgB1Val.textContent = cfg.b1Val;
-        if (jgB1Fill) jgB1Fill.style.width = cfg.b1Width;
-        if (jgB2Val) jgB2Val.textContent = cfg.b2Val;
-        if (jgB2Fill) jgB2Fill.style.width = cfg.b2Width;
-        if (jgB3Val) jgB3Val.textContent = cfg.b3Val;
-        if (jgB3Fill) jgB3Fill.style.width = cfg.b3Width;
-      }
-
-      jgBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (jgTimer) clearInterval(jgTimer);
-          selectFlagshipJg(btn.getAttribute("data-fjg-btn"));
-        });
-      });
-      jgNodes.forEach((node) => {
-        node.addEventListener("click", () => {
-          if (jgTimer) clearInterval(jgTimer);
-          selectFlagshipJg(node.getAttribute("data-fjg"));
-        });
-      });
-
-      jgTimer = setInterval(() => {
-        if (document.hidden) return;
-        jgIdx = (jgIdx + 1) % jgOrder.length;
-        selectFlagshipJg(jgOrder[jgIdx]);
-      }, 3600);
     }
 
     const tracerData = {
@@ -1936,13 +2203,6 @@
     if (sandboxDelegationReady) return;
     sandboxDelegationReady = true;
 
-    const jgData = {
-      vpc: "Dual-VPC: 14/14 Ingress & 18/18 Egress IM8 PASS",
-      adlc: "14-Step ADLC: 4-6 wks -> < 3 min (>=0.85 Judge)",
-      egress: "Egress VPC: SWP L7 + PSC Gemini platform (0 Bypasses)",
-      arr: "Public Sector: $1.96M Realised + $1.46M Pipeline ARR",
-    };
-
     const tracerData = {
       user: "Step #01 USER_INPUT, 12ms",
       planner: "Step #02 PLANNER, 640ms",
@@ -2004,23 +2264,6 @@
     document.addEventListener("click", (e) => {
       const target = e.target;
       if (!target || typeof target.closest !== "function") return;
-
-      const jgTrigger = target.closest("[data-jg-btn], [data-jg]");
-      if (jgTrigger) {
-        const box = jgTrigger.closest(".project-visual, #closer-look-visual, .project-visual-sandbox");
-        if (!box) return;
-        e.stopPropagation();
-        const key = jgTrigger.getAttribute("data-jg-btn") || jgTrigger.getAttribute("data-jg");
-        const readout = box.querySelector('[data-role="readout-jumpgate"]');
-        if (readout && jgData[key]) readout.textContent = jgData[key];
-        box.querySelectorAll("button[data-jg-btn]").forEach((b) =>
-          b.classList.toggle("active", b.getAttribute("data-jg-btn") === key)
-        );
-        box.querySelectorAll("[data-jg]").forEach((n) =>
-          n.classList.toggle("is-selected", n.getAttribute("data-jg") === key)
-        );
-        return;
-      }
 
       const stepTrigger = target.closest("[data-step-btn], [data-step]");
       if (stepTrigger) {
@@ -2200,13 +2443,29 @@
       ],
     };
 
+    const createTimeoutSignal = (ms) =>
+      typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+        ? AbortSignal.timeout(ms)
+        : undefined;
+
     try {
-      const res = await fetch("./projects.json", { cache: "no-cache", signal: AbortSignal.timeout(5000) });
+      const fetchOpts = { cache: "no-cache" };
+      const sig = createTimeoutSignal(5000);
+      if (sig) fetchOpts.signal = sig;
+      const res = await fetch("./projects.json", fetchOpts);
       if (res.ok) {
         const payload = await res.json();
         if (payload && typeof payload === "object") {
-          if (payload.config) {
-            config = Object.assign(config, payload.config);
+          if (payload.config && typeof payload.config === "object") {
+            if (typeof payload.config.githubUsername === "string") {
+              config.githubUsername = payload.config.githubUsername;
+            }
+            if (typeof payload.config.autoDiscoverNewGithubRepos === "boolean") {
+              config.autoDiscoverNewGithubRepos = payload.config.autoDiscoverNewGithubRepos;
+            }
+            if (Array.isArray(payload.config.excludedRepos)) {
+              config.excludedRepos = payload.config.excludedRepos;
+            }
           }
           if (Array.isArray(payload.projects) && payload.projects.length > 0) {
             PROJECTS.length = 0;
@@ -2226,29 +2485,71 @@
     try {
       const cacheKey = `gh_repos_v7_${config.githubUsername}`;
       let repos = null;
-      const cachedRaw = sessionStorage.getItem(cacheKey);
-      if (cachedRaw) {
-        const parsed = JSON.parse(cachedRaw);
-        if (parsed && Date.now() - parsed.ts < 15 * 60 * 1000) {
-          repos = parsed.data;
+      try {
+        const cachedRaw = sessionStorage.getItem(cacheKey);
+        if (cachedRaw) {
+          const parsed = JSON.parse(cachedRaw);
+          if (parsed && Array.isArray(parsed.data) && Date.now() - parsed.ts < 15 * 60 * 1000) {
+            repos = parsed.data;
+          }
         }
+      } catch (_storageErr) {
+        /* Ignore storage restrictions or malformed cache */
       }
 
       if (!repos) {
+        const ghOpts = {};
+        const ghSig = createTimeoutSignal(6000);
+        if (ghSig) ghOpts.signal = ghSig;
         const ghRes = await fetch(
           `https://api.github.com/users/${encodeURIComponent(config.githubUsername)}/repos?sort=updated&per_page=100`,
-          { signal: AbortSignal.timeout(6000) }
+          ghOpts
         );
         if (ghRes.ok) {
           repos = await ghRes.json();
-          sessionStorage.setItem(
-            cacheKey,
-            JSON.stringify({ ts: Date.now(), data: repos })
-          );
+          try {
+            sessionStorage.setItem(
+              cacheKey,
+              JSON.stringify({ ts: Date.now(), data: repos })
+            );
+          } catch (_quotaErr) {
+            /* Ignore storage quota or privacy-mode errors */
+          }
         }
       }
 
       if (!Array.isArray(repos)) return;
+
+      const repoMetaByUrl = new Map();
+      const monthFormatter = new Intl.DateTimeFormat("en-GB", {
+        month: "short",
+        year: "numeric",
+      });
+      repos.forEach((repo) => {
+        if (!repo || !repo.html_url) return;
+        const cleanUrl = sanitizeHttpUrl(String(repo.html_url).replace(/\/+$/, ""), "");
+        if (!cleanUrl) return;
+        let pushedLabel = "";
+        if (repo.pushed_at) {
+          const parsedDate = new Date(repo.pushed_at);
+          if (!Number.isNaN(parsedDate.getTime())) {
+            const stars = Number(repo.stargazers_count) || 0;
+            const dateText = `Updated ${monthFormatter.format(parsedDate)}`;
+            pushedLabel = stars > 0 ? `${dateText}, ${stars} ${stars === 1 ? "star" : "stars"}` : dateText;
+          }
+        }
+        repoMetaByUrl.set(cleanUrl.toLowerCase(), { pushedLabel });
+      });
+
+      let enrichedAny = false;
+      PROJECTS.forEach((proj) => {
+        const key = String(proj.repoUrl || "").toLowerCase().replace(/\/+$/, "");
+        const meta = repoMetaByUrl.get(key);
+        if (meta && meta.pushedLabel && proj.pushedLabel !== meta.pushedLabel) {
+          proj.pushedLabel = meta.pushedLabel;
+          enrichedAny = true;
+        }
+      });
 
       const excludedSet = new Set(
         (config.excludedRepos || []).map((r) => String(r).toLowerCase())
@@ -2267,7 +2568,7 @@
 
       let addedAny = false;
       publicNonFork.forEach((repo) => {
-        const htmlUrl = sanitizeHttpUrl(String(repo.html_url || "").replace(/\/+$/, ""));
+        const htmlUrl = sanitizeHttpUrl(String(repo.html_url || "").replace(/\/+$/, ""), "");
         if (!htmlUrl || knownUrls.has(htmlUrl.toLowerCase())) return;
 
         const category = inferRepoCategory(repo);
@@ -2281,12 +2582,14 @@
         ].slice(0, 4);
         if (stack.length === 0) stack.push("GitHub");
 
+        const meta = repoMetaByUrl.get(htmlUrl.toLowerCase());
         PROJECTS.push({
           id: sanitizeDomSlug(repo.name || "repo"),
           title: formatRepoSlugToTitle(repo.name),
           category,
           categoryLabel: getCategoryLabel(category),
           year,
+          pushedLabel: meta ? meta.pushedLabel : "",
           summary:
             repo.description ||
             `Public ${repo.language || "software"} repository hosted on GitHub (@${config.githubUsername}).`,
@@ -2309,6 +2612,21 @@
         updateFilterCounts();
         renderProjects();
         initCompareSystemsSelector();
+      } else if (enrichedAny) {
+        PROJECTS.forEach((proj) => {
+          if (!proj.pushedLabel) return;
+          const card = document.getElementById(`project-${sanitizeDomSlug(proj.id)}`);
+          if (!card) return;
+          const metaLine = card.querySelector(".project-meta-line");
+          if (!metaLine) return;
+          let badge = metaLine.querySelector(".project-freshness");
+          if (!badge) {
+            badge = document.createElement("span");
+            badge.className = "project-freshness";
+            metaLine.appendChild(badge);
+          }
+          badge.textContent = proj.pushedLabel;
+        });
       }
     } catch (_err) {
       /* Ignore GitHub API offline/rate-limit errors gracefully */
@@ -2348,20 +2666,24 @@
 
   /* Apple-Style Scroll-Driven 3D Stage Physics Across All Stages */
   function initHeroScrollPhysics() {
-    const allStages = document.querySelectorAll(".hero-stage, .repo-showcase.scroll-stage");
+    const allStages = Array.from(
+      document.querySelectorAll(".hero-stage, .repo-showcase.scroll-stage")
+    );
     if (!allStages.length) return;
+    const cachedStageNodes = allStages.map((stage) => ({
+      stage,
+      deck: stage.querySelector(".hardware-deck"),
+      wordmark: stage.querySelector(".metallic-wordmark"),
+    }));
 
     function updateScrollPhysics() {
       const scrollY = window.scrollY || window.pageYOffset;
       const vh = Math.max(window.innerHeight || 800, 500);
 
-      allStages.forEach((stage, idx) => {
+      cachedStageNodes.forEach(({ stage, deck, wordmark }, idx) => {
+        if (!deck || !wordmark) return;
         const stageRect = stage.getBoundingClientRect();
         if (stageRect.bottom < -160 || stageRect.top > vh + 160) return;
-
-        const deck = stage.querySelector(".hardware-deck");
-        const wordmark = stage.querySelector(".metallic-wordmark");
-        if (!deck || !wordmark) return;
 
         let progress = 0;
         if (idx === 0) {
@@ -2395,7 +2717,11 @@
       anchor.addEventListener("click", (e) => {
         const href = anchor.getAttribute("href");
         if (!href || href === "#") return;
-        const targetEl = document.querySelector(href);
+        let targetEl = document.getElementById(href.slice(1));
+        if (!targetEl && href.startsWith("#project-")) {
+          setFilterCategory("all", false);
+          targetEl = document.getElementById(href.slice(1));
+        }
         if (targetEl) {
           e.preventDefault();
           targetEl.scrollIntoView({ behavior: "smooth" });
@@ -2768,6 +3094,9 @@
       label.textContent = clean === "dark" ? "Light" : "Dark";
     }
     syncSandboxIframesTheme(clean);
+    if (typeof activeFoldRunRedraw === "function") {
+      activeFoldRunRedraw();
+    }
   }
 
   function toggleTheme() {
@@ -2819,15 +3148,6 @@
           if (btn) btn.click();
         },
       },
-      /* [JUMPGATE HIDDEN: UNCOMMENT TO RE-ENABLE JUMPGATE COMMAND PALETTE ITEM]
-      {
-        title: "Jump to Jumpgate Zero-Trust AI Landing Zone Stage",
-        sub: "< 3 min Dual-VPC & 14-Step Vending Machine ($1.96M ARR, 32/32 IM8)",
-        badge: "Stage 03",
-        action: () =>
-          document.getElementById("showcase-jumpgate")?.scrollIntoView({ behavior: "smooth" }),
-      },
-      */
       {
         title: "Jump to About & Background",
         sub: "Google Cloud & AI Engineer, Grab, A*STAR Research, Glasgow & SIT",
@@ -2836,7 +3156,7 @@
       },
       {
         title: "Jump to Featured Repositories",
-        /* [JUMPGATE HIDDEN] */ sub: "Antigravity Agent Tracer, Meeting Prep Agent, and Battery Conformal Prediction",
+        sub: "Antigravity Agent Tracer, Meeting Prep Agent, and Battery Conformal Prediction",
         badge: "Featured",
         action: () => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
       },
@@ -2848,7 +3168,7 @@
       },
       {
         title: "Filter: Agentic & DevTools Projects",
-        /* [JUMPGATE HIDDEN] */ sub: "Show Agent Tracer, Antigravity Harness, and Meeting Prep Agent",
+        sub: "Show Agent Tracer, Antigravity Harness, and Meeting Prep Agent",
         badge: "Filter",
         action: () => {
           setFilterCategory("agentic");
@@ -2899,6 +3219,12 @@
         action: () => copyTextToClipboard(BIBTEX_ENTRIES["10892827"]),
       },
       {
+        title: "FoldRun: 3D Protein Structure Prediction Viewer",
+        sub: "Interactive AlphaFold 3, OpenFold 3, and Boltz-2 3D ribbon showcase (A*STAR)",
+        badge: "3D Viewer",
+        action: () => openCloserLookModal("foldrun-showcase"),
+      },
+      {
         title: "Take a Closer Look: Architecture Inspector",
         sub: "Open full-scale interactive architecture sheet modal",
         badge: "Inspector",
@@ -2925,6 +3251,223 @@
       },
     ];
 
+    const qaSlot = document.getElementById("cmd-qa-slot");
+    const QUICK_PROMPTS = [
+      { label: "Cloud & GCP", query: "google cloud" },
+      { label: "Golang", query: "golang" },
+      { label: "FoldRun 3D", query: "foldrun" },
+      { label: "Hackathons", query: "hackathons" },
+      { label: "Publications", query: "publications" },
+      { label: "Stack", query: "stack" },
+    ];
+
+    const PORTFOLIO_QA = [
+      {
+        topic: "Google Cloud & Current Role",
+        keywords: ["google", "gcp", "cloud run", "gemini", "current", "role", "work", "experience", "customer engineer", "ce"],
+        answer:
+          "Elias is a Customer Engineer at Google Singapore (Apr 2026 to present), architecting secure Cloud Run and Gemini platform systems, winning 1st Place at Google's AI Agent Lab Hackathon, and training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
+        actions: [
+          { label: "View Google Cloud Tab", run: () => { document.querySelector('[data-about-tab="google"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
+          { label: "Experience Timeline", run: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Golang & Backend Systems (Grab)",
+        keywords: ["golang", "go", "grab", "backend", "microservices", "fraud", "risk", "distributed", "rate limit"],
+        answer:
+          "At Grab Singapore (Jan to Mar 2026), Elias built high-throughput Golang microservices for real-time fraud detection across petabyte-scale risk pipelines with dynamic runtime feature flags and rate limits.",
+        actions: [
+          { label: "View Grab Tab", run: () => { document.querySelector('[data-about-tab="grab"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
+          { label: "Inspect Multi-Cloud App", run: () => openCloserLookModal("multi-cloud-serverless") },
+        ],
+      },
+      {
+        topic: "FoldRun & Gemini AI for Science",
+        keywords: ["foldrun", "alphafold", "protein", "3d", "3dmol", "openfold", "boltz", "science", "bio", "plddt"],
+        answer:
+          "At the A*STAR Champions of AI showcase (100+ researchers), Elias demonstrated FoldRun on Google Cloud: conversational Gemini and ADK orchestration across AlphaFold 2/3, OpenFold 3, and Boltz-2 with interactive 3D protein visualisations.",
+        actions: [
+          { label: "Open FoldRun 3D Viewer", run: () => openCloserLookModal("foldrun-showcase") },
+        ],
+      },
+      {
+        topic: "AI Agent Observability & Tooling",
+        keywords: ["tracer", "agent", "observability", "harness", "antigravity", "200k", "tokens", "subagent", "mcp"],
+        answer:
+          "Elias created Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon) and Antigravity Harness, turning raw multi-agent logs into a real-time step visualiser with live 200k-token context tracking.",
+        actions: [
+          { label: "Open Agent Tracer Stage", run: () => document.getElementById("showcase-agent-tracer")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Inspect Architecture", run: () => openCloserLookModal("agent-tracer") },
+        ],
+      },
+      {
+        topic: "Algo Studio Offline PWA",
+        keywords: ["algo", "leetcode", "interview", "pwa", "pyodide", "wasm", "ast", "heap", "big-o"],
+        answer:
+          "Algo Studio is Elias's open-source 120-day coding interview coach running Python 3 and SQLite 3 offline in browser WebAssembly (Pyodide), featuring 286 problems, 596 hidden edge cases, an AST heap visualiser, and 60/60 verified tests.",
+        actions: [
+          { label: "Inspect Algo Studio", run: () => openCloserLookModal("algo-studio") },
+          { label: "Open Live App", run: () => window.open("https://elim316.github.io/algo-studio/", "_blank", "noopener,noreferrer") },
+        ],
+      },
+      {
+        topic: "IEEE Xplore Publications & A*STAR Research",
+        keywords: ["publication", "publications", "paper", "papers", "ieee", "scholar", "research", "astar", "a*star", "battery", "conformal", "shap", "lime", "xai", "uq"],
+        answer:
+          "Elias published two papers in IEEE Xplore, including first-author research from A*STAR (APSIPA ASC 2025) achieving 95.2% empirical coverage and 0.012 calibration error for battery health forecasting with SHAP and LIME explanations.",
+        actions: [
+          { label: "Open Research Sandbox", run: () => document.getElementById("showcase-uq-xai")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "View Publications", run: () => document.getElementById("publications")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Hackathon Honours (4x Winner)",
+        keywords: ["hackathon", "hackathons", "award", "awards", "win", "winner", "1st", "lifehack", "brainhack", "dsta", "ai singapore"],
+        answer:
+          "4x hackathon award winner: 1st Place at Google AI Agent Lab Hackathon 2026 (Agent Tracer), 2nd Place Overall at NUS LifeHack 2025 (EduVerse), Overall Best (Intermediate) and Most Impactful at AI Singapore 2024, and Semifinalist at DSTA BrainHack 2024 (TIL-AI).",
+        actions: [
+          { label: "View Honours Grid", run: () => document.getElementById("leadership-strip")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Multi-Cloud, AWS & Infrastructure as Code",
+        keywords: ["aws", "terraform", "iac", "infra", "infrastructure", "serverless", "supabase", "cloudflare", "docker", "kubernetes"],
+        answer:
+          "Alongside Google Cloud (Cloud Run, Cloud Batch, IAM, VPC), Elias builds cloud-portable systems with Terraform, AWS serverless resources, Cloudflare Workers, Docker, Supabase PostgreSQL RLS, and GitHub Actions CI/CD.",
+        actions: [
+          { label: "Inspect Multi-Cloud App", run: () => openCloserLookModal("multi-cloud-serverless") },
+          { label: "View Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Core Engineering Stack",
+        keywords: ["stack", "skills", "languages", "python", "typescript", "javascript", "kotlin", "pytorch", "react", "svelte"],
+        answer:
+          "Primary languages: Python, Go, TypeScript, JavaScript, SQL, and Kotlin. Frameworks and platforms: Google Cloud, AWS, Terraform, PyTorch, React, Next.js, Svelte, Pyodide WASM, and Docker.",
+        actions: [
+          { label: "Jump to Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Education & Qualifications",
+        keywords: ["education", "degree", "university", "glasgow", "sit", "honours", "gpa", "graduate", "school"],
+        answer:
+          "BSc (Hons) Computer Science (Second Upper Class) from the University of Glasgow and Singapore Institute of Technology (SIT), with published IEEE Xplore research in ML uncertainty and software engineering teamwork.",
+        actions: [
+          { label: "View Education Tab", run: () => { document.querySelector('[data-about-tab="beyond"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
+        ],
+      },
+      {
+        topic: "Smart Meeting Prep & Fact Verification",
+        keywords: ["meeting", "dossier", "briefing", "linter", "hallucination", "calendar", "gmail", "36"],
+        answer:
+          "Elias built a two-stage scheduled meeting prep agent across Calendar, Gmail, Chat, Drive, and People Directory, verified by a 5-scenario, 36-check deterministic citation linter with zero fabricated links.",
+        actions: [
+          { label: "Open Dossier Sandbox", run: () => document.getElementById("showcase-meeting-prep")?.scrollIntoView({ behavior: "smooth" }) },
+        ],
+      },
+      {
+        topic: "Location, Timezone & Contact",
+        keywords: ["contact", "connect", "linkedin", "github", "location", "singapore", "timezone", "gmt", "hire", "available"],
+        answer:
+          "Based in Singapore (GMT+8). Reach out directly on LinkedIn or explore public repositories on GitHub (@elim316).",
+        actions: [
+          { label: "Jump to Connect Card", run: () => document.getElementById("closing-cta")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open LinkedIn", run: () => window.open("https://linkedin.com/in/eliaslim", "_blank", "noopener,noreferrer") },
+        ],
+      },
+    ];
+
+    function matchPortfolioQa(query) {
+      if (!query || query.length < 2) return null;
+      const tokens = query.split(/[^a-z0-9*+#-]+/).filter(Boolean);
+      let bestItem = null;
+      let bestScore = 0;
+
+      PORTFOLIO_QA.forEach((entry) => {
+        let score = 0;
+        entry.keywords.forEach((kw) => {
+          if (kw.length <= 3) {
+            if (tokens.includes(kw)) {
+              score += 3;
+            }
+          } else if (query.includes(kw)) {
+            score += 4;
+          } else if (tokens.some((tok) => tok.length >= 3 && kw.startsWith(tok))) {
+            score += 2;
+          }
+        });
+        if (score > bestScore) {
+          bestScore = score;
+          bestItem = entry;
+        }
+      });
+
+      return bestScore >= 2 ? bestItem : null;
+    }
+
+    function renderQaSlot(query) {
+      if (!qaSlot) return;
+      if (!query) {
+        qaSlot.innerHTML = `
+          <div class="cmd-qa-prompt-row">
+            <span class="cmd-qa-prompt-label">Quick ask:</span>
+            ${QUICK_PROMPTS.map(
+              (chip, idx) =>
+                `<button type="button" class="cmd-qa-chip" data-qa-prompt-idx="${idx}">${escapeHtml(chip.label)}</button>`
+            ).join("")}
+          </div>
+        `;
+        qaSlot.querySelectorAll("[data-qa-prompt-idx]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-qa-prompt-idx") || 0);
+            const chip = QUICK_PROMPTS[idx];
+            if (chip) {
+              input.value = chip.query;
+              selectedIdx = 0;
+              renderResults();
+              input.focus();
+            }
+          });
+        });
+        return;
+      }
+
+      const match = matchPortfolioQa(query);
+      if (!match) {
+        qaSlot.innerHTML = "";
+        return;
+      }
+
+      qaSlot.innerHTML = `
+        <div class="cmd-qa-card">
+          <div class="cmd-qa-header">
+            <span class="cmd-qa-kicker">VERIFIED PORTFOLIO SUMMARY</span>
+            <span class="cmd-qa-topic">${escapeHtml(match.topic)}</span>
+          </div>
+          <p class="cmd-qa-answer">${escapeHtml(match.answer)}</p>
+          <div class="cmd-qa-actions">
+            ${match.actions
+              .map(
+                (act, idx) =>
+                  `<button type="button" class="cmd-qa-action-btn" data-qa-act-idx="${idx}">${escapeHtml(act.label)} &#8594;</button>`
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      qaSlot.querySelectorAll("[data-qa-act-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-qa-act-idx") || 0);
+          const act = match.actions[idx];
+          closePalette();
+          if (act) act.run();
+        });
+      });
+    }
+
     function getAllCommands() {
       const projectCommands = PROJECTS.map((p) => ({
         title: p.title,
@@ -2937,6 +3480,7 @@
 
     function renderResults() {
       const q = input.value.trim().toLowerCase();
+      renderQaSlot(q);
       currentItems = getAllCommands().filter(
         (item) =>
           !q ||
@@ -2950,7 +3494,9 @@
       }
 
       if (currentItems.length === 0) {
-        resultsEl.innerHTML = `<div class="cmd-empty">No matching projects or actions found.</div>`;
+        resultsEl.innerHTML = qaSlot && qaSlot.innerHTML
+          ? ""
+          : `<div class="cmd-empty">No matching projects or actions found.</div>`;
         return;
       }
 
@@ -2977,7 +3523,7 @@
       optionEls.forEach((el) => {
         el.addEventListener("mouseenter", () => {
           selectedIdx = Number(el.getAttribute("data-cmd-idx") || 0);
-          optionEls.forEach((opt, i) => opt.classList.toggle("selected", i === selectedIdx));
+          updateSelectedCommandItem(false);
         });
         el.addEventListener("click", () => {
           const idx = Number(el.getAttribute("data-cmd-idx") || 0);
@@ -2985,6 +3531,18 @@
           closePalette();
           if (chosen) chosen.action();
         });
+      });
+    }
+
+    function updateSelectedCommandItem(scrollIntoViewFlag) {
+      const optionEls = resultsEl.querySelectorAll(".cmd-item");
+      optionEls.forEach((opt, i) => {
+        const isSel = i === selectedIdx;
+        opt.classList.toggle("selected", isSel);
+        opt.setAttribute("aria-selected", isSel ? "true" : "false");
+        if (isSel && scrollIntoViewFlag) {
+          opt.scrollIntoView({ block: "nearest" });
+        }
       });
     }
 
@@ -3034,34 +3592,47 @@
         e.preventDefault();
         if (currentItems.length > 0) {
           selectedIdx = (selectedIdx + 1) % currentItems.length;
-          renderResults();
-          const activeEl = resultsEl.querySelector(".cmd-item.selected");
-          if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+          updateSelectedCommandItem(true);
         }
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         if (currentItems.length > 0) {
           selectedIdx = (selectedIdx - 1 + currentItems.length) % currentItems.length;
-          renderResults();
-          const activeEl = resultsEl.querySelector(".cmd-item.selected");
-          if (activeEl) activeEl.scrollIntoView({ block: "nearest" });
+          updateSelectedCommandItem(true);
         }
       } else if (e.key === "Enter") {
         e.preventDefault();
         const chosen = currentItems[selectedIdx];
-        closePalette();
-        if (chosen) chosen.action();
+        if (chosen) {
+          closePalette();
+          chosen.action();
+        } else {
+          const qaActionBtn = qaSlot?.querySelector(".cmd-qa-action-btn");
+          if (qaActionBtn) {
+            qaActionBtn.click();
+          } else {
+            closePalette();
+          }
+        }
       }
     });
   }
 
   /* Apple "Take a Closer Look" Full-Scale Architecture Sheet Modal */
   let closerLookIdx = 0;
+  let activeCloserLookItem = null;
   let closerLookOriginEl = null;
   let closerLookAnim = null;
+  let closerLookCloseTimer = 0;
   let isClosingCloserLook = false;
   let stopSharedNarrationFn = null;
   let playProjectNarrationFn = null;
+  const HUMAN_AUDIO_PROJECT_IDS = new Set([
+    "agent-tracer",
+    "antigravity-harness",
+    "meeting-prep-agent",
+    "uq-xai-battery",
+  ]);
 
   function isElementInViewport(el) {
     if (!el || !el.isConnected) return false;
@@ -3092,8 +3663,16 @@
     const bodyEl = backdrop?.querySelector(".closer-look-body");
     if (!backdrop || PROJECTS.length === 0) return;
 
+    stopFoldRunViewer();
+
     const wasAlreadyOpen = backdrop.classList.contains("is-open") && !isClosingCloserLook;
+    if (closerLookCloseTimer) {
+      clearTimeout(closerLookCloseTimer);
+      closerLookCloseTimer = 0;
+    }
     if (closerLookAnim) {
+      closerLookAnim.onfinish = null;
+      closerLookAnim.oncancel = null;
       closerLookAnim.cancel();
       closerLookAnim = null;
     }
@@ -3101,9 +3680,15 @@
     backdrop.classList.remove("is-closing");
     if (sheet) sheet.classList.remove("is-morphing");
 
-    const foundIdx = PROJECTS.findIndex((p) => p.id === projectId);
-    closerLookIdx = foundIdx >= 0 ? foundIdx : 0;
-    const p = PROJECTS[closerLookIdx];
+    const specialShowcase = Object.prototype.hasOwnProperty.call(SPECIAL_SHOWCASES, projectId)
+      ? SPECIAL_SHOWCASES[projectId]
+      : null;
+    const foundIdx = specialShowcase ? -1 : PROJECTS.findIndex((p) => p.id === projectId);
+    if (foundIdx >= 0) {
+      closerLookIdx = foundIdx;
+    }
+    const p = specialShowcase || PROJECTS[closerLookIdx];
+    activeCloserLookItem = p;
     if (!wasAlreadyOpen) {
       closerLookOriginEl = triggerEl || null;
     }
@@ -3114,6 +3699,8 @@
     const summaryEl = document.getElementById("closer-look-summary");
     const visualEl = document.getElementById("closer-look-visual");
     const archEl = document.getElementById("closer-look-arch");
+    const tradeoffBoxEl = document.getElementById("closer-look-tradeoff-box");
+    const tradeoffEl = document.getElementById("closer-look-tradeoff");
     const stackEl = document.getElementById("closer-look-stack");
     const repoLinkEl = document.getElementById("closer-look-repo-link");
     const repoLabelEl = document.getElementById("closer-look-repo-label");
@@ -3126,25 +3713,47 @@
       eyebrowEl.textContent = `${getCategoryLabel(p.category, p.categoryLabel).toUpperCase()}, ${p.year || "2026"}`;
     }
     if (listenBtnEl) {
-      const hasHumanAudio = [
-        "jumpgate-agentic-lz",
-        "agent-tracer",
-        "antigravity-harness",
-        "meeting-prep-agent",
-        "uq-xai-battery",
-      ].includes(p.id);
+      const hasHumanAudio = HUMAN_AUDIO_PROJECT_IDS.has(p.id);
       listenBtnEl.style.display = hasHumanAudio ? "inline-flex" : "none";
     }
     if (counterEl) {
-      counterEl.textContent = `${String(closerLookIdx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
+      counterEl.textContent = specialShowcase
+        ? "SHOWCASE"
+        : `${String(closerLookIdx + 1).padStart(2, "0")} / ${String(PROJECTS.length).padStart(2, "0")}`;
     }
     if (titleEl) titleEl.textContent = p.title;
     if (summaryEl) summaryEl.textContent = p.summary;
     if (visualEl) {
       visualEl.innerHTML = getProjectVisual(p);
       attachSandboxControls();
+      if (p.id === "foldrun-showcase") {
+        pendingFoldRunInitRaf = requestAnimationFrame(() => {
+          pendingFoldRunInitRaf = 0;
+          if (
+            backdrop.classList.contains("is-open") &&
+            !isClosingCloserLook &&
+            activeCloserLookItem?.id === "foldrun-showcase"
+          ) {
+            initFoldRun3DViewer(visualEl);
+          }
+        });
+      }
     }
     if (archEl) archEl.textContent = p.architecture || p.summary;
+    const tradeoffText =
+      p.tradeoff ||
+      (Object.prototype.hasOwnProperty.call(PROJECT_TRADEOFFS, p.id)
+        ? PROJECT_TRADEOFFS[p.id]
+        : "");
+    if (tradeoffBoxEl && tradeoffEl) {
+      if (tradeoffText) {
+        tradeoffEl.textContent = tradeoffText;
+        tradeoffBoxEl.hidden = false;
+      } else {
+        tradeoffEl.textContent = "";
+        tradeoffBoxEl.hidden = true;
+      }
+    }
     if (stackEl) {
       stackEl.innerHTML = (p.stack || [])
         .map((t) => `<span class="stack-tag">${escapeHtml(t)}</span>`)
@@ -3244,16 +3853,33 @@
     const sheet = backdrop?.querySelector(".closer-look-sheet");
     if (!backdrop || !backdrop.classList.contains("is-open") || isClosingCloserLook) return;
 
+    stopFoldRunViewer();
+
     if (typeof stopSharedNarrationFn === "function") {
       stopSharedNarrationFn();
     }
 
     const prefersReduced =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const activeProject = PROJECTS[closerLookIdx];
+    const activeProject = activeCloserLookItem || PROJECTS[closerLookIdx];
     const returnEl = resolveCloserLookReturnTarget(activeProject?.id);
 
+    const clearInspectHash = () => {
+      activeCloserLookItem = null;
+      try {
+        if (window.location.hash && window.location.hash.startsWith("#inspect-")) {
+          history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+        }
+      } catch (_) {}
+    };
+
+    if (closerLookCloseTimer) {
+      clearTimeout(closerLookCloseTimer);
+      closerLookCloseTimer = 0;
+    }
     if (closerLookAnim) {
+      closerLookAnim.onfinish = null;
+      closerLookAnim.oncancel = null;
       closerLookAnim.cancel();
       closerLookAnim = null;
     }
@@ -3295,15 +3921,23 @@
         const finalizeClose = () => {
           if (closed) return;
           closed = true;
+          if (closerLookCloseTimer) {
+            clearTimeout(closerLookCloseTimer);
+            closerLookCloseTimer = 0;
+          }
           isClosingCloserLook = false;
           if (closerLookAnim === anim) closerLookAnim = null;
           backdrop.classList.remove("is-open", "is-closing");
           backdrop.setAttribute("aria-hidden", "true");
           sheet.classList.remove("is-morphing");
+          clearInspectHash();
+          anim.onfinish = null;
+          anim.oncancel = null;
           anim.cancel();
         };
         anim.onfinish = finalizeClose;
-        window.setTimeout(finalizeClose, 340);
+        anim.oncancel = finalizeClose;
+        closerLookCloseTimer = window.setTimeout(finalizeClose, 340);
         return;
       }
     }
@@ -3311,6 +3945,7 @@
     backdrop.classList.remove("is-open", "is-closing");
     backdrop.setAttribute("aria-hidden", "true");
     if (sheet) sheet.classList.remove("is-morphing");
+    clearInspectHash();
   }
 
   function initCloserLookModal() {
@@ -3323,31 +3958,41 @@
     const listenBtn = document.getElementById("closer-look-listen-btn");
     if (!backdrop) return;
 
-    if (prevBtn) {
-      prevBtn.addEventListener("click", () => {
-        const nextIdx = (closerLookIdx - 1 + PROJECTS.length) % PROJECTS.length;
-        openCloserLookModal(PROJECTS[nextIdx].id);
-        if (listenBtn?.classList.contains("is-speaking") && typeof playProjectNarrationFn === "function") {
+    const stepCloserLook = (delta) => {
+      if (PROJECTS.length === 0) return;
+      const isSpecial =
+        activeCloserLookItem &&
+        Object.prototype.hasOwnProperty.call(SPECIAL_SHOWCASES, activeCloserLookItem.id);
+      const nextIdx = isSpecial
+        ? (delta > 0 ? 0 : PROJECTS.length - 1)
+        : (closerLookIdx + delta + PROJECTS.length) % PROJECTS.length;
+      const wasSpeaking = Boolean(listenBtn?.classList.contains("is-speaking"));
+      openCloserLookModal(PROJECTS[nextIdx].id);
+      if (wasSpeaking) {
+        if (
+          HUMAN_AUDIO_PROJECT_IDS.has(PROJECTS[nextIdx].id) &&
+          typeof playProjectNarrationFn === "function"
+        ) {
           playProjectNarrationFn(PROJECTS[nextIdx]);
+        } else if (typeof stopSharedNarrationFn === "function") {
+          stopSharedNarrationFn();
         }
-      });
+      }
+    };
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => stepCloserLook(-1));
     }
     if (nextBtn) {
-      nextBtn.addEventListener("click", () => {
-        const nextIdx = (closerLookIdx + 1) % PROJECTS.length;
-        openCloserLookModal(PROJECTS[nextIdx].id);
-        if (listenBtn?.classList.contains("is-speaking") && typeof playProjectNarrationFn === "function") {
-          playProjectNarrationFn(PROJECTS[nextIdx]);
-        }
-      });
+      nextBtn.addEventListener("click", () => stepCloserLook(1));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", closeCloserLookModal);
     }
     if (listenBtn) {
       listenBtn.addEventListener("click", () => {
-        const p = PROJECTS[closerLookIdx];
-        if (!p) return;
+        const p = activeCloserLookItem || PROJECTS[closerLookIdx];
+        if (!p || !HUMAN_AUDIO_PROJECT_IDS.has(p.id)) return;
         if (listenBtn.classList.contains("is-speaking")) {
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
         } else if (typeof playProjectNarrationFn === "function") {
@@ -3357,14 +4002,20 @@
     }
     if (copyBtn) {
       copyBtn.addEventListener("click", async () => {
-        const p = PROJECTS[closerLookIdx];
+        const p = activeCloserLookItem || PROJECTS[closerLookIdx];
         if (!p) return;
         const url = `${window.location.origin}${window.location.pathname}#inspect-${p.id}`;
-        await copyTextToClipboard(url);
-        if (copyLabel) copyLabel.textContent = "Copied Link";
-        setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = "Copy Deep-Link";
-        }, 1800);
+        try {
+          const copied = await copyTextToClipboard(url);
+          if (copied && copyLabel) {
+            copyLabel.textContent = "Copied Link";
+            setTimeout(() => {
+              if (copyLabel) copyLabel.textContent = "Copy Deep-Link";
+            }, 1800);
+          }
+        } catch (_copyErr) {
+          /* Ignore clipboard permission failure */
+        }
       });
     }
 
@@ -3412,17 +4063,6 @@
         durationSec: 28.2,
         speechText:
           "Elias Lim. Cloud and AI engineer at Google Singapore, experienced in secure cloud architecture, Go and Python backend systems, applied machine learning, and autonomous agent tooling. Featured highlights include real-time multi-agent observability with Antigravity Agent Tracer, 95.2 percent conformal coverage on battery State-of-Health analytics, and a 36-check evaluation harness for enterprise meeting dossiers.",
-      },
-      */
-      /* [JUMPGATE HIDDEN: UNCOMMENT THIS STAGE AND RE-INDEX TO RE-ENABLE STAGE: JUMPGATE]
-      {
-        id: "showcase-jumpgate",
-        label: "03 / 06  JUMPGATE",
-        projectId: "jumpgate-agentic-lz",
-        audioSrc: "audio/stage-jumpgate.mp3?v=20261011-50",
-        durationSec: 32.2,
-        speechText:
-          "Stage 3: Jumpgate Zero-Trust AI Landing Zone and 14-Step Vending Machine Agent. Co-architected at Google Cloud Singapore, Jumpgate provisions an IM8-compliant Dual-VPC landing zone with Cloud Armor WAF, Secure Web Proxy L7 inspection, and Private Service Connect to the Gemini platform in under three minutes, passing all 14 Ingress and 18 Egress security checks and driving 1.96 million dollars in realised public sector recurring revenue.",
       },
       */
       {
@@ -3481,12 +4121,6 @@
     };
 
     const projectAudioMap = {
-      "jumpgate-agentic-lz": {
-        audioSrc: "audio/stage-jumpgate.mp3?v=20261011-50",
-        durationSec: 32.2,
-        speechText:
-          "Stage 3: Jumpgate Zero-Trust AI Landing Zone and 14-Step Vending Machine Agent. Co-architected at Google Cloud Singapore, Jumpgate provisions an IM8-compliant Dual-VPC landing zone with Cloud Armor WAF, Secure Web Proxy L7 inspection, and Private Service Connect to the Gemini platform in under three minutes, passing all 14 Ingress and 18 Egress security checks and driving 1.96 million dollars in realised public sector recurring revenue.",
-      },
       "agent-tracer": {
         audioSrc: stageConfigs[1].audioSrc,
         durationSec: stageConfigs[1].durationSec,
@@ -3878,12 +4512,16 @@
       document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
     });
 
-    let stageScrollTicking = false;
     const stageReadCache = new Map();
 
     function updateStageDockOnScroll() {
+      if (!isAutoScrolling) {
+        stageElapsedMs = 0;
+        lastTickTs = performance.now();
+      }
       const vh = window.innerHeight || 800;
       const projectsSection = document.getElementById("projects");
+      const closingEl = document.getElementById("closing-cta");
       const footerEl = document.querySelector(".site-footer");
       let isBelowStages = false;
       if (projectsSection) {
@@ -3891,14 +4529,12 @@
         isBelowStages = projRect.top < vh * 0.45;
         dock.classList.toggle("is-compact", isBelowStages);
       }
-      if (footerEl) {
-        const footerHidden = footerEl.getBoundingClientRect().top < vh - 20;
-        const shouldHide = Boolean(footerHidden) && !isNarrating && !hasActiveTrack;
-        dock.classList.toggle("is-hidden", shouldHide);
-      }
+      const closingVisible = closingEl ? closingEl.getBoundingClientRect().top < vh - 80 : false;
+      const footerHidden = footerEl ? footerEl.getBoundingClientRect().top < vh - 20 : false;
+      const shouldHide = Boolean(closingVisible || footerHidden) && !isNarrating && !hasActiveTrack;
+      dock.classList.toggle("is-hidden", shouldHide);
 
       if (isAutoScrolling || isAudioAutoAdvancing) {
-        stageScrollTicking = false;
         return;
       }
 
@@ -3927,7 +4563,6 @@
           stopAllNarration();
         }
       }
-      stageScrollTicking = false;
     }
 
     /* Estimate reading time of visible prose on the active stage + 10s buffer */
@@ -4009,6 +4644,7 @@
     }
 
     function pauseStageTimerForInteraction() {
+      if (stageInteractionPaused) return;
       stageInteractionPaused = true;
       stageElapsedMs = 0;
       lastTickTs = performance.now();
@@ -4045,8 +4681,12 @@
         }
       }
       if (
-        activeCfg?.id === "showcase-agent-tracer" &&
-        document.querySelector('#showcase-agent-tracer [data-tracer-tab="sandbox"].active')
+        (activeCfg?.id === "showcase-agent-tracer" &&
+          document.querySelector('#showcase-agent-tracer [data-tracer-tab="sandbox"].active')) ||
+        (activeCfg?.id === "showcase-meeting-prep" &&
+          document.querySelector('#showcase-meeting-prep [data-prep-tab="sandbox"].active')) ||
+        (activeCfg?.id === "showcase-uq-xai" &&
+          document.querySelector('#showcase-uq-xai [data-uq-tab="sandbox"].active'))
       ) {
         return true;
       }
@@ -4089,14 +4729,16 @@
         return;
       }
 
+      if (isNarrating || hasActiveTrack) {
+        lastTickTs = now;
+        return;
+      }
+
       const deltaMs = Math.min(Math.max(now - lastTickTs, 0), 500);
       lastTickTs = now;
       stageElapsedMs += deltaMs;
 
-      let effectiveDurationMs = currentReadEstimate.durationMs;
-      if (isNarrating || hasActiveTrack) {
-        return;
-      }
+      const effectiveDurationMs = currentReadEstimate.durationMs;
 
       const pct = Math.min(100, (stageElapsedMs / effectiveDurationMs) * 100);
       const remainingSec = Math.max(
@@ -4245,20 +4887,7 @@
       });
     }
 
-    window.addEventListener(
-      "scroll",
-      () => {
-        if (!isAutoScrolling) {
-          stageElapsedMs = 0;
-          lastTickTs = performance.now();
-        }
-        if (!stageScrollTicking) {
-          requestAnimationFrame(updateStageDockOnScroll);
-          stageScrollTicking = true;
-        }
-      },
-      { passive: true }
-    );
+    onViewportScroll(updateStageDockOnScroll);
     updateStageDockOnScroll();
     resetStageReadTimer(true);
   }
@@ -4267,7 +4896,6 @@
   function initBentoSpecsAndSkillFilters() {
     const compareBtns = document.querySelectorAll("[data-compare-mode]");
     const bentoSpecComparison = {
-      /* [JUMPGATE HIDDEN: UNCOMMENT ORIGINAL BENTO SPEC VALUES TO RE-ENABLE JUMPGATE] */
       after: [
         {
           statId: "bento-stat-1",
@@ -4371,6 +4999,7 @@
       });
     });
 
+    const allSkillChips = document.querySelectorAll(".skill-chip");
     const skillChips = document.querySelectorAll(".skill-chip[data-skill-cat]");
     skillChips.forEach((chip) => {
       chip.addEventListener("click", () => {
@@ -4381,7 +5010,7 @@
           .map((t) => t.trim())
           .filter(Boolean);
 
-        skillChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+        allSkillChips.forEach((c) => c.classList.toggle("is-active", c === chip));
         setFilterCategory(cat, true);
 
         const projectsSection = document.getElementById("projects");
@@ -4402,6 +5031,14 @@
             card.classList.toggle("is-skill-matched", isMatched);
           });
         });
+      });
+    });
+
+    document.querySelectorAll(".skill-chip[data-skill-jump]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const target = chip.getAttribute("data-skill-jump") || "";
+        allSkillChips.forEach((c) => c.classList.toggle("is-active", c === chip));
+        if (target) applyDeepLinkHash(target, true);
       });
     });
 
@@ -4429,7 +5066,12 @@
         }
       } else if (clean.startsWith("inspect-")) {
         const pid = clean.replace("inspect-", "");
-        openCloserLookModal(pid);
+        const isValidTarget =
+          Object.prototype.hasOwnProperty.call(SPECIAL_SHOWCASES, pid) ||
+          PROJECTS.some((item) => item.id === pid);
+        if (isValidTarget) {
+          openCloserLookModal(pid);
+        }
       } else {
         const targetEl = document.getElementById(clean);
         if (targetEl && shouldScroll) {
@@ -4474,7 +5116,10 @@
       if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey && e.key.toLowerCase() === "v") {
         e.preventDefault();
         if (closerOpen) {
-          document.getElementById("closer-look-listen-btn")?.click();
+          const modalListenBtn = document.getElementById("closer-look-listen-btn");
+          if (modalListenBtn && modalListenBtn.style.display !== "none") {
+            modalListenBtn.click();
+          }
         } else {
           document.getElementById("stage-dock-play-btn")?.click();
         }
@@ -4792,7 +5437,6 @@
   function initHardwareXraySpecs() {
     const stageSpecs = {
       "hero-stage": [
-        /* [JUMPGATE HIDDEN: UNCOMMENT ORIGINAL HERO SPECS TO RE-ENABLE JUMPGATE] */
         {
           label: "RUNTIME & TRANSPORT",
           val: "Go, Python & Connect-RPC",
@@ -4836,48 +5480,26 @@
           sub: "1st Place Google Agent Lab, 2nd Place LifeHack, AISG & DSTA",
         },
       ],
-      "showcase-jumpgate": [
-        {
-          label: "INGRESS PERIMETER",
-          val: "Cloud Armor + L7 LB",
-          sub: "OWASP WAF rules, Serverless NEG & zero public IP exposure",
-        },
-        {
-          label: "EGRESS ISOLATION",
-          val: "Private Service Connect",
-          sub: "Dedicated consumer-to-producer PSC tunnel + Secure Web Proxy",
-        },
-        {
-          label: "AGENTIC VENDING",
-          val: "14-Step ADLC Pipeline",
-          sub: "Automated Discovery, Architecture, IaC & >=0.85 Judge Gate",
-        },
-        {
-          label: "VERIFIED OUTCOME",
-          val: "4-6 wks -> < 3 min",
-          sub: "$1.96M realised public sector ARR (+$1.46M pipeline)",
-        },
-      ],
       "showcase-agent-tracer": [
         {
           label: "INGESTION ENGINE",
-          val: "Go fsnotify Watcher",
-          sub: "Zero-polling local JSONL trajectory tailing with sub-ms diffs",
+          val: "Python 3 Live Log Watcher",
+          sub: "Zero-dependency local JSONL transcript tailing every 1.5s",
         },
         {
-          label: "STREAMING RPC",
-          val: "Connect-RPC Server",
-          sub: "Typed server-streaming spans for Planner, Tool & Subagent nodes",
+          label: "WORKSPACE TELEMETRY",
+          val: "Connect-RPC Stream",
+          sub: "Live per-turn prompt, cached-memory, and output token counts",
         },
         {
           label: "CONTEXT TELEMETRY",
-          val: "128k Token Gauge",
-          sub: "Real-time context window saturation & cost-burn attribution",
+          val: "200k Token Gauge",
+          sub: "Real-time context window saturation & automatic compaction alerts",
         },
         {
           label: "FRONTEND INTERFACE",
-          val: "Svelte 5 Runes DAG",
-          sub: "Interactive execution graph with zero external cloud lock-in",
+          val: "Vis.js + SVG DAG",
+          sub: "Interactive Timeline, Architecture & Simplified views with zero cloud lock-in",
         },
       ],
       "showcase-meeting-prep": [
@@ -5015,26 +5637,6 @@
       if (el) statObserver.observe(el);
     });
 
-    const barEls = document.querySelectorAll(".metric-fill");
-    const barObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const bar = entry.target;
-          barObserver.unobserve(bar);
-          const targetWidth = bar.style.width || "92%";
-          bar.style.width = "0%";
-          requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-              bar.style.width = targetWidth;
-            });
-          });
-        });
-      },
-      { threshold: 0.25 }
-    );
-
-    barEls.forEach((bar) => barObserver.observe(bar));
   }
 
   /* 5. Apple-Style "Compare Systems" Side-by-Side Architecture Selector */
@@ -5144,28 +5746,19 @@
     const timelineItems = Array.from(document.querySelectorAll("#timeline-list .timeline-item"));
 
     if (timelineList && spineFill && timelineItems.length > 0) {
-      let spineTicking = false;
       function updateTimelineSpine() {
-        spineTicking = false;
         const vh = window.innerHeight || 800;
         const listRect = timelineList.getBoundingClientRect();
         const triggerY = vh * 0.62;
         const rawProgress = (triggerY - listRect.top) / Math.max(1, listRect.height);
-        const pct = Math.max(14, Math.min(100, rawProgress * 100));
-        spineFill.style.setProperty("--spine-progress", `${pct.toFixed(1)}%`);
+        const ratio = Math.max(0.14, Math.min(1, rawProgress));
+        spineFill.style.setProperty("--spine-progress", ratio.toFixed(4));
 
         timelineItems.forEach((item, idx) => {
           const itemRect = item.getBoundingClientRect();
           const isReached = idx === 0 || itemRect.top <= triggerY;
           item.classList.toggle("is-lit", isReached);
         });
-      }
-
-      function scheduleTimelineSpine() {
-        if (!spineTicking) {
-          requestAnimationFrame(updateTimelineSpine);
-          spineTicking = true;
-        }
       }
 
       onViewportScroll(updateTimelineSpine);
@@ -5329,7 +5922,7 @@
         if (cleanSel.startsWith("#inspect-")) {
           const pid = cleanSel.replace("#inspect-", "");
           const projEl = document.getElementById("projects");
-          if (projEl) projEl.scrollIntoView({ behavior: "instant" });
+          if (projEl) projEl.scrollIntoView({ behavior: "auto" });
           openCloserLookModal(pid);
           return;
         }
@@ -5391,7 +5984,7 @@
       window.addEventListener(
         "pointermove",
         (e) => {
-          if (!isDragging) return;
+          if (!isDragging || e.pointerId !== activePointerId) return;
           const dx = e.clientX - dragStartX;
           const dy = e.clientY - dragStartY;
           if (!didDrag && Math.hypot(dx, dy) > 5) {
@@ -5414,8 +6007,9 @@
         { passive: true }
       );
 
-      function endDrag() {
+      function endDrag(e) {
         if (!isDragging) return;
+        if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
         if (dragCaptured && activePointerId !== null && typeof viewport.releasePointerCapture === "function") {
           try {
             viewport.releasePointerCapture(activePointerId);
@@ -5488,10 +6082,29 @@
     }
   }
 
+  /* Slim 2px Scroll Progress Hairline Along Bottom Border of Sticky Navbar */
+  function initScrollProgressHairline() {
+    const bar = document.getElementById("nav-scroll-progress");
+    if (!bar) return;
+
+    function updateProgress() {
+      const maxScroll = Math.max(
+        1,
+        document.documentElement.scrollHeight - window.innerHeight
+      );
+      const ratio = Math.max(0, Math.min(1, (window.scrollY || window.pageYOffset || 0) / maxScroll));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    onViewportScroll(updateProgress);
+    updateProgress();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     updateFilterCounts();
     renderProjects();
+    initScrollProgressHairline();
     initIphoneStudioIntro();
     initAboutConsole();
     initFlagshipSandboxes();
