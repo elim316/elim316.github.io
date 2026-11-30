@@ -138,10 +138,11 @@ dependencies:
 
 5. CURRENT STATE & CHANGELOG (UPDATE THIS BEFORE ENDING YOUR SESSION)
 --------------------------------------------------------------------------------
-- Last updated: 2026-11-29
-- Asset version in `index.html`: `?v=20261129f`
+- Last updated: 2026-11-30
+- Asset version in `index.html`: `?v=20261130a`
 - SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
+  * Shipped two zero-dependency CSS 3D hardware experiences (`?v=20261130a`): (1) Minimalist Light Mode and OLED Dark Mode 3D Titanium iPhone Studio Intro (`#iphone-intro`, `initIphoneStudioIntro()`) with 8 extruded metallic depth slices, machined side buttons, Dynamic Island, live Singapore time and date, pointer/drag 3D orbit, reactive studio shadow, scroll-to-straighten physics, and click-to-dive zoom transition straight into `#about` (or direct quick-launch into Tracer, Algo Studio, or Research while hiding `#apple-stage-dock` until entered); and (2) Interactive 3D Titanium iPhone PWA Showcase inside `getProjectVisual("algo-studio")` (rendered across `#project-algo-studio` and the Closer Look modal with hover 3D tilt and 3 switchable live screens: `3D PWA`, `AST & Heap`, and `Big-O Plot`).
   * Grounded the A*STAR Gemini for Science showcase copy (`#about`, `#milestone-gcloud`, Highlight Card 3) directly in FoldRun (Google Cloud Protein Structure Prediction Agent: Gemini and Google ADK orchestration across AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js viewer and pLDDT/PAE/ipTM structural analysis, `?v=20261129f`).
   * Aligned `#highlights-section` / `.highlights-carousel-shell` cleanly to `max-width: var(--max-width)` (`1080px`, `padding: 0 24px`) so it matches every other section on the page (`?v=20261129e`), switched `#highlights-track` to uniform-width 2-up cards (`calc((100% - 22px) / 2)`, single-column on `<= 820px`) with identical height/width across all 6 cards (removing `.is-receded-*` scale shrinkage so focused and neighbour cards stay the exact same size), and anchored `.highlights-edge-btn` (`left: 2px` / `right: 2px`) cleanly to the container edges.
   * Excluded `ntu-pathfinder-codelab` from `PROJECTS`, `projects.json`, and GitHub auto-discovery (`excludedRepos`) per owner preference (`?v=20261129d`), keeping 14 visible curated projects led by `agent-tracer` and `algo-studio`.
