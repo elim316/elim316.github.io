@@ -63,22 +63,22 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261129f" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130a" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261129f" />
+  <link rel="stylesheet" href="styles.css?v=20261130a" />
 </head>
 <body>
   <!-- Frosted Global Navigation Bar -->
   <header class="global-nav" id="site-header">
     <div class="nav-content">
-      <a href="#top" class="nav-brand" id="nav-brand" aria-label="Elias Lim Home">
+      <a href="#iphone-intro" class="nav-brand" id="nav-brand" aria-label="Elias Lim Home">
         <span class="nav-monogram">EL</span>
         <span class="nav-brand-text">Elias Lim</span>
       </a>
 
       <nav class="nav-links" id="nav-dock" aria-label="Primary Navigation">
-        <a href="#top" class="nav-link active" data-section="top" id="nav-overview">Profile</a>
+        <a href="#about" class="nav-link active" data-section="top" id="nav-overview">Profile</a>
         <a href="#journey" class="nav-link" data-section="journey" id="nav-journey">Experience</a>
         <a href="#featured" class="nav-link" data-section="featured" id="nav-featured">Featured Repos</a>
         <a href="#projects" class="nav-link" data-section="projects" id="nav-projects">All Projects</a>
@@ -113,6 +113,153 @@
   </header>
 
   <main id="top">
+    <!-- ======================================================================
+         0. Minimalist Light Mode 3D Titanium iPhone Studio Intro (#iphone-intro)
+            (Click the screen or scroll down to dive straight into #about)
+         ====================================================================== -->
+    <section
+      class="iphone-intro-stage"
+      id="iphone-intro"
+      data-section-target="top"
+      aria-label="Interactive 3D iPhone portfolio entry"
+    >
+      <div class="iphone-studio-shell">
+        <div class="iphone-3d-viewport" id="iphone-3d-viewport">
+          <div class="iphone-3d-rig" id="iphone-3d-rig">
+            <!-- Extruded Natural Titanium 3D Chassis Depth Slices -->
+            <span class="iphone-depth-slice s1" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s2" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s3" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s4" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s5" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s6" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s7" aria-hidden="true"></span>
+            <span class="iphone-depth-slice s8" aria-hidden="true"></span>
+            <span class="iphone-depth-back" aria-hidden="true"></span>
+
+            <!-- Machined Side Hardware Buttons -->
+            <span class="iphone-hw-btn btn-action" aria-hidden="true"></span>
+            <span class="iphone-hw-btn btn-vol-up" aria-hidden="true"></span>
+            <span class="iphone-hw-btn btn-vol-down" aria-hidden="true"></span>
+            <span class="iphone-hw-btn btn-power" aria-hidden="true"></span>
+            <span class="iphone-hw-btn btn-camera" aria-hidden="true"></span>
+
+            <!-- Ceramic Shield Front Glass & Live Retina Screen -->
+            <div class="iphone-front-shell">
+              <div class="iphone-screen-bezel">
+                <div class="iphone-screen" id="iphone-intro-screen">
+                  <div class="iphone-glass-glint" aria-hidden="true"></div>
+
+                  <!-- Status Bar + Dynamic Island -->
+                  <div class="iphone-status-bar">
+                    <span class="iphone-status-time" id="iphone-status-time">10:48</span>
+                    <span class="iphone-dynamic-island" aria-hidden="true">
+                      <span class="iphone-island-lens"></span>
+                    </span>
+                    <span class="iphone-status-icons" aria-hidden="true">
+                      <svg width="15" height="10" viewBox="0 0 18 12" fill="currentColor">
+                        <rect x="0" y="8" width="2.8" height="4" rx="1"></rect>
+                        <rect x="4.5" y="5.5" width="2.8" height="6.5" rx="1"></rect>
+                        <rect x="9" y="3" width="2.8" height="9" rx="1"></rect>
+                        <rect x="13.5" y="0.5" width="2.8" height="11.5" rx="1"></rect>
+                      </svg>
+                      <svg width="20" height="10" viewBox="0 0 24 12" fill="none">
+                        <rect x="0.75" y="1" width="19.5" height="10" rx="2.8" stroke="currentColor" stroke-width="1.3"></rect>
+                        <rect x="2.6" y="2.8" width="14.2" height="6.4" rx="1.4" fill="currentColor"></rect>
+                        <path d="M22 4.2v3.6a1.4 1.4 0 0 0 0-3.6Z" fill="currentColor"></path>
+                      </svg>
+                    </span>
+                  </div>
+
+                  <!-- Lock / Hero Identity Block -->
+                  <div class="iphone-lock-hero">
+                    <span class="iphone-lock-date" id="iphone-lock-date">Monday, 30 November</span>
+                    <span class="iphone-lock-clock" id="iphone-lock-time">10:48</span>
+                    <div class="iphone-identity-chip">
+                      <span class="iphone-mini-monogram">EL</span>
+                      <div class="iphone-identity-copy">
+                        <span class="iphone-identity-name">Elias Lim</span>
+                        <span class="iphone-identity-role">Cloud &amp; AI Engineer, Google SG</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Primary Interactive Portfolio Entry Card -->
+                  <button
+                    type="button"
+                    class="iphone-entry-card"
+                    id="iphone-enter-btn"
+                    data-phone-target="#about"
+                    aria-label="Enter Elias Lim portfolio hero"
+                  >
+                    <div class="iphone-entry-top">
+                      <span class="iphone-entry-kicker">INTERACTIVE PORTFOLIO</span>
+                      <span class="iphone-entry-pill">Open &#8594;</span>
+                    </div>
+                    <span class="iphone-entry-title">Cloud architecture, agent tooling, and applied ML.</span>
+                    <div class="iphone-entry-orgs" aria-hidden="true">
+                      <span>Google Cloud</span>
+                      <span>Grab</span>
+                      <span>A*STAR</span>
+                    </div>
+                  </button>
+
+                  <!-- Quick Launch iOS Glass App Dock -->
+                  <div class="iphone-app-dock" aria-label="Quick launch sections">
+                    <button type="button" class="iphone-app-tile" data-phone-target="#showcase-agent-tracer">
+                      <span class="iphone-app-icon icon-blue" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="5" cy="12" r="2.5"></circle>
+                          <circle cx="19" cy="6" r="2.5"></circle>
+                          <circle cx="19" cy="18" r="2.5"></circle>
+                          <path d="M7.5 11.2 16.5 7"></path>
+                          <path d="M7.5 12.8 16.5 17"></path>
+                        </svg>
+                      </span>
+                      <span class="iphone-app-label">Tracer</span>
+                    </button>
+                    <button type="button" class="iphone-app-tile" data-phone-target="#inspect-algo-studio">
+                      <span class="iphone-app-icon icon-teal" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="8 6 2 12 8 18"></polyline>
+                          <polyline points="16 6 22 12 16 18"></polyline>
+                          <line x1="14" y1="4" x2="10" y2="20"></line>
+                        </svg>
+                      </span>
+                      <span class="iphone-app-label">Algo</span>
+                    </button>
+                    <button type="button" class="iphone-app-tile" data-phone-target="#showcase-uq-xai">
+                      <span class="iphone-app-icon icon-amber" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M3 17c4-2 8-5 12-7s4-3 6-4"></path>
+                          <path d="M3 20h18"></path>
+                          <circle cx="12" cy="11.5" r="2"></circle>
+                        </svg>
+                      </span>
+                      <span class="iphone-app-label">Research</span>
+                    </button>
+                  </div>
+
+                  <span class="iphone-home-bar" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Realistic Ground Studio Contact Shadow -->
+          <div class="iphone-studio-shadow" id="iphone-studio-shadow" aria-hidden="true"></div>
+        </div>
+
+        <div class="iphone-intro-caption">
+          <p class="iphone-intro-hint">Click the screen to dive in, drag to rotate in 3D, or scroll down.</p>
+          <a href="#about" class="iphone-skip-link" id="iphone-skip-link">
+            <span>Go straight to profile</span>
+            <span aria-hidden="true">&#8595;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ======================================================================
          1. Initial Landing Hero Stage (#about - PROFILE First)
             (Light Mode, Scroll-Animated Career & Education Browser Window)
@@ -2392,6 +2539,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261129f"></script>
+  <script src="app.js?v=20261130a"></script>
 </body>
 </html>
