@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Battery UQ &amp; XAI Digital Twin | Interactive Research Sandbox</title>
 <style>
   :root {
@@ -1285,7 +1287,7 @@
   });
 
   function selectDataset(dsKey) {
-    if (!DATASETS[dsKey]) return;
+    if (!Object.prototype.hasOwnProperty.call(DATASETS, dsKey)) return;
     curDataset = dsKey;
     document.querySelectorAll("[data-ds-btn]").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-ds-btn") === dsKey);
@@ -1301,7 +1303,7 @@
   }
 
   function selectConfidence(ciKey) {
-    if (!CI_CONFIG[ciKey]) return;
+    if (!Object.prototype.hasOwnProperty.call(CI_CONFIG, ciKey)) return;
     curCi = ciKey;
     document.querySelectorAll("[data-ci-btn]").forEach(b => {
       b.classList.toggle("active", b.getAttribute("data-ci-btn") === ciKey);
@@ -1354,7 +1356,7 @@
 
   window.addEventListener("message", (ev) => {
     if (ev.source !== window.parent) return;
-    if (window.location.origin && window.location.origin !== "null" && ev.origin && ev.origin !== window.location.origin) return;
+    if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
     const msg = ev && ev.data;
     if (!msg || typeof msg !== "object") return;
     if (msg.source === "portfolio-uq-host") {
