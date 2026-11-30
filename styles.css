@@ -1592,8 +1592,10 @@ textarea {
 
 .promo-links {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  justify-content: center;
+  gap: 8px 14px;
   margin-bottom: 6px;
 }
 
@@ -1607,6 +1609,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  white-space: nowrap;
 }
 
 .apple-text-link:hover {
@@ -1671,8 +1674,9 @@ textarea {
 
 .project-visual {
   position: relative;
+  height: 184px;
   min-height: 184px;
-  height: auto;
+  flex-shrink: 0;
   background: var(--bg-canvas);
   border-top: 1px solid var(--border-subtle);
   display: flex;
@@ -2619,6 +2623,7 @@ textarea {
   color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
   transition:
     background-color 180ms var(--ease-smooth),
@@ -5323,7 +5328,7 @@ html[data-theme="dark"] .nav-glide-pill {
 
 /* ==========================================================================
    3D Titanium iPhone Studio Intro (#iphone-intro) & Algo Studio 3D Showcase
-   (?v=20261130a)
+   (?v=20261130b)
    ========================================================================== */
 
 .iphone-intro-stage {
@@ -5336,7 +5341,9 @@ html[data-theme="dark"] .nav-glide-pill {
   background: linear-gradient(180deg, #ffffff 0%, #f5f5f7 100%);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
+  contain: layout style;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 html[data-theme="dark"] .iphone-intro-stage {
@@ -5359,10 +5366,12 @@ html[data-theme="dark"] .iphone-intro-stage {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  perspective: 1800px;
+  perspective: 1400px;
   padding: 10px 44px 28px;
   cursor: grab;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .iphone-3d-viewport.is-dragging {
@@ -5370,50 +5379,40 @@ html[data-theme="dark"] .iphone-intro-stage {
 }
 
 .iphone-3d-rig {
-  --phone-rx: 6deg;
-  --phone-ry: -15deg;
-  --phone-scale: 1;
-  --phone-tz: 0px;
-  --phone-glint-x: 34%;
-  --phone-glint-y: 22%;
   position: relative;
   width: 266px;
   height: 544px;
   transform-style: preserve-3d;
-  transform:
-    scale(var(--phone-scale))
-    translateZ(var(--phone-tz))
-    rotateX(var(--phone-rx))
-    rotateY(var(--phone-ry));
-  will-change: transform, opacity;
+  transform: scale3d(1, 1, 1) rotateX(4deg) rotateY(-10deg);
+  will-change: transform;
   transition: opacity 420ms var(--ease-out);
 }
 
 .iphone-3d-rig.is-diving {
   transition:
-    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 460ms var(--ease-out);
-  transform: scale(2.45) translateZ(90px) rotateX(0deg) rotateY(0deg) !important;
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms var(--ease-out);
+  transform: scale3d(2.35, 2.35, 1) translateZ(90px) rotateX(0deg) rotateY(0deg) !important;
   opacity: 0 !important;
 }
 
-/* Machined Natural Titanium Extruded Depth Slices */
+/* Machined Natural Titanium Extruded Depth Slices (GPU-optimised 4-plane stack) */
 .iphone-depth-slice,
 .iphone-depth-back {
   position: absolute;
   inset: 0;
   border-radius: 48px;
   pointer-events: none;
-  backface-visibility: visible;
+  backface-visibility: hidden;
 }
 
 .iphone-depth-slice {
   background: linear-gradient(
     115deg,
     #d2d0ca 0%,
-    #a9a69f 22%,
-    #e5e3de 46%,
-    #8f8c85 74%,
+    #a9a69f 24%,
+    #e5e3de 50%,
+    #8f8c85 76%,
     #c7c4bd 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.45);
@@ -5423,32 +5422,27 @@ html[data-theme="dark"] .iphone-depth-slice {
   background: linear-gradient(
     115deg,
     #48484c 0%,
-    #242427 25%,
-    #5c5c62 50%,
+    #242427 26%,
+    #5c5c62 52%,
     #1c1c1f 78%,
     #3d3d42 100%
   );
   border-color: rgba(255, 255, 255, 0.16);
 }
 
-.iphone-depth-slice.s1 { transform: translateZ(-2px); }
-.iphone-depth-slice.s2 { transform: translateZ(-4px); }
-.iphone-depth-slice.s3 { transform: translateZ(-6px); }
-.iphone-depth-slice.s4 { transform: translateZ(-8px); }
-.iphone-depth-slice.s5 { transform: translateZ(-10px); }
-.iphone-depth-slice.s6 { transform: translateZ(-12px); }
-.iphone-depth-slice.s7 { transform: translateZ(-14px); }
-.iphone-depth-slice.s8 { transform: translateZ(-16px); }
+.iphone-depth-slice.s1 { transform: translateZ(-3px); }
+.iphone-depth-slice.s2 { transform: translateZ(-6px); }
+.iphone-depth-slice.s3 { transform: translateZ(-9px); }
 
 .iphone-depth-back {
-  transform: translateZ(-18px);
-  background: linear-gradient(145deg, #d7d5cf 0%, #b7b4ad 100%);
-  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.22);
+  transform: translateZ(-12px);
+  background: linear-gradient(145deg, #c9c7c0 0%, #9b9890 100%);
+  border: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 html[data-theme="dark"] .iphone-depth-back {
   background: linear-gradient(145deg, #2b2b2f 0%, #141417 100%);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 /* Physical Machined Side Buttons */
@@ -5457,9 +5451,9 @@ html[data-theme="dark"] .iphone-depth-back {
   width: 4px;
   border-radius: 3px;
   background: linear-gradient(180deg, #e7e5e0 0%, #9b9891 52%, #d4d2cc 100%);
-  box-shadow: inset 0 0 1px rgba(255, 255, 255, 0.7);
-  transform: translateZ(-8px);
+  transform: translateZ(-6px);
   pointer-events: none;
+  backface-visibility: hidden;
 }
 
 html[data-theme="dark"] .iphone-hw-btn {
@@ -5512,10 +5506,10 @@ html[data-theme="dark"] .iphone-hw-btn {
     #dedcd6 100%
   );
   box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.9),
-    0 24px 52px rgba(15, 23, 42, 0.16);
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 0 0 0.5px rgba(15, 23, 42, 0.14);
   transform: translateZ(1px);
-  transform-style: preserve-3d;
+  backface-visibility: hidden;
 }
 
 html[data-theme="dark"] .iphone-front-shell {
@@ -5529,7 +5523,7 @@ html[data-theme="dark"] .iphone-front-shell {
   );
   box-shadow:
     inset 0 1px 1px rgba(255, 255, 255, 0.24),
-    0 26px 60px rgba(0, 0, 0, 0.72);
+    0 0 0 0.5px rgba(255, 255, 255, 0.12);
 }
 
 .iphone-screen-bezel {
@@ -5567,16 +5561,29 @@ html[data-theme="dark"] .iphone-screen {
 
 .iphone-glass-glint {
   position: absolute;
-  inset: 0;
+  top: -60%;
+  left: -60%;
+  width: 220%;
+  height: 220%;
   pointer-events: none;
   z-index: 4;
   background: radial-gradient(
-    circle at var(--phone-glint-x) var(--phone-glint-y),
-    rgba(255, 255, 255, 0.42) 0%,
-    rgba(255, 255, 255, 0.08) 32%,
-    transparent 62%
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.07) 26%,
+    transparent 52%
   );
-  mix-blend-mode: soft-light;
+  transform: translate3d(12px, -36px, 0);
+  will-change: transform;
+}
+
+html[data-theme="dark"] .iphone-glass-glint {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    transparent 52%
+  );
 }
 
 /* Status Bar & Dynamic Island */
@@ -5901,11 +5908,9 @@ html[data-theme="dark"] .iphone-home-bar {
 }
 
 .iphone-studio-shadow {
-  --shadow-x: 0px;
-  --shadow-scale: 1;
-  width: 240px;
-  height: 24px;
-  margin-top: 16px;
+  width: 248px;
+  height: 26px;
+  margin-top: 18px;
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
@@ -5913,14 +5918,15 @@ html[data-theme="dark"] .iphone-home-bar {
     rgba(15, 23, 42, 0.08) 46%,
     transparent 74%
   );
-  transform: translateX(var(--shadow-x)) scaleX(var(--shadow-scale));
+  transform: translate3d(8px, 0, 0) scaleX(0.96);
+  will-change: transform;
   pointer-events: none;
 }
 
 html[data-theme="dark"] .iphone-studio-shadow {
   background: radial-gradient(
     ellipse at center,
-    rgba(41, 151, 255, 0.22) 0%,
+    rgba(41, 151, 255, 0.24) 0%,
     rgba(0, 0, 0, 0.5) 52%,
     transparent 76%
   );
@@ -5974,6 +5980,10 @@ html[data-theme="dark"] .iphone-studio-shadow {
 }
 
 @media (max-width: 640px) {
+  .project-visual {
+    height: auto;
+  }
+
   .iphone-intro-stage {
     padding: 14px 16px 22px;
   }
@@ -5994,16 +6004,19 @@ html[data-theme="dark"] .iphone-studio-shadow {
 
 .algo-device-stage {
   display: grid;
-  grid-template-columns: 118px minmax(0, 1fr);
+  grid-template-columns: 78px minmax(0, 1fr);
   align-items: center;
   gap: 14px;
   width: 100%;
-  padding: 8px 10px 6px;
+  height: 112px;
+  padding: 0 6px;
+  text-align: left;
   perspective: 900px;
 }
 
 #closer-look-visual .algo-device-stage {
   grid-template-columns: 164px minmax(0, 1fr);
+  height: auto;
   gap: 24px;
   padding: 14px 18px 12px;
 }
@@ -6016,22 +6029,25 @@ html[data-theme="dark"] .iphone-studio-shadow {
 }
 
 .algo-3d-phone {
-  --algo-rx: 6deg;
-  --algo-ry: -16deg;
   position: relative;
-  width: 100px;
-  height: 158px;
-  border-radius: 18px;
-  padding: 3px;
+  width: 66px;
+  height: 106px;
+  border-radius: 14px;
+  padding: 2.5px;
   background: linear-gradient(135deg, #e7e5e0 0%, #9b9891 45%, #d6d4ce 100%);
   transform-style: preserve-3d;
-  transform: rotateX(var(--algo-rx)) rotateY(var(--algo-ry));
+  transform: rotateX(5deg) rotateY(-14deg);
+  will-change: transform;
   box-shadow:
-    -5px 8px 18px rgba(15, 23, 42, 0.2),
-    -3px 0 0 #9f9c95;
+    -4px 6px 14px rgba(15, 23, 42, 0.18),
+    -2px 0 0 #9f9c95;
   transition:
-    transform 300ms var(--ease-out),
-    box-shadow 300ms var(--ease-out);
+    transform 280ms var(--ease-out),
+    box-shadow 280ms var(--ease-out);
+}
+
+.algo-3d-phone.is-tilting {
+  transition: none;
 }
 
 #closer-look-visual .algo-3d-phone {
@@ -6039,34 +6055,35 @@ html[data-theme="dark"] .iphone-studio-shadow {
   height: 218px;
   border-radius: 24px;
   padding: 4px;
+  box-shadow:
+    -5px 8px 18px rgba(15, 23, 42, 0.2),
+    -3px 0 0 #9f9c95;
 }
 
 html[data-theme="dark"] .algo-3d-phone {
   background: linear-gradient(135deg, #56565c 0%, #242428 50%, #44444a 100%);
   box-shadow:
-    -6px 10px 22px rgba(0, 0, 0, 0.65),
-    -3px 0 0 #2e2e33;
+    -4px 8px 16px rgba(0, 0, 0, 0.6),
+    -2px 0 0 #2e2e33;
 }
 
 .algo-3d-phone[data-mode="ast"] {
-  --algo-rx: 5deg;
-  --algo-ry: 15deg;
+  transform: rotateX(4deg) rotateY(14deg);
   box-shadow:
-    5px 8px 18px rgba(15, 23, 42, 0.2),
-    3px 0 0 #9f9c95;
+    4px 6px 14px rgba(15, 23, 42, 0.18),
+    2px 0 0 #9f9c95;
 }
 
 .algo-3d-phone[data-mode="bigo"] {
-  --algo-rx: 3deg;
-  --algo-ry: 0deg;
-  box-shadow: 0 12px 24px rgba(0, 113, 227, 0.2);
+  transform: rotateX(3deg) rotateY(0deg);
+  box-shadow: 0 8px 18px rgba(0, 113, 227, 0.2);
 }
 
 .algo-3d-bezel {
   width: 100%;
   height: 100%;
-  border-radius: 15px;
-  padding: 4px;
+  border-radius: 11.5px;
+  padding: 3px;
   background: #0d0d10;
 }
 
@@ -6079,14 +6096,15 @@ html[data-theme="dark"] .algo-3d-phone {
   position: relative;
   width: 100%;
   height: 100%;
-  border-radius: 12px;
-  padding: 7px 6px 6px;
+  border-radius: 9px;
+  padding: 5px 4px 4px;
   background: linear-gradient(180deg, #f8fafd 0%, #eef4fb 100%);
   color: #1d1d1f;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
+  text-align: center;
 }
 
 #closer-look-visual .algo-3d-screen {
@@ -6100,11 +6118,12 @@ html[data-theme="dark"] .algo-3d-screen {
 }
 
 .algo-mini-island {
-  width: 28px;
-  height: 6px;
+  width: 18px;
+  height: 4px;
   border-radius: 999px;
   background: #0a0a0c;
-  margin: 0 auto 5px;
+  margin: 0 auto 3px;
+  flex-shrink: 0;
 }
 
 #closer-look-visual .algo-mini-island {
@@ -6116,8 +6135,13 @@ html[data-theme="dark"] .algo-3d-screen {
 .algo-screen-pane {
   display: none;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   flex: 1;
+  min-height: 0;
+}
+
+#closer-look-visual .algo-screen-pane {
+  gap: 5px;
 }
 
 .algo-screen-pane.is-active {
@@ -6125,11 +6149,12 @@ html[data-theme="dark"] .algo-3d-screen {
 }
 
 .algo-scr-kicker {
-  font-size: 0.52rem;
+  font-size: 0.42rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--apple-blue);
   text-transform: uppercase;
+  line-height: 1.1;
 }
 
 #closer-look-visual .algo-scr-kicker {
@@ -6138,9 +6163,9 @@ html[data-theme="dark"] .algo-3d-screen {
 
 .algo-scr-stat {
   font-family: var(--font-display);
-  font-size: 0.72rem;
+  font-size: 0.56rem;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.12;
 }
 
 #closer-look-visual .algo-scr-stat {
@@ -6148,18 +6173,27 @@ html[data-theme="dark"] .algo-3d-screen {
 }
 
 .algo-scr-card {
-  padding: 4px 5px;
-  border-radius: 6px;
+  padding: 2px 3px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.85);
   border: 1px solid rgba(15, 23, 42, 0.08);
-  font-size: 0.54rem;
+  font-size: 0.41rem;
   font-weight: 600;
-  line-height: 1.25;
+  line-height: 1.15;
+}
+
+.algo-scr-card--extra {
+  display: none;
 }
 
 #closer-look-visual .algo-scr-card {
   padding: 6px 7px;
+  border-radius: 6px;
   font-size: 0.68rem;
+}
+
+#closer-look-visual .algo-scr-card--extra {
+  display: block;
 }
 
 html[data-theme="dark"] .algo-scr-card {
@@ -6169,13 +6203,15 @@ html[data-theme="dark"] .algo-scr-card {
 
 .algo-scr-pass {
   margin-top: auto;
-  padding: 3px 5px;
-  border-radius: 6px;
+  padding: 2px 4px;
+  border-radius: 4px;
   background: rgba(16, 185, 129, 0.14);
   color: #047857;
-  font-size: 0.52rem;
+  font-size: 0.43rem;
   font-weight: 700;
   text-align: center;
+  line-height: 1.15;
+  white-space: nowrap;
 }
 
 html[data-theme="dark"] .algo-scr-pass {
@@ -6185,11 +6221,12 @@ html[data-theme="dark"] .algo-scr-pass {
 #closer-look-visual .algo-scr-pass {
   font-size: 0.64rem;
   padding: 5px 6px;
+  border-radius: 6px;
 }
 
 .algo-bigo-svg {
   width: 100%;
-  height: 62px;
+  height: 36px;
   display: block;
 }
 
@@ -6200,8 +6237,14 @@ html[data-theme="dark"] .algo-scr-pass {
 .algo-device-specs {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
   min-width: 0;
+}
+
+#closer-look-visual .algo-device-specs {
+  gap: 6px;
 }
 
 .algo-spec-title {
@@ -6209,7 +6252,7 @@ html[data-theme="dark"] .algo-scr-pass {
   font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-primary);
-  line-height: 1.25;
+  line-height: 1.2;
 }
 
 #closer-look-visual .algo-spec-title {
@@ -6217,29 +6260,42 @@ html[data-theme="dark"] .algo-scr-pass {
 }
 
 .algo-spec-desc {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.36;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 #closer-look-visual .algo-spec-desc {
   font-size: 0.85rem;
+  line-height: 1.4;
+  display: block;
+  overflow: visible;
 }
 
 .algo-spec-metrics {
   display: flex;
   flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+#closer-look-visual .algo-spec-metrics {
   gap: 5px;
 }
 
 .algo-spec-chip {
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 600;
-  padding: 2px 7px;
+  padding: 2px 6px;
   border-radius: 999px;
   background: var(--bg-subtle);
   color: var(--text-secondary);
   border: 1px solid var(--border-subtle);
+  white-space: nowrap;
 }
 
 #closer-look-visual .algo-spec-chip {
