@@ -1,26 +1,4 @@
 {
-  "_comment": "To re-enable Jumpgate on the live portfolio, move the object inside _commentedOutProjects back to the top of projects[].",
-  "_commentedOutProjects": [
-    {
-      "id": "jumpgate-agentic-lz",
-      "title": "Jumpgate: Zero-Trust Agentic AI Landing Zone & Vending Machine",
-      "category": "agentic",
-      "categoryLabel": "Agentic & Cloud Security",
-      "year": "2026",
-      "summary": "Self-service Dual-VPC cloud landing zone and 14-step Vending Machine Agent that compresses 4 to 6 weeks of setup and IM8 security verification into under 3 minutes, driving $1.96M in realised public sector ARR (+$1.46M pipeline).",
-      "architecture": "Separates Ingress (Regional HTTPS ALB with TLS 1.3, Cloud Armor OWASP WAF, Serverless NEG, IAM-locked Cloud Run) from Egress (Secure Web Proxy Layer 7 domain allowlisting, Private Service Connect to the Gemini platform, non-root SHA-256 pinned containers) in Terraform. Paired with a 4-agent, 14-step ADLC pipeline enforcing an >=0.85 LLM-as-a-Judge quality gate and passing 14/14 Ingress runtime and 18/18 Egress static security checks.",
-      "stack": [
-        "Terraform",
-        "Dual-VPC & PSC",
-        "14-Step ADLC",
-        "IM8 Security"
-      ],
-      "repoUrl": "https://github.com/RZOWQ/trainee-project-jumpgate-agentic-lz",
-      "repoLabel": "Landing Zone Repo",
-      "secondaryRepoUrl": "https://github.com/jarrettyeo/vending-machine-agent",
-      "secondaryRepoLabel": "Vending Machine Repo"
-    }
-  ],
   "config": {
     "githubUsername": "elim316",
     "autoDiscoverNewGithubRepos": true,
@@ -55,7 +33,8 @@
         "SVG",
         "Live Logs"
       ],
-      "repoUrl": "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin"
+      "repoUrl": "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
+      "tradeoff": "Chose passive local JSONL log tailing over runtime monkey-patching so teams can inspect any multi-agent run with zero SDK lock-in, zero latency overhead on agent execution, and clean separation between host tooling and user code."
     },
     {
       "id": "antigravity-harness",
@@ -71,7 +50,8 @@
         "JavaScript",
         "CSS Grid"
       ],
-      "repoUrl": "https://github.com/elim316/Antigravity-Harness"
+      "repoUrl": "https://github.com/elim316/Antigravity-Harness",
+      "tradeoff": "Built on direct Connect-RPC token telemetry and CSS Grid panes instead of heavy Electron wrappers so engineers can monitor 200k-token context pressure across four live sessions with minimal memory footprint."
     },
     {
       "id": "meeting-prep-agent",
@@ -87,7 +67,8 @@
         "36 Quality Checks",
         "Scheduler"
       ],
-      "repoUrl": "https://github.com/elim316/Antigravity-Meeting-Prep-Agent"
+      "repoUrl": "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
+      "tradeoff": "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, guaranteeing zero fabricated URLs or speaker titles before delivery."
     },
     {
       "id": "algo-studio",
@@ -106,7 +87,8 @@
       "repoUrl": "https://github.com/elim316/algo-studio",
       "repoLabel": "Repository",
       "secondaryRepoUrl": "https://elim316.github.io/algo-studio/",
-      "secondaryRepoLabel": "Live App"
+      "secondaryRepoLabel": "Live App",
+      "tradeoff": "Compiled Python 3 and SQLite 3 directly in browser WebAssembly (Pyodide) rather than hosting a remote code-execution backend, eliminating server cost, cold starts, and sandbox security surface while enabling full offline PWA support."
     },
     {
       "id": "eduverse",
@@ -122,7 +104,8 @@
         "Cloudflare Workers",
         "PyTorch"
       ],
-      "repoUrl": "https://github.com/elim316/eduverse"
+      "repoUrl": "https://github.com/elim316/eduverse",
+      "tradeoff": "Deployed the frontend on Cloudflare Workers edge runtimes while isolating PyTorch knowledge-tracing inference in Python, keeping lesson interactions sub-50ms globally without over-provisioning GPU compute."
     },
     {
       "id": "mindsync",
@@ -138,7 +121,8 @@
         "Supabase",
         "PostgreSQL"
       ],
-      "repoUrl": "https://github.com/elim316/Lobang-octagon"
+      "repoUrl": "https://github.com/elim316/Lobang-octagon",
+      "tradeoff": "Standardised on PostgreSQL Row-Level Security inside Supabase instead of a bespoke multi-tenant auth layer, cutting boilerplate for four volunteer roles while enforcing strict centre-level data boundaries."
     },
     {
       "id": "multi-cloud-serverless",
@@ -155,7 +139,8 @@
         "AWS",
         "GitHub Actions"
       ],
-      "repoUrl": "https://github.com/elim316/multi-cloud-serverless-app"
+      "repoUrl": "https://github.com/elim316/multi-cloud-serverless-app",
+      "tradeoff": "Kept frontend hosting on Vercel while declaring AWS serverless backend primitives in reusable Terraform modules so infrastructure stays cloud-portable and reproducible through GitHub Actions."
     },
     {
       "id": "uq-xai-battery",
@@ -171,7 +156,8 @@
         "95.2% Confidence",
         "SHAP / LIME"
       ],
-      "repoUrl": "https://github.com/elim316/UQ-XAI-battery-analytics"
+      "repoUrl": "https://github.com/elim316/UQ-XAI-battery-analytics",
+      "tradeoff": "Selected distribution-free Adaptive Conformal Inference over raw Monte Carlo Dropout alone so 95.2% coverage holds even under battery degradation distribution shift across unseen McMaster and Oxford cells."
     },
     {
       "id": "semantic-segmentation",
@@ -188,7 +174,8 @@
         "BLIP",
         "OpenCV"
       ],
-      "repoUrl": "https://github.com/elim316/real-time-cv-vlm-pipeline"
+      "repoUrl": "https://github.com/elim316/real-time-cv-vlm-pipeline",
+      "tradeoff": "Paired a single DeepLabV3+ ResNet50 segmentation backbone with lightweight BLIP captioning rather than running a heavy end-to-end multimodal transformer per frame, keeping webcam inference smooth on commodity hardware."
     },
     {
       "id": "transport-gpt",
@@ -204,7 +191,8 @@
         "YOLOv3",
         "Computer Vision"
       ],
-      "repoUrl": "https://github.com/elim316/TransportGPT"
+      "repoUrl": "https://github.com/elim316/TransportGPT",
+      "tradeoff": "Decoupled real-time YOLOv3 frame counting from LangChain natural-language synthesis so camera detection never stalls waiting on LLM token generation during peak traffic bursts."
     },
     {
       "id": "panasonic-hvac",
@@ -220,7 +208,8 @@
         "Node.js",
         "WebSockets"
       ],
-      "repoUrl": "https://github.com/elim316/Panasonic-HVAC-Dashboard-overview"
+      "repoUrl": "https://github.com/elim316/Panasonic-HVAC-Dashboard-overview",
+      "tradeoff": "Chose Svelte compiled reactivity and persistent WebSockets over polling REST endpoints so live 3D Three.js floor plans reflect multi-floor thermal shifts without DOM diffing bottlenecks."
     },
     {
       "id": "operation-guardian",
@@ -237,7 +226,8 @@
         "Vision AI",
         "Docker"
       ],
-      "repoUrl": "https://github.com/elim316/TIL-AI-brainhack2024-project-overview"
+      "repoUrl": "https://github.com/elim316/TIL-AI-brainhack2024-project-overview",
+      "tradeoff": "Containerised Whisper ASR, structured NLP parsing, and vision-language detection into modular stages so each model could be benchmarked and swapped independently under competition latency budgets."
     },
     {
       "id": "onlynotes",
@@ -253,7 +243,8 @@
         "Firebase",
         "Android MVVM"
       ],
-      "repoUrl": "https://github.com/elim316/OnlyNotes-Note-Sharing-Application"
+      "repoUrl": "https://github.com/elim316/OnlyNotes-Note-Sharing-Application",
+      "tradeoff": "Adopted Jetpack Compose with unidirectional MVVM state and Firestore offline caching so study groups keep annotating flashcards cleanly on flaky campus networks."
     },
     {
       "id": "lobangcube",
@@ -269,7 +260,8 @@
         "Financial Analytics",
         "Data Visualisation"
       ],
-      "repoUrl": "https://github.com/elim316/LobangCube-showcase"
+      "repoUrl": "https://github.com/elim316/LobangCube-showcase",
+      "tradeoff": "Built in pure Python and Streamlit instead of a full SPA stack to prioritise rapid cashflow scenario modelling and transparent spreadsheet-free variance charts."
     }
   ]
 }
