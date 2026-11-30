@@ -700,18 +700,25 @@
     }
     if (pathname.endsWith('/api/telemetry')) {
       const cid = parsed.searchParams.get('conversationId') || defaultConvId;
-      return jsonResponse(TELEMETRY[cid] || TELEMETRY[CONV_PR_AUDIT]);
+      const entry = Object.prototype.hasOwnProperty.call(TELEMETRY, cid)
+        ? TELEMETRY[cid]
+        : TELEMETRY[CONV_PR_AUDIT];
+      return jsonResponse(entry);
     }
     if (pathname.endsWith('/api/transcript')) {
       const cid = parsed.searchParams.get('conversationId') || defaultConvId;
       const since = parseInt(parsed.searchParams.get('since') || '-1', 10);
-      const steps = TRANSCRIPTS[cid] || TRANSCRIPTS[CONV_PR_AUDIT];
+      const steps = Object.prototype.hasOwnProperty.call(TRANSCRIPTS, cid)
+        ? TRANSCRIPTS[cid]
+        : TRANSCRIPTS[CONV_PR_AUDIT];
       return jsonResponse(since < 0 ? steps : steps.filter((s) => s.step_index > since));
     }
     if (pathname.endsWith('/api/step_full')) {
       const cid = parsed.searchParams.get('conversationId') || defaultConvId;
       const stepIdx = parseInt(parsed.searchParams.get('step') || '0', 10);
-      const steps = TRANSCRIPTS[cid] || TRANSCRIPTS[CONV_PR_AUDIT];
+      const steps = Object.prototype.hasOwnProperty.call(TRANSCRIPTS, cid)
+        ? TRANSCRIPTS[cid]
+        : TRANSCRIPTS[CONV_PR_AUDIT];
       return jsonResponse(steps.find((s) => s.step_index === stepIdx) || {});
     }
 
