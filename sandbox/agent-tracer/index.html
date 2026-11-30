@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Agent Tracer | Live 4-Lane Execution DAG Sandbox (go/agent-tracer)</title>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Agent Tracer | Live 4-Lane Execution DAG Sandbox</title>
     <link rel="icon" type="image/png" href="../favicon.png?v=3" />
     <link rel="icon" type="image/svg+xml" href="../favicon.svg?v=3" />
     <script src="sandbox-mock.js"></script>
@@ -348,20 +351,36 @@
         margin-top: 8px;
       }
     </style>
-    <meta charset="utf-8">
-    <title>Agent Tracer (Strict Timeline)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&family=Google+Sans+Code:wght@400..700&display=swap" rel="stylesheet">
-    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script type="text/javascript" src="vendor/vis-network.min.js"></script>
     <style>
+        @font-face {
+            font-family: "SF Pro Text";
+            src: url("../../fonts/SFProText-Regular.woff2") format("woff2");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "SF Pro Text";
+            src: url("../../fonts/SFProText-Medium.woff2") format("woff2");
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: "SF Pro Text";
+            src: url("../../fonts/SFProText-Semibold.woff2") format("woff2");
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
         :root {
             --g-blue: #1a73e8;
             --g-red: #d93025;
             --g-yellow: #f9ab00;
             --g-green: #1e8e3e;
-            --font-sans: "Google Sans Flex", "Google Sans", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            --font-mono: "Google Sans Code", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+            --font-sans: "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
         }
         html[data-theme="dark"], html[data-theme="dark"] body {
             --background: #131314 !important;
@@ -1102,9 +1121,8 @@
             }
         }
     </style>
-    <!-- Bridge script to interact directly with Jetski runtime! -->
-    <!-- static sandbox: preload.js omitted -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- Static sandbox runtime bridge -->
+    <script src="vendor/marked.min.js"></script>
     <style>
         .markdown-body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 13px; line-height: 1.5; color: var(--foreground, #202124); }
         .markdown-body pre { background: var(--secondary, #f1f3f4); padding: 12px; border-radius: 8px; margin-top: 8px; margin-bottom: 8px; font-size: 11px; white-space: pre-wrap; word-wrap: break-word; border: 1px solid var(--border, #e8eaed); }
@@ -1786,7 +1804,7 @@
     function getActiveConversationId() {
         const hostId = getHostConversationId();
         if (hostId && hostId !== lastSeenHostConvId) {
-            // Host conversation switched in Jetski UI; follow the new host session automatically
+            // Host conversation switched in workspace UI; follow the new host session automatically
             lastSeenHostConvId = hostId;
             manualConvId = null;
             manualConvLabel = '';
@@ -1911,7 +1929,7 @@
         leftHtml += '</div>';
 
         let rightHtml = '<div style="display:flex; align-items:center; gap:6px;">' +
-                        '<button type="button" class="conv-bc-btn" onclick="window.openTracedSessionInHost()" title="Switch the main Jetski chat pane to this conversation">Open in Host ↗</button>' +
+                        '<button type="button" class="conv-bc-btn" onclick="window.openTracedSessionInHost()" title="Switch the host chat pane to this conversation">Open in Host ↗</button>' +
                         '<button type="button" class="conv-bc-btn" onclick="window.resetToHostConversation()">Return to Live Host</button>' +
                         '</div>';
         bcBar.innerHTML = leftHtml + rightHtml;
@@ -1984,11 +2002,8 @@
         if (!cid) return;
         if (window.sidecar && window.sidecar.ui && typeof window.sidecar.ui.toggleConversation === 'function') {
             window.sidecar.ui.toggleConversation(cid);
-        }
-        if (window.parent && window.parent !== window) {
-            window.parent.postMessage({ type: 'toggle-conversation', payload: { conversationId: cid } }, '*');
-        } else if (!window.sidecar) {
-            window.open('https://jetski.corp.google.com/box/' + window.location.hostname + '/c/' + encodeURIComponent(cid), '_blank');
+        } else if (window.parent && window.parent !== window && window.location.origin && window.location.origin !== 'null') {
+            window.parent.postMessage({ type: 'toggle-conversation', payload: { conversationId: cid } }, window.location.origin);
         }
     };
 
@@ -2797,9 +2812,9 @@
 
         let cmdText = '';
         if (isDirty) {
-            cmdText = 'git -C ~/.gemini/config/plugins/agent-tracer stash push -u && git -C ~/.gemini/config/plugins/agent-tracer pull --rebase && git -C ~/.gemini/config/plugins/agent-tracer stash pop';
+            cmdText = 'git stash push -u && git pull --rebase && git stash pop';
         } else if (isAhead) {
-            cmdText = 'git -C ~/.gemini/config/plugins/agent-tracer pull --rebase';
+            cmdText = 'git pull --rebase';
         }
         if (cmdText) {
             const cmdEl = document.createElement('div');
@@ -4351,11 +4366,9 @@
                         });
                         const tSummaryObj = summarizeResult(resultText, tool.name, failed, resultStep);
                         const targs = parseToolArgsCached(tool);
-                        const cmdLineStr = String(targs.CommandLine || '');
-                        const isNbeditCmd = tool.name === 'run_command' && /\bnbedit\b/.test(cmdLineStr) && /--filepath(?:=|\s+)\S+/.test(cmdLineStr);
                         if (currentTurn && currentTurn.tools) {
                             currentTurn.tools.push({
-                                name: isNbeditCmd ? 'notebook_edit' : tool.name, failed: failed, running: running,
+                                name: tool.name, failed: failed, running: running,
                                 ms: tTiming ? tTiming.ms : null,
                                 summary: tSummaryObj
                             });
@@ -4907,7 +4920,7 @@
                 approvalWait = true;
                 ms = Math.min(ms, 2000);
             } else if (ms > 300000 && tName !== 'invoke_subagent' && tName !== 'run_workflow') {
-                // Foreground tool calls in Jetski have WaitMsBeforeAsync <= 10s; multi-hour preamble deltas are overnight human approval or background daemon waits.
+                // Foreground tool calls typically finish within 10s; multi-hour preamble deltas indicate human approval or background daemon waits.
                 approvalWait = true;
                 ms = Math.min(ms, 5000);
             }
@@ -5781,7 +5794,7 @@
     const btnPopOut = document.getElementById('btnPopOut');
     if (btnPopOut) {
         btnPopOut.addEventListener('click', () => {
-            window.open(window.location.href, '_blank');
+            window.open(window.location.href, '_blank', 'noopener,noreferrer');
         });
     }
 
@@ -5926,7 +5939,7 @@
         { name: 'replace_file_content', short: 'edit file' },
         { name: 'write_to_file',        short: 'write file' },
         { name: 'code_search',          short: 'code search' },
-        { name: 'moma_search',          short: 'moma' },
+        { name: 'docs_search',          short: 'docs' },
         { name: 'skill_search',         short: 'skills' },
         { name: 'read_url_content',     short: 'read url' },
     ];
@@ -5953,7 +5966,7 @@
         replace_file_content: 'edit file',
         write_to_file: 'write file',
         code_search: 'code search',
-        moma_search: 'moma',
+        docs_search: 'docs',
         skill_search: 'skills',
         read_url_content: 'read url',
         call_mcp_tool: 'mcp tool',
@@ -6049,7 +6062,7 @@
             edgeMid: { x: 583, y: 377 },
             seed: [
                 { key: 'code_search',      rawName: 'code_search',      short: 'code_search' },
-                { key: 'moma_search',      rawName: 'moma_search',      short: 'moma_search' },
+                { key: 'docs_search',      rawName: 'docs_search',      short: 'docs_search' },
                 { key: 'skill_search',     rawName: 'skill_search',     short: 'skill_search' },
                 { key: 'read_url_content', rawName: 'read_url_content', short: 'read_url' },
                 { key: 'search_web',       rawName: 'search_web',       short: 'search_web' },
@@ -6221,13 +6234,9 @@
             return { clusterId: 'files', key: name, rawName: name, short: deriveTopoShort(name) };
         }
         if (name === 'run_command' || name === 'manage_task') {
-            const cmd = unquoteArg(String(a.CommandLine || ''));
-            if (/\bnbedit\b/.test(cmd) && /--filepath(?:=|\s+)\S+/.test(cmd)) {
-                return { clusterId: 'files', key: 'notebook_edit', rawName: 'notebook_edit', short: 'notebook' };
-            }
             return { clusterId: 'exec', key: name, rawName: name, short: deriveTopoShort(name) };
         }
-        if (name === 'code_search' || name === 'moma_search' || name === 'skill_search' || name === 'search_web' || name === 'read_url_content') {
+        if (name === 'code_search' || name === 'docs_search' || name === 'skill_search' || name === 'search_web' || name === 'read_url_content') {
             return { clusterId: 'search', key: name, rawName: name, short: deriveTopoShort(name) };
         }
         if (name === 'invoke_subagent' || name === 'send_message' || name === 'manage_subagents' || name === 'define_subagent' || name === 'schedule') {
@@ -6239,13 +6248,6 @@
     function extractTargetHint(toolName, targs) {
         if (!targs || typeof targs !== 'object') return '';
         let p = unquoteArg(targs.TargetFile || targs.AbsolutePath || targs.NotebookPath);
-        if (!p && targs.CommandLine) {
-            const cmdStr = unquoteArg(String(targs.CommandLine));
-            if (/\bnbedit\b/.test(cmdStr)) {
-                const m = cmdStr.match(/--filepath(?:=|\s+)(\S+)/);
-                if (m) p = m[1].replace(/^['"]+|['"]+$/g, '');
-            }
-        }
         if (typeof p === 'string' && p) {
             const parts = p.split('/').filter(Boolean);
             return parts.length >= 2 ? ('…/' + parts.slice(-2).join('/')) : parts[0];
@@ -9353,17 +9355,7 @@
             const joined = lines.slice(0, maxLines || 2).join('\n');
             return joined.length > (maxChars || 200) ? joined.slice(0, (maxChars || 200) - 1) + '…' : joined;
         };
-        const piperRelFromPath = (p) => {
-            if (!p) return '';
-            const clean = String(p).split('#')[0].trim();
-            const m1 = clean.match(/^\/\/depot\/google3\/(.+)$/);
-            if (m1) return m1[1];
-            const m2 = clean.match(/\/depot\/google3\/(.+)$/);
-            if (m2) return m2[1];
-            const m3 = clean.match(/\/google\/src\/cloud\/[^/]+\/[^/]+\/google3\/(.+)$/);
-            if (m3) return m3[1];
-            return '';
-        };
+        const workspaceRelFromPath = () => '';
         const normalizeFilePath = (rawPath) => {
             if (!rawPath) return '';
             let s = String(rawPath).trim().replace(/^file:\/\//i, '');
@@ -9414,14 +9406,9 @@
         const classifyFileSubtype = (normPath) => {
             if (/\/SKILL\.md$/i.test(normPath) || /\/skills\//i.test(normPath)) return 'Skill';
             if (/\/memory\//i.test(normPath)) return 'Memory';
-            if (piperRelFromPath(normPath)) return 'Google3';
             return 'Workspace file';
         };
-        const buildCodeSearchFileUrl = (normPath, startLine) => {
-            const rel = piperRelFromPath(normPath);
-            if (!rel) return '';
-            return 'https://source.corp.google.com/piper///depot/google3/' + rel + (startLine ? ';l=' + startLine : '');
-        };
+        const buildCodeSearchFileUrl = () => '';
         const mcpProductLabel = (srv) => {
             const s = String(srv || '').toLowerCase();
             if (s.includes('drive')) return 'Google Drive';
@@ -9457,8 +9444,8 @@
         function registerFileAliases(key, normPath) {
             if (!normPath) return;
             fileKeyAliases.set(normPath, key);
-            const rel = piperRelFromPath(normPath);
-            if (rel) fileKeyAliases.set('piper:' + rel, key);
+            const rel = workspaceRelFromPath(normPath);
+            if (rel) fileKeyAliases.set('repo:' + rel, key);
             const segs = normPath.split('/').filter(Boolean);
             if (segs.length >= 2) {
                 const tail2 = 'tail2:' + segs.slice(-2).join('/');
@@ -9475,8 +9462,8 @@
             if (!normPath) return null;
             const exact = 'file:' + normPath;
             if (refsByKey.has(exact)) return exact;
-            const rel = piperRelFromPath(normPath);
-            if (rel && fileKeyAliases.get('piper:' + rel)) return fileKeyAliases.get('piper:' + rel);
+            const rel = workspaceRelFromPath(normPath);
+            if (rel && fileKeyAliases.get('repo:' + rel)) return fileKeyAliases.get('repo:' + rel);
             const segs = normPath.split('/').filter(Boolean);
             if (segs.length >= 2) {
                 const t2 = fileKeyAliases.get('tail2:' + segs.slice(-2).join('/'));
@@ -9666,37 +9653,7 @@
                 });
             }
 
-            // 3. Internal shortlinks (go/..., cl/123456, b/123456, xid/123456)
-            const slRe = /(?:^|[\s([{"'`])((?:go\/[a-zA-Z0-9][a-zA-Z0-9._/-]{1,55})|(?:cl\/\d{5,12})|(?:b\/\d{5,12})|(?:xid\/\d{4,12}))(?=$|[\s)\]}"'.,;:!?`])/g;
-            let sm;
-            let slCount = 0;
-            while ((sm = slRe.exec(slice)) !== null && slCount < 16) {
-                const slug = sm[1].replace(/[.,;:!?/]+$/, '');
-                if (!slug || slug.includes('..') || /^go\/(?:src|bin|pkg|lib|test|mod)\b/i.test(slug)) continue;
-                if (/^(?:cl|b)\/123456(?:789)?$/.test(slug) || slug === 'go/...') continue;
-                slCount++;
-                const kindLabel = slug.startsWith('cl/')
-                    ? 'Critique CL'
-                    : (slug.startsWith('b/') ? 'Buganizer' : (slug.startsWith('xid/') ? 'XID' : 'Go link'));
-                const openLabel = slug.startsWith('cl/')
-                    ? 'Open CL ↗'
-                    : (slug.startsWith('b/') ? 'Open bug ↗' : 'Open shortlink ↗');
-                upsertRef({
-                    key: 'shortlink:' + slug.toLowerCase(),
-                    category: 'shortlink',
-                    subtype: kindLabel,
-                    title: slug,
-                    target: 'http://' + slug,
-                    verifyUrl: 'http://' + slug,
-                    verifyLabel: openLabel,
-                    turnNum: ctx.turnNum,
-                    stepIndex: ctx.stepIndex,
-                    fetchedByTool: Boolean(ctx.isTool),
-                    citedInReply: Boolean(ctx.isReply),
-                    fromPrompt: Boolean(ctx.isPrompt),
-                    prov: ctx.makeProv(ctx.isReply ? 'Cited in reply' : 'Found in output'),
-                });
-            }
+            // Public static sandbox: only standard HTTP(S), file, and subagent links are indexed
         }
 
         let turnNum = 0;
@@ -9726,10 +9683,7 @@
                     const u = normalizeHttpUrl(pm[1]);
                     if (u && !isNoiseUrl(u)) promptKeys.add('url:' + u);
                 }
-                const slRe = /(?:^|[\s([{"'`])((?:go\/[a-zA-Z0-9][a-zA-Z0-9._/-]{1,55})|(?:cl\/\d{5,12})|(?:b\/\d{5,12}))/g;
-                while ((pm = slRe.exec(rawUser)) !== null) {
-                    promptKeys.add('shortlink:' + pm[1].replace(/[.,;:!?/]+$/, '').toLowerCase());
-                }
+                // Standard public URLs and files recorded above
                 continue;
             }
 
@@ -9800,83 +9754,10 @@
                     }
                 }
 
-                // B. Terminal commands: Code Search (cs), git repo inspection, nbedit, gbrowser
+                // B. Terminal commands: git repository inspection
                 if (tName === 'run_command') {
                     const cmd = stripQuotes(targs.CommandLine || '');
                     const summary = stripQuotes(targs.toolSummary || '');
-                    if (/\bcs\b/.test(cmd) && (/\x2d\x2dtool_tag/.test(cmd) || /\x2d\x2dcorpus/.test(cmd))) {
-                        let csQuery = '';
-                        const qm = cmd.match(/\s\x2d\x2d\s+(?:'([^']+)'|"([^"]+)"|(\S+))/);
-                        if (qm) csQuery = (qm[1] || qm[2] || qm[3] || '').trim();
-                        if (csQuery) {
-                            upsertRef({
-                                key: 'search:cs:' + csQuery,
-                                category: 'search',
-                                subtype: 'Code Search query',
-                                title: 'Code Search: ' + (csQuery.length > 68 ? csQuery.slice(0, 67) + '…' : csQuery),
-                                target: csQuery,
-                                verifyUrl: 'https://source.corp.google.com/search?q=' + encodeURIComponent(csQuery),
-                                verifyLabel: 'Run in Code Search ↗',
-                                turnNum: curTurn,
-                                stepIndex: sIdx,
-                                fetchedByTool: true,
-                                snippet: makeSnippet(resText, 2, 210),
-                                prov: makeToolProv('cs query'),
-                            });
-                        }
-                        // Extract matched Google3 files from cs output
-                        if (!failed && resText) {
-                            const lines = stripResultMeta(resText).split('\n');
-                            let matchedFiles = 0;
-                            for (let li = 0; li < lines.length && matchedFiles < 10; li++) {
-                                const fm = lines[li].match(/^(\/google\/src\/[^\s:(]+\/depot\/google3\/[^\s:(]+|\/\/depot\/google3\/[^\s:(]+)/);
-                                if (fm) {
-                                    const mPath = normalizeFilePath(fm[1]);
-                                    let hitLine = null;
-                                    let hitSnippet = '';
-                                    if (li + 1 < lines.length) {
-                                        const lm = lines[li + 1].match(/^\s*(\d+):\s*(.+)$/);
-                                        if (lm) {
-                                            hitLine = parseInt(lm[1], 10);
-                                            hitSnippet = lm[1] + ': ' + lm[2].trim();
-                                        }
-                                    }
-                                    matchedFiles++;
-                                    upsertRef({
-                                        key: 'file:' + mPath,
-                                        category: 'file',
-                                        subtype: 'Google3',
-                                        title: mPath.split('/').pop() || mPath,
-                                        target: mPath + (hitLine ? '#L' + hitLine : ''),
-                                        filePath: mPath,
-                                        verifyUrl: buildCodeSearchFileUrl(mPath, hitLine),
-                                        verifyLabel: 'Code Search ↗',
-                                        turnNum: curTurn,
-                                        stepIndex: sIdx,
-                                        fetchedByTool: true,
-                                        snippet: hitSnippet,
-                                        prov: makeToolProv('Matched by cs' + (hitLine ? ' at line ' + hitLine : '')),
-                                    });
-                                }
-                            }
-                        }
-                    }
-                    const nbMatch = cmd.match(/\bnbedit\b[\s\S]*?\x2d\x2dfilepath(?:=|\s+)['"]?([^\s'"]+)/);
-                    if (nbMatch && nbMatch[1]) {
-                        const nbPath = normalizeFilePath(nbMatch[1]);
-                        upsertRef({
-                            key: 'file:' + nbPath,
-                            category: 'file',
-                            subtype: 'Notebook',
-                            title: nbPath.split('/').pop() || nbPath,
-                            target: nbPath,
-                            filePath: nbPath,
-                            turnNum: curTurn,
-                            stepIndex: sIdx,
-                            fetchedByTool: true,
-                            prov: makeToolProv('Edited notebook'),
-                        });
-                    }
                     const gitMatch = cmd.match(/\bgit\s+-C\s+['"]?([^\s'"]+)['"]?\s+([a-z-]+)/);
                     if (gitMatch && gitMatch[1]) {
                         const repoDir = normalizeFilePath(gitMatch[1]);
@@ -9916,22 +9797,20 @@
                             prov: makeToolProv('search_web'),
                         });
                     }
-                } else if (tName === 'moma_search') {
+                } else if (tName === 'docs_search') {
                     const q = stripQuotes(targs.query || '');
                     if (q) {
                         upsertRef({
-                            key: 'search:moma:' + q.toLowerCase(),
+                            key: 'search:docs:' + q.toLowerCase(),
                             category: 'search',
-                            subtype: 'Moma search',
-                            title: 'Moma search: ' + q,
+                            subtype: 'Docs search',
+                            title: 'Docs search: ' + q,
                             target: q,
-                            verifyUrl: 'https://moma.corp.google.com/search?q=' + encodeURIComponent(q),
-                            verifyLabel: 'Search Moma ↗',
                             turnNum: curTurn,
                             stepIndex: sIdx,
                             fetchedByTool: true,
                             snippet: makeSnippet(resText, 2, 210),
-                            prov: makeToolProv('moma_search'),
+                            prov: makeToolProv('docs_search'),
                         });
                     }
                 } else if (tName === 'skill_search') {
@@ -10404,8 +10283,8 @@
                 if (it.verifyUrl && /^https?:\/\//i.test(it.verifyUrl)) {
                     actionsHtml += '<a class="ref-act-btn primary" href="' + escapeHtml(it.verifyUrl) + '" target="_blank" rel="noopener noreferrer" title="Open source in a new browser tab to verify">' + escapeHtml(it.verifyLabel || 'Open link ↗') + '</a>';
                 }
-                if (it.filePath && canOpenAuxFile && !it.filePath.startsWith('//depot/')) {
-                    actionsHtml += '<button type="button" class="ref-act-btn primary" data-open-aux-file="' + escapeHtml(it.filePath) + '" title="Open file in Jetski auxiliary pane">Open file</button>';
+                if (it.filePath && canOpenAuxFile) {
+                    actionsHtml += '<button type="button" class="ref-act-btn primary" data-open-aux-file="' + escapeHtml(it.filePath) + '" title="Open file in workspace pane">Open file</button>';
                 }
                 if (it.category === 'subagent' && it.subagentId) {
                     actionsHtml += '<button type="button" class="ref-act-btn primary" data-drill-sub="' + escapeHtml(it.subagentId) + '" data-drill-role="' + escapeHtml(it.subagentRole || it.title) + '" title="Open this subagent trajectory in Agent Tracer">Trace subagent</button>';
@@ -10638,17 +10517,31 @@
         if (!rawHtml) return '';
         const tpl = document.createElement('template');
         tpl.innerHTML = rawHtml;
-        const forbidden = tpl.content.querySelectorAll('script, iframe, object, embed, style, link, meta, base, form, svg[onload]');
+        const forbidden = tpl.content.querySelectorAll('script, iframe, object, embed, style, link, meta, base, form, svg, math');
         forbidden.forEach(el => el.remove());
         tpl.content.querySelectorAll('*').forEach(el => {
             Array.from(el.attributes).forEach(attr => {
                 const name = attr.name.toLowerCase();
-                const val = (attr.value || '').trim().toLowerCase();
-                if (name.startsWith('on') || name === 'srcdoc') {
+                const rawVal = (attr.value || '').replace(/[\u0000-\u001f\u007f]+/g, '').trim();
+                if (name.startsWith('on') || name === 'srcdoc' || name === 'formaction' || name === 'style') {
                     el.removeAttribute(attr.name);
-                } else if ((name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action') &&
-                           (val.startsWith('javascript:') || val.startsWith('vbscript:') || val.startsWith('data:text/html'))) {
-                    el.removeAttribute(attr.name);
+                    return;
+                }
+                if (name === 'href' || name === 'src' || name === 'xlink:href' || name === 'action') {
+                    try {
+                        const parsed = new URL(rawVal, window.location.origin);
+                        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+                            el.removeAttribute(attr.name);
+                            return;
+                        }
+                    } catch (_) {
+                        el.removeAttribute(attr.name);
+                        return;
+                    }
+                    if (name === 'href' && el.tagName === 'A') {
+                        el.setAttribute('rel', 'noopener noreferrer');
+                        el.setAttribute('target', '_blank');
+                    }
                 }
             });
         });
@@ -11707,13 +11600,16 @@
             runGuidedBubbleStep(stepNum);
             return;
         }
-        if (action === "scenario" && arg) {
+        if (action === "scenario" && typeof arg === "string" && Object.prototype.hasOwnProperty.call(SCENARIO_GUIDES, arg)) {
             document.querySelectorAll(".sandbox-sc-btn").forEach(b => {
                 b.classList.toggle("is-active", b.dataset.scId === arg);
             });
             coachRootScenario = arg;
             manualConvId = arg;
-            const matchedBtn = document.querySelector('.sandbox-sc-btn[data-sc-id="' + arg + '"]');
+            const safeEsc = (typeof CSS !== "undefined" && typeof CSS.escape === "function")
+                ? CSS.escape(arg)
+                : arg.replace(/[^a-zA-Z0-9_-]/g, "");
+            const matchedBtn = document.querySelector('.sandbox-sc-btn[data-sc-id="' + safeEsc + '"]');
             manualConvLabel = matchedBtn ? matchedBtn.textContent.trim() : arg;
             convStack = [];
             selectedNodeId = null;
@@ -11816,7 +11712,7 @@
 
     window.addEventListener("message", (ev) => {
         if (ev.source !== window.parent) return;
-        if (window.location.origin && window.location.origin !== "null" && ev.origin && ev.origin !== "null" && ev.origin !== window.location.origin) return;
+        if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
         const msg = ev && ev.data;
         if (!msg || typeof msg !== "object") return;
         if (msg.type === "setTheme") {
