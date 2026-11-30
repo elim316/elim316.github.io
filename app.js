@@ -465,29 +465,58 @@
         `;
       case "algo-studio":
         return `
-          <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
-            <rect x="14" y="10" width="90" height="76" rx="7" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
-            <text x="59" y="25" text-anchor="middle" class="visual-badge">STACK</text>
-            <rect x="22" y="33" width="74" height="18" rx="4" fill="var(--bg-subtle)" />
-            <text x="59" y="45" text-anchor="middle" class="deck-svg-label">p -&gt; 0x1A</text>
-            <rect x="22" y="57" width="74" height="18" rx="4" fill="var(--accent-subtle)" />
-            <text x="59" y="69" text-anchor="middle" class="visual-badge">286 Probs</text>
-
-            <path class="trace-edge" d="M 104 42 C 118 42, 120 30, 132 30" />
-            <path class="trace-packet" d="M 104 42 C 118 42, 120 30, 132 30" />
-            <path class="trace-edge" d="M 178 30 L 198 30" />
-            <rect x="132" y="14" width="46" height="32" rx="6" class="trace-node node-accent" />
-            <text x="155" y="33" text-anchor="middle" class="visual-badge">0x1A</text>
-            <rect x="198" y="14" width="38" height="32" rx="6" class="trace-node" />
-            <text x="217" y="33" text-anchor="middle" class="visual-label">0x2B</text>
-
-            <rect x="132" y="56" width="174" height="30" rx="6" fill="var(--bg-elevated)" stroke="var(--accent)" stroke-width="1.2" />
-            <path d="M 142 80 Q 196 76, 246 65 T 296 60" fill="none" stroke="var(--accent)" stroke-width="2" />
-            <text x="219" y="79" text-anchor="middle" class="deck-svg-label">Empirical O(n log n) Plotter</text>
-          </svg>
-          <div class="sandbox-bar">
-            <span class="sandbox-readout">596 edge cases, Python Tutor AST &amp; Big-O</span>
-            <span class="visual-badge">Live PWA</span>
+          <div class="algo-device-stage" data-algo-stage="true">
+            <div class="algo-3d-phone-wrap">
+              <div class="algo-3d-phone" data-role="algo-3d-phone" data-mode="pwa">
+                <div class="algo-3d-bezel">
+                  <div class="algo-3d-screen">
+                    <div class="algo-mini-island" aria-hidden="true"></div>
+                    <div class="algo-screen-pane is-active" data-algo-pane="pwa">
+                      <span class="algo-scr-kicker">Offline PWA</span>
+                      <span class="algo-scr-stat">Algo Studio</span>
+                      <div class="algo-scr-card">286 Problems<br/>596 Edge Cases</div>
+                      <div class="algo-scr-card">Pyodide WASM</div>
+                      <span class="algo-scr-pass">PASS 60 / 60</span>
+                    </div>
+                    <div class="algo-screen-pane" data-algo-pane="ast">
+                      <span class="algo-scr-kicker">Python Tutor</span>
+                      <span class="algo-scr-stat">Stack &amp; Heap</span>
+                      <div class="algo-scr-card">curr -&gt; 0x1A</div>
+                      <div class="algo-scr-card">0x1A.next -&gt; 0x2B</div>
+                      <span class="algo-scr-pass">Step 4 / 9</span>
+                    </div>
+                    <div class="algo-screen-pane" data-algo-pane="bigo">
+                      <span class="algo-scr-kicker">Big-O Plot</span>
+                      <span class="algo-scr-stat">O(n log n)</span>
+                      <svg class="algo-bigo-svg" viewBox="0 0 96 64" aria-hidden="true">
+                        <line x1="8" y1="54" x2="88" y2="54" stroke="var(--border-strong)" stroke-width="1.2" />
+                        <line x1="8" y1="8" x2="8" y2="54" stroke="var(--border-strong)" stroke-width="1.2" />
+                        <path d="M 8 52 Q 46 44, 86 14" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+                        <path d="M 8 52 Q 52 49, 86 34" fill="none" stroke="var(--signal-teal)" stroke-width="1.8" stroke-dasharray="3 2" />
+                      </svg>
+                      <span class="algo-scr-pass">Fitted 0.42 ms</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="algo-device-specs">
+              <span class="algo-spec-title" data-role="algo-spec-title">Installable Offline PWA</span>
+              <span class="algo-spec-desc" data-role="algo-spec-desc">Runs Python 3 and SQLite 3 directly in browser WebAssembly with zero backend.</span>
+              <div class="algo-spec-metrics">
+                <span class="algo-spec-chip">286 Problems</span>
+                <span class="algo-spec-chip">596 Edge Cases</span>
+                <span class="algo-spec-chip">60 / 60 Tests</span>
+              </div>
+            </div>
+          </div>
+          <div class="sandbox-bar" data-sandbox="algo-studio">
+            <span class="sandbox-readout" data-role="readout-algo-studio">3D iPhone PWA, Hover to tilt</span>
+            <div class="sandbox-pills">
+              <button type="button" class="sandbox-pill active" data-algo-mode="pwa">3D PWA</button>
+              <button type="button" class="sandbox-pill" data-algo-mode="ast">AST &amp; Heap</button>
+              <button type="button" class="sandbox-pill" data-algo-mode="bigo">Big-O Plot</button>
+            </div>
           </div>
         `;
       case "eduverse":
@@ -2103,8 +2132,95 @@
         }
         if (title) title.textContent = cfg.title;
         if (readout) readout.textContent = cfg.readout;
+        return;
+      }
+
+      const algoBtn = target.closest("[data-algo-mode]");
+      if (algoBtn) {
+        const box = algoBtn.closest(".project-visual, #closer-look-visual, .project-visual-sandbox");
+        if (!box) return;
+        e.stopPropagation();
+        const mode = algoBtn.getAttribute("data-algo-mode") || "pwa";
+        const algoModes = {
+          pwa: {
+            title: "Installable Offline PWA",
+            desc: "Runs Python 3 and SQLite 3 directly in browser WebAssembly with zero backend.",
+            readout: "3D iPhone PWA, Hover to tilt",
+          },
+          ast: {
+            title: "Live Python Tutor Heap & AST",
+            desc: "Visualises stack frames, pointer graphs, and mutated cells step by step in-place.",
+            readout: "AST Tracer, Live Stack + Heap",
+          },
+          bigo: {
+            title: "Empirical Big-O Benchmarker",
+            desc: "Measures real execution growth across input sizes to plot observed complexity curves.",
+            readout: "Empirical Complexity Fitter",
+          },
+        };
+        const cfg = algoModes[mode] || algoModes.pwa;
+        const phone = box.querySelector('[data-role="algo-3d-phone"]');
+        if (phone) {
+          phone.setAttribute("data-mode", mode);
+          phone.style.removeProperty("--algo-rx");
+          phone.style.removeProperty("--algo-ry");
+        }
+        box.querySelectorAll("[data-algo-pane]").forEach((pane) => {
+          pane.classList.toggle("is-active", pane.getAttribute("data-algo-pane") === mode);
+        });
+        box.querySelectorAll("[data-algo-mode]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-algo-mode") === mode);
+        });
+        const titleEl = box.querySelector('[data-role="algo-spec-title"]');
+        const descEl = box.querySelector('[data-role="algo-spec-desc"]');
+        const readoutEl = box.querySelector('[data-role="readout-algo-studio"]');
+        if (titleEl) titleEl.textContent = cfg.title;
+        if (descEl) descEl.textContent = cfg.desc;
+        if (readoutEl) readoutEl.textContent = cfg.readout;
       }
     });
+
+    // Delegated pointer tilt for Algo Studio 3D iPhone stage (works in both card and modal)
+    const prefersReducedAlgo =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedAlgo) {
+      document.addEventListener(
+        "pointermove",
+        (e) => {
+          const stage =
+            e.target && typeof e.target.closest === "function"
+              ? e.target.closest(".algo-device-stage")
+              : null;
+          if (!stage) return;
+          const phone = stage.querySelector('[data-role="algo-3d-phone"]');
+          if (!phone) return;
+          const rect = stage.getBoundingClientRect();
+          const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
+          const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
+          phone.style.setProperty("--algo-ry", `${(nx * 20).toFixed(1)}deg`);
+          phone.style.setProperty("--algo-rx", `${(-ny * 11).toFixed(1)}deg`);
+        },
+        { passive: true }
+      );
+
+      document.addEventListener(
+        "pointerout",
+        (e) => {
+          const stage =
+            e.target && typeof e.target.closest === "function"
+              ? e.target.closest(".algo-device-stage")
+              : null;
+          if (!stage) return;
+          if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
+          const phone = stage.querySelector('[data-role="algo-3d-phone"]');
+          if (phone) {
+            phone.style.removeProperty("--algo-rx");
+            phone.style.removeProperty("--algo-ry");
+          }
+        },
+        { passive: true }
+      );
+    }
   }
 
   function formatRepoSlugToTitle(name) {
@@ -2674,7 +2790,22 @@
           minute: "2-digit",
           hour12: false,
         });
-        el.textContent = `Singapore, ${formatter.format(now)} SGT`;
+        const timeStr = formatter.format(now);
+        el.textContent = `Singapore, ${timeStr} SGT`;
+        const phoneStatusTime = document.getElementById("iphone-status-time");
+        const phoneLockTime = document.getElementById("iphone-lock-time");
+        const phoneLockDate = document.getElementById("iphone-lock-date");
+        if (phoneStatusTime) phoneStatusTime.textContent = timeStr;
+        if (phoneLockTime) phoneLockTime.textContent = timeStr;
+        if (phoneLockDate) {
+          const dateFmt = new Intl.DateTimeFormat("en-GB", {
+            timeZone: "Asia/Singapore",
+            weekday: "long",
+            day: "numeric",
+            month: "long",
+          });
+          phoneLockDate.textContent = dateFmt.format(now);
+        }
       } catch (_) {
         el.textContent = "Singapore (GMT+8)";
       }
@@ -3838,9 +3969,16 @@
         isBelowStages = projRect.top < vh * 0.45;
         dock.classList.toggle("is-compact", isBelowStages);
       }
-      if (footerEl) {
-        const footerRect = footerEl.getBoundingClientRect();
-        const shouldHide = footerRect.top < vh - 20 && !isNarrating && !hasActiveTrack;
+      const introEl = document.getElementById("iphone-intro");
+      const introActive =
+        introEl && introEl.getBoundingClientRect().bottom > vh * 0.48;
+      if (footerEl || introEl) {
+        const footerHidden =
+          footerEl && footerEl.getBoundingClientRect().top < vh - 20;
+        const shouldHide =
+          (Boolean(introActive) || Boolean(footerHidden)) &&
+          !isNarrating &&
+          !hasActiveTrack;
         dock.classList.toggle("is-hidden", shouldHide);
       }
 
@@ -5168,10 +5306,222 @@
     );
   }
 
+  /* 3D Titanium iPhone Studio Intro (#iphone-intro) */
+  function initIphoneStudioIntro() {
+    const stage = document.getElementById("iphone-intro");
+    const viewport = document.getElementById("iphone-3d-viewport");
+    const rig = document.getElementById("iphone-3d-rig");
+    const shadow = document.getElementById("iphone-studio-shadow");
+    const screen = document.getElementById("iphone-intro-screen");
+    if (!stage || !viewport || !rig) return;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let baseRx = 6;
+    let baseRy = -15;
+    let targetRx = baseRx;
+    let targetRy = baseRy;
+    let curRx = baseRx;
+    let curRy = baseRy;
+    let scrollStraighten = 0;
+    let isVisible = true;
+    let isDiving = false;
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragOriginRy = baseRy;
+    let dragOriginRx = baseRx;
+    let didDrag = false;
+    let rafId = 0;
+
+    function renderRig() {
+      if (isDiving) {
+        rafId = 0;
+        return;
+      }
+      curRx += (targetRx - curRx) * 0.12;
+      curRy += (targetRy - curRy) * 0.12;
+
+      const mix = 1 - scrollStraighten;
+      const finalRx = curRx * mix;
+      const finalRy = curRy * mix;
+      const scaleVal = 1 + scrollStraighten * 0.16;
+
+      rig.style.setProperty("--phone-rx", `${finalRx.toFixed(2)}deg`);
+      rig.style.setProperty("--phone-ry", `${finalRy.toFixed(2)}deg`);
+      rig.style.setProperty("--phone-scale", scaleVal.toFixed(3));
+      rig.style.setProperty("--phone-glint-x", `${(50 - finalRy * 1.4).toFixed(1)}%`);
+      rig.style.setProperty("--phone-glint-y", `${(28 + finalRx * 1.8).toFixed(1)}%`);
+
+      if (shadow) {
+        shadow.style.setProperty("--shadow-x", `${(-finalRy * 0.85).toFixed(1)}px`);
+        shadow.style.setProperty(
+          "--shadow-scale",
+          (1 - Math.abs(finalRy) * 0.004).toFixed(3)
+        );
+      }
+
+      const settled =
+        Math.abs(targetRx - curRx) < 0.04 && Math.abs(targetRy - curRy) < 0.04;
+      if (isVisible && !document.hidden && (!settled || isDragging)) {
+        rafId = requestAnimationFrame(renderRig);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function nudgeRender() {
+      if (!reducedMotion && isVisible && !isDiving && !rafId) {
+        rafId = requestAnimationFrame(renderRig);
+      }
+    }
+
+    function diveIntoTarget(targetSel) {
+      if (isDiving) return;
+      const cleanSel = targetSel || "#about";
+
+      const performNavigation = () => {
+        if (cleanSel.startsWith("#inspect-")) {
+          const pid = cleanSel.replace("#inspect-", "");
+          const projEl = document.getElementById("projects");
+          if (projEl) projEl.scrollIntoView({ behavior: "instant" });
+          openCloserLookModal(pid);
+          return;
+        }
+        const targetEl = document.querySelector(cleanSel);
+        if (targetEl) {
+          targetEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+        }
+      };
+
+      if (reducedMotion) {
+        performNavigation();
+        return;
+      }
+
+      isDiving = true;
+      rig.classList.add("is-diving");
+      setTimeout(() => {
+        performNavigation();
+      }, 240);
+      setTimeout(() => {
+        rig.classList.remove("is-diving");
+        isDiving = false;
+        nudgeRender();
+      }, 900);
+    }
+
+    if (!reducedMotion) {
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.button !== 0) return;
+        isDragging = true;
+        didDrag = false;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+        dragOriginRy = targetRy;
+        dragOriginRx = targetRx;
+        viewport.classList.add("is-dragging");
+      });
+
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (isDragging) {
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            if (Math.hypot(dx, dy) > 6) didDrag = true;
+            targetRy = Math.max(-38, Math.min(38, dragOriginRy + dx * 0.24));
+            targetRx = Math.max(-18, Math.min(18, dragOriginRx - dy * 0.16));
+            nudgeRender();
+            return;
+          }
+          if (!isVisible || isDiving) return;
+          const rect = stage.getBoundingClientRect();
+          if (e.clientY < rect.top || e.clientY > rect.bottom) return;
+          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+          targetRy = baseRy + nx * 24;
+          targetRx = baseRx - ny * 12;
+          nudgeRender();
+        },
+        { passive: true }
+      );
+
+      window.addEventListener("pointerup", () => {
+        if (!isDragging) return;
+        isDragging = false;
+        viewport.classList.remove("is-dragging");
+        setTimeout(() => {
+          didDrag = false;
+        }, 40);
+      });
+
+      stage.addEventListener("pointerleave", () => {
+        if (isDragging) return;
+        targetRx = baseRx;
+        targetRy = baseRy;
+        nudgeRender();
+      });
+
+      let scrollRaf = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (scrollRaf || !isVisible) return;
+          scrollRaf = requestAnimationFrame(() => {
+            scrollRaf = 0;
+            const rect = stage.getBoundingClientRect();
+            const progress = Math.max(
+              0,
+              Math.min(1, -rect.top / Math.max(1, rect.height * 0.65))
+            );
+            scrollStraighten = progress;
+            nudgeRender();
+          });
+        },
+        { passive: true }
+      );
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              isVisible = entry.isIntersecting;
+              if (isVisible) nudgeRender();
+            });
+          },
+          { threshold: 0.02 }
+        );
+        io.observe(stage);
+      }
+
+      renderRig();
+    }
+
+    stage.querySelectorAll("[data-phone-target]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        if (didDrag) return;
+        e.stopPropagation();
+        const sel = btn.getAttribute("data-phone-target") || "#about";
+        diveIntoTarget(sel);
+      });
+    });
+
+    if (screen) {
+      screen.addEventListener("click", (e) => {
+        if (didDrag) return;
+        if (e.target && e.target.closest("[data-phone-target]")) return;
+        diveIntoTarget("#about");
+      });
+    }
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     updateFilterCounts();
     renderProjects();
+    initIphoneStudioIntro();
     initAboutConsole();
     initFlagshipSandboxes();
     initHeroScrollPhysics();
