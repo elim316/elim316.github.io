@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <title>Meeting Prep &amp; Executive Briefing Calendar | Elias Lim</title>
 <style>
   :root {
@@ -1960,7 +1962,7 @@
   }
 
   function applyScenario(key) {
-    if (!SCENARIO_TOURS[key]) return;
+    if (!Object.prototype.hasOwnProperty.call(SCENARIO_TOURS, key)) return;
     curScenario = key;
     curTourStep = 0;
     isBubbleOpen = true;
@@ -2079,7 +2081,7 @@
 
   window.addEventListener("message", (ev) => {
     if (ev.source !== window.parent) return;
-    if (window.location.origin && window.location.origin !== "null" && ev.origin && ev.origin !== window.location.origin) return;
+    if (window.location.origin !== "null" && ev.origin !== window.location.origin) return;
     const msg = ev && ev.data;
     if (!msg || typeof msg !== "object") return;
     if (msg.source === "portfolio-prep-host") {
