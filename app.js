@@ -474,15 +474,15 @@
                     <div class="algo-screen-pane is-active" data-algo-pane="pwa">
                       <span class="algo-scr-kicker">Offline PWA</span>
                       <span class="algo-scr-stat">Algo Studio</span>
-                      <div class="algo-scr-card">286 Problems<br/>596 Edge Cases</div>
-                      <div class="algo-scr-card">Pyodide WASM</div>
-                      <span class="algo-scr-pass">PASS 60 / 60</span>
+                      <div class="algo-scr-card">286 Problems<br/>596 Cases</div>
+                      <div class="algo-scr-card algo-scr-card--extra">Pyodide WASM</div>
+                      <span class="algo-scr-pass">PASS 60/60</span>
                     </div>
                     <div class="algo-screen-pane" data-algo-pane="ast">
                       <span class="algo-scr-kicker">Python Tutor</span>
                       <span class="algo-scr-stat">Stack &amp; Heap</span>
                       <div class="algo-scr-card">curr -&gt; 0x1A</div>
-                      <div class="algo-scr-card">0x1A.next -&gt; 0x2B</div>
+                      <div class="algo-scr-card algo-scr-card--extra">0x1A.next -&gt; 0x2B</div>
                       <span class="algo-scr-pass">Step 4 / 9</span>
                     </div>
                     <div class="algo-screen-pane" data-algo-pane="bigo">
@@ -2161,9 +2161,9 @@
         const cfg = algoModes[mode] || algoModes.pwa;
         const phone = box.querySelector('[data-role="algo-3d-phone"]');
         if (phone) {
+          phone.classList.remove("is-tilting");
+          phone.style.removeProperty("transform");
           phone.setAttribute("data-mode", mode);
-          phone.style.removeProperty("--algo-rx");
-          phone.style.removeProperty("--algo-ry");
         }
         box.querySelectorAll("[data-algo-pane]").forEach((pane) => {
           pane.classList.toggle("is-active", pane.getAttribute("data-algo-pane") === mode);
@@ -2180,10 +2180,15 @@
       }
     });
 
-    // Delegated pointer tilt for Algo Studio 3D iPhone stage (works in both card and modal)
+    // Delegated GPU-composited pointer tilt for Algo Studio 3D iPhone stage (card & modal)
     const prefersReducedAlgo =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!prefersReducedAlgo) {
+      let algoTiltRaf = 0;
+      let pendingAlgoStage = null;
+      let pendingAlgoX = 0;
+      let pendingAlgoY = 0;
+
       document.addEventListener(
         "pointermove",
         (e) => {
@@ -2192,13 +2197,21 @@
               ? e.target.closest(".algo-device-stage")
               : null;
           if (!stage) return;
-          const phone = stage.querySelector('[data-role="algo-3d-phone"]');
-          if (!phone) return;
-          const rect = stage.getBoundingClientRect();
-          const nx = ((e.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-          const ny = ((e.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-          phone.style.setProperty("--algo-ry", `${(nx * 20).toFixed(1)}deg`);
-          phone.style.setProperty("--algo-rx", `${(-ny * 11).toFixed(1)}deg`);
+          pendingAlgoStage = stage;
+          pendingAlgoX = e.clientX;
+          pendingAlgoY = e.clientY;
+          if (algoTiltRaf) return;
+          algoTiltRaf = requestAnimationFrame(() => {
+            algoTiltRaf = 0;
+            if (!pendingAlgoStage) return;
+            const phone = pendingAlgoStage.querySelector('[data-role="algo-3d-phone"]');
+            if (!phone) return;
+            const rect = pendingAlgoStage.getBoundingClientRect();
+            const nx = Math.max(-1, Math.min(1, ((pendingAlgoX - rect.left) / Math.max(1, rect.width) - 0.5) * 2));
+            const ny = Math.max(-1, Math.min(1, ((pendingAlgoY - rect.top) / Math.max(1, rect.height) - 0.5) * 2));
+            phone.classList.add("is-tilting");
+            phone.style.transform = `rotateX(${(-ny * 13).toFixed(2)}deg) rotateY(${(nx * 22).toFixed(2)}deg)`;
+          });
         },
         { passive: true }
       );
@@ -2212,10 +2225,11 @@
               : null;
           if (!stage) return;
           if (e.relatedTarget && stage.contains(e.relatedTarget)) return;
+          if (pendingAlgoStage === stage) pendingAlgoStage = null;
           const phone = stage.querySelector('[data-role="algo-3d-phone"]');
           if (phone) {
-            phone.style.removeProperty("--algo-rx");
-            phone.style.removeProperty("--algo-ry");
+            phone.classList.remove("is-tilting");
+            phone.style.removeProperty("transform");
           }
         },
         { passive: true }
@@ -5306,11 +5320,12 @@
     );
   }
 
-  /* 3D Titanium iPhone Studio Intro (#iphone-intro) */
+  /* 3D Titanium iPhone Studio Intro (#iphone-intro), GPU-composited 60/120fps */
   function initIphoneStudioIntro() {
     const stage = document.getElementById("iphone-intro");
     const viewport = document.getElementById("iphone-3d-viewport");
     const rig = document.getElementById("iphone-3d-rig");
+    const glint = document.getElementById("iphone-glass-glint");
     const shadow = document.getElementById("iphone-studio-shadow");
     const screen = document.getElementById("iphone-intro-screen");
     if (!stage || !viewport || !rig) return;
@@ -5318,61 +5333,94 @@
     const reducedMotion =
       window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    let baseRx = 6;
-    let baseRy = -15;
-    let targetRx = baseRx;
-    let targetRy = baseRy;
-    let curRx = baseRx;
-    let curRy = baseRy;
+    const restRx = 4;
+    const restRy = -10;
+    let targetRx = restRx;
+    let targetRy = restRy;
+    let curRx = restRx;
+    let curRy = restRy;
     let scrollStraighten = 0;
     let isVisible = true;
     let isDiving = false;
     let isDragging = false;
+    let activePointerId = null;
+    let dragCaptured = false;
     let dragStartX = 0;
     let dragStartY = 0;
-    let dragOriginRy = baseRy;
-    let dragOriginRx = baseRx;
+    let dragOriginRy = restRy;
+    let dragOriginRx = restRx;
     let didDrag = false;
     let rafId = 0;
+    let lastFrameTs = 0;
 
-    function renderRig() {
+    let cachedRect = { left: 0, top: 0, width: 1200, height: 760, cx: 600, cy: 380 };
+    function updateCachedRect() {
+      const r = stage.getBoundingClientRect();
+      cachedRect = {
+        left: r.left,
+        top: r.top,
+        width: Math.max(1, r.width),
+        height: Math.max(1, r.height),
+        cx: r.left + r.width * 0.5,
+        cy: r.top + r.height * 0.5,
+      };
+    }
+
+    function applyTransforms(rx, ry, scaleVal) {
+      rig.style.transform = `scale3d(${scaleVal.toFixed(3)}, ${scaleVal.toFixed(3)}, 1) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      if (glint) {
+        const gx = (-ry * 2.6).toFixed(1);
+        const gy = (-32 + rx * 2.8).toFixed(1);
+        glint.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      }
+      if (shadow) {
+        const sx = (-ry * 0.9).toFixed(1);
+        const ss = Math.max(0.76, 1 - Math.abs(ry) * 0.004).toFixed(3);
+        shadow.style.transform = `translate3d(${sx}px, 0, 0) scaleX(${ss})`;
+      }
+    }
+
+    function renderRig(now) {
       if (isDiving) {
         rafId = 0;
+        lastFrameTs = 0;
         return;
       }
-      curRx += (targetRx - curRx) * 0.12;
-      curRy += (targetRy - curRy) * 0.12;
+
+      const ts = typeof now === "number" ? now : performance.now();
+      const dt = lastFrameTs ? Math.min(0.05, Math.max(0.001, (ts - lastFrameTs) / 1000)) : 0.016;
+      lastFrameTs = ts;
+
+      const speed = isDragging ? 48 : 18;
+      const alpha = 1 - Math.exp(-dt * speed);
+      curRx += (targetRx - curRx) * alpha;
+      curRy += (targetRy - curRy) * alpha;
 
       const mix = 1 - scrollStraighten;
       const finalRx = curRx * mix;
       const finalRy = curRy * mix;
-      const scaleVal = 1 + scrollStraighten * 0.16;
+      const scaleVal = 1 + scrollStraighten * 0.14;
 
-      rig.style.setProperty("--phone-rx", `${finalRx.toFixed(2)}deg`);
-      rig.style.setProperty("--phone-ry", `${finalRy.toFixed(2)}deg`);
-      rig.style.setProperty("--phone-scale", scaleVal.toFixed(3));
-      rig.style.setProperty("--phone-glint-x", `${(50 - finalRy * 1.4).toFixed(1)}%`);
-      rig.style.setProperty("--phone-glint-y", `${(28 + finalRx * 1.8).toFixed(1)}%`);
-
-      if (shadow) {
-        shadow.style.setProperty("--shadow-x", `${(-finalRy * 0.85).toFixed(1)}px`);
-        shadow.style.setProperty(
-          "--shadow-scale",
-          (1 - Math.abs(finalRy) * 0.004).toFixed(3)
-        );
-      }
+      applyTransforms(finalRx, finalRy, scaleVal);
 
       const settled =
-        Math.abs(targetRx - curRx) < 0.04 && Math.abs(targetRy - curRy) < 0.04;
+        Math.abs(targetRx - curRx) < 0.025 && Math.abs(targetRy - curRy) < 0.025;
       if (isVisible && !document.hidden && (!settled || isDragging)) {
         rafId = requestAnimationFrame(renderRig);
       } else {
+        if (settled) {
+          curRx = targetRx;
+          curRy = targetRy;
+          applyTransforms(curRx * mix, curRy * mix, scaleVal);
+        }
         rafId = 0;
+        lastFrameTs = 0;
       }
     }
 
     function nudgeRender() {
       if (!reducedMotion && isVisible && !isDiving && !rafId) {
+        lastFrameTs = 0;
         rafId = requestAnimationFrame(renderRig);
       }
     }
@@ -5404,65 +5452,105 @@
       rig.classList.add("is-diving");
       setTimeout(() => {
         performNavigation();
-      }, 240);
+      }, 220);
       setTimeout(() => {
         rig.classList.remove("is-diving");
         isDiving = false;
         nudgeRender();
-      }, 900);
+      }, 860);
     }
 
     if (!reducedMotion) {
+      updateCachedRect();
+      applyTransforms(curRx, curRy, 1);
+
       viewport.addEventListener("pointerdown", (e) => {
         if (e.button !== 0) return;
         isDragging = true;
         didDrag = false;
+        dragCaptured = false;
+        activePointerId = e.pointerId;
         dragStartX = e.clientX;
         dragStartY = e.clientY;
-        dragOriginRy = targetRy;
-        dragOriginRx = targetRx;
+        dragOriginRy = curRy;
+        dragOriginRx = curRx;
         viewport.classList.add("is-dragging");
       });
 
-      window.addEventListener(
+      stage.addEventListener(
         "pointermove",
         (e) => {
-          if (isDragging) {
-            const dx = e.clientX - dragStartX;
-            const dy = e.clientY - dragStartY;
-            if (Math.hypot(dx, dy) > 6) didDrag = true;
-            targetRy = Math.max(-38, Math.min(38, dragOriginRy + dx * 0.24));
-            targetRx = Math.max(-18, Math.min(18, dragOriginRx - dy * 0.16));
-            nudgeRender();
-            return;
-          }
-          if (!isVisible || isDiving) return;
-          const rect = stage.getBoundingClientRect();
-          if (e.clientY < rect.top || e.clientY > rect.bottom) return;
-          const nx = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-          const ny = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-          targetRy = baseRy + nx * 24;
-          targetRx = baseRx - ny * 12;
+          if (isDragging || !isVisible || isDiving) return;
+          const halfW = Math.min(cachedRect.width * 0.36, 360);
+          const halfH = Math.min(Math.max(180, cachedRect.height * 0.4), 320);
+          const nx = Math.max(-1, Math.min(1, (e.clientX - cachedRect.cx) / halfW));
+          const ny = Math.max(-1, Math.min(1, (e.clientY - cachedRect.cy) / halfH));
+          targetRy = nx * 26;
+          targetRx = -ny * 16;
           nudgeRender();
         },
         { passive: true }
       );
 
-      window.addEventListener("pointerup", () => {
-        if (!isDragging) return;
-        isDragging = false;
-        viewport.classList.remove("is-dragging");
-        setTimeout(() => {
-          didDrag = false;
-        }, 40);
-      });
+      window.addEventListener(
+        "pointermove",
+        (e) => {
+          if (!isDragging) return;
+          const dx = e.clientX - dragStartX;
+          const dy = e.clientY - dragStartY;
+          if (!didDrag && Math.hypot(dx, dy) > 5) {
+            didDrag = true;
+            if (!dragCaptured && activePointerId !== null && typeof viewport.setPointerCapture === "function") {
+              try {
+                viewport.setPointerCapture(activePointerId);
+                dragCaptured = true;
+              } catch (_err) {
+                /* Ignore if pointer capture is unavailable */
+              }
+            }
+          }
+          if (didDrag) {
+            targetRy = Math.max(-46, Math.min(46, dragOriginRy + dx * 0.28));
+            targetRx = Math.max(-26, Math.min(26, dragOriginRx - dy * 0.2));
+            nudgeRender();
+          }
+        },
+        { passive: true }
+      );
 
+      function endDrag() {
+        if (!isDragging) return;
+        if (dragCaptured && activePointerId !== null && typeof viewport.releasePointerCapture === "function") {
+          try {
+            viewport.releasePointerCapture(activePointerId);
+          } catch (_err) {
+            /* Ignore if pointer already released */
+          }
+        }
+        isDragging = false;
+        dragCaptured = false;
+        activePointerId = null;
+        viewport.classList.remove("is-dragging");
+        if (didDrag) {
+          setTimeout(() => {
+            didDrag = false;
+          }, 50);
+        }
+      }
+
+      window.addEventListener("pointerup", endDrag);
+      window.addEventListener("pointercancel", endDrag);
+
+      stage.addEventListener("pointerenter", updateCachedRect, { passive: true });
       stage.addEventListener("pointerleave", () => {
         if (isDragging) return;
-        targetRx = baseRx;
-        targetRy = baseRy;
+        targetRx = restRx;
+        targetRy = restRy;
         nudgeRender();
       });
+
+      window.addEventListener("load", updateCachedRect, { passive: true });
+      window.addEventListener("resize", updateCachedRect, { passive: true });
 
       let scrollRaf = 0;
       window.addEventListener(
@@ -5471,10 +5559,10 @@
           if (scrollRaf || !isVisible) return;
           scrollRaf = requestAnimationFrame(() => {
             scrollRaf = 0;
-            const rect = stage.getBoundingClientRect();
+            updateCachedRect();
             const progress = Math.max(
               0,
-              Math.min(1, -rect.top / Math.max(1, rect.height * 0.65))
+              Math.min(1, -cachedRect.top / Math.max(1, cachedRect.height * 0.65))
             );
             scrollStraighten = progress;
             nudgeRender();
@@ -5488,15 +5576,16 @@
           (entries) => {
             entries.forEach((entry) => {
               isVisible = entry.isIntersecting;
-              if (isVisible) nudgeRender();
+              if (isVisible) {
+                updateCachedRect();
+                nudgeRender();
+              }
             });
           },
           { threshold: 0.02 }
         );
         io.observe(stage);
       }
-
-      renderRig();
     }
 
     stage.querySelectorAll("[data-phone-target]").forEach((btn) => {
