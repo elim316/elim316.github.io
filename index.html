@@ -7,6 +7,7 @@
     http-equiv="Content-Security-Policy"
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://elim316.github.io; media-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Elias Lim | Cloud &amp; AI Engineer</title>
   <meta
     name="description"
@@ -63,10 +64,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130c" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130e" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261130c" />
+  <link rel="stylesheet" href="styles.css?v=20261130e" />
 </head>
 <body>
   <!-- Frosted Global Navigation Bar -->
@@ -110,6 +111,7 @@
         </button>
       </div>
     </div>
+    <div class="nav-scroll-progress" id="nav-scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="top">
@@ -216,12 +218,6 @@
             </div>
 
             <div class="browser-single-pane">
-              <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS BLOCK TO RE-ENABLE JUMPGATE]
-              <div class="pane-header">
-                <span class="pane-label" id="about-pane-label">JUMPGATE DUAL-VPC LANDING ZONE &amp; 14-STEP AGENT VENDING MACHINE</span>
-                <span class="pane-badge" id="about-pane-badge">&lt; 3 min, 32/32 IM8, $1.96M ARR</span>
-              </div>
-              -->
               <div class="pane-header">
                 <span class="pane-label" id="about-pane-label">CLOUD RUN, GEMINI PLATFORM &amp; AGENT TOOLING</span>
                 <span class="pane-badge" id="about-pane-badge">Google Singapore</span>
@@ -333,11 +329,6 @@
                 </svg>
               </div>
 
-              <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS BLOCK TO RE-ENABLE JUMPGATE]
-              <p class="about-live-story" id="about-live-story">
-                At Google in Singapore, I co-architected Jumpgate, an IM8-compliant Dual-VPC AI agent landing zone and 14-step Vending Machine Agent that compresses 4 to 6 weeks of setup into under 3 minutes (passing 14/14 Ingress and 18/18 Egress security checks), driving $1.96M in realised public sector ARR (+$1.46M pipeline) and training over 4,000 engineers and students across NTU, GovTech, DBS, and A*STAR.
-              </p>
-              -->
               <p class="about-live-story" id="about-live-story">
                 Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing FoldRun (Gemini and ADK orchestration of AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.
               </p>
@@ -399,11 +390,6 @@
           </div>
           <div class="timeline-content">
             <h3 class="timeline-title">Customer Engineer at Google</h3>
-            <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS PARAGRAPH TO RE-ENABLE JUMPGATE TIMELINE COPY]
-            <p class="timeline-desc">
-              Co-architected Jumpgate, an IM8-compliant Dual-VPC AI agent landing zone (Terraform, Cloud Armor WAF, Serverless NEG, Private Service Connect, Secure Web Proxy) and 14-step Vending Machine Agent (with &gt;=0.85 LLM-as-a-Judge quality gate) that cuts deployment from 4 to 6 weeks to under 3 minutes while passing 14/14 Ingress runtime and 18/18 Egress static security checks. Contributed to $1.96M in realised public sector ARR (plus $1.46M pipeline ARR), built the native Antigravity Agent Tracer visualiser, and led AI buildathons for 4,000+ engineers and students.
-            </p>
-            -->
             <p class="timeline-desc">
               Architecting secure cloud and agentic AI workflows on Cloud Run, the Gemini platform, and Terraform. Built the native Antigravity Agent Tracer execution visualiser and two-by-two Antigravity Harness workspace with live 200k context telemetry (awarded 1st Place at Google's AI Agent Lab Hackathon 2026). Manned the Gemini for Science showcase booth at A*STAR's Champions of AI launch demonstrating FoldRun (a conversational Google ADK and Gemini agent orchestrating AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer and pLDDT/PAE structural analysis), delivered no-code Gemini faculty showcases at NTU, and led AI buildathons training over 4,000 engineers and students across NTU, GovTech, DBS Bank, and A*STAR.
             </p>
@@ -553,7 +539,6 @@
 
         <!-- Apple-Style Before vs. After Architecture Comparison Toggle -->
         <div class="bento-compare-bar" id="bento-compare-bar" role="tablist" aria-label="Compare automated AI systems vs traditional baseline">
-          <!-- [JUMPGATE HIDDEN: UNCOMMENT ORIGINAL BENTO BUTTON & TILES TO RE-ENABLE JUMPGATE] -->
           <button
             type="button"
             class="bento-compare-btn active"
@@ -644,9 +629,6 @@
           </div>
           <div class="highlights-controls">
             <div class="highlights-dots" id="highlights-dots" role="tablist" aria-label="Select highlight slide">
-              <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS DOT AND RE-INDEX 1..6 TO RE-ENABLE JUMPGATE]
-              <button type="button" class="highlight-dot active" data-highlight-idx="0" role="tab" aria-selected="true" aria-label="Highlight 1: Jumpgate Landing Zone"></button>
-              -->
               <button type="button" class="highlight-dot active" data-highlight-idx="0" role="tab" aria-selected="true" aria-label="Highlight 1: Antigravity Agent Tracer"></button>
               <button type="button" class="highlight-dot" data-highlight-idx="1" role="tab" aria-selected="false" aria-label="Highlight 2: Algo Studio Live PWA"></button>
               <button type="button" class="highlight-dot" data-highlight-idx="2" role="tab" aria-selected="false" aria-label="Highlight 3: Gemini AI for Science 3D Protein Showcase"></button>
@@ -673,48 +655,6 @@
           </button>
 
           <div class="highlights-track" id="highlights-track">
-            <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS BLOCK TO RE-ENABLE JUMPGATE HIGHLIGHT CARD]
-            <article class="highlight-card" data-highlight-target="#showcase-jumpgate">
-              <div class="highlight-card-copy">
-                <span class="highlight-eyebrow">ZERO-TRUST AGENTIC CLOUD, TERRAFORM &amp; GEMINI PLATFORM</span>
-                <h3 class="highlight-headline">
-                  Provision IM8-compliant dual-VPC agentic landing zones in under 3 minutes. $1.96M realised public sector ARR.
-                </h3>
-              </div>
-              <div class="highlight-visual">
-                <svg viewBox="0 0 520 150" class="highlight-svg" role="img" aria-label="Jumpgate Dual-VPC and 14-Step Vending Machine schematic">
-                  <rect x="14" y="18" width="145" height="114" rx="14" class="trace-node node-accent" />
-                  <text x="86" y="48" text-anchor="middle" class="visual-badge">INGRESS VPC, DMZ</text>
-                  <text x="86" y="72" text-anchor="middle" class="visual-label">Cloud Armor WAF + L7 LB</text>
-                  <text x="86" y="94" text-anchor="middle" class="visual-badge">14 / 14 Runtime Checks</text>
-                  <text x="86" y="114" text-anchor="middle" class="visual-label">Zero Public IPs</text>
-
-                  <line x1="159" y1="75" x2="205" y2="75" class="trace-edge" />
-                  <line x1="159" y1="75" x2="205" y2="75" class="trace-packet" />
-
-                  <rect x="205" y="18" width="145" height="114" rx="14" class="trace-node" />
-                  <text x="277" y="48" text-anchor="middle" class="visual-badge">EGRESS VPC, BRAIN</text>
-                  <text x="277" y="72" text-anchor="middle" class="visual-label">Private Service Connect</text>
-                  <text x="277" y="94" text-anchor="middle" class="visual-badge">18 / 18 Static Checks</text>
-                  <text x="277" y="114" text-anchor="middle" class="visual-label">Gemini platform &amp; Model Armor</text>
-
-                  <line x1="350" y1="75" x2="392" y2="75" class="trace-edge" />
-                  <line x1="350" y1="75" x2="392" y2="75" class="trace-packet" />
-
-                  <rect x="392" y="18" width="114" height="114" rx="14" class="trace-node node-accent" />
-                  <text x="449" y="48" text-anchor="middle" class="visual-badge">14-STEP ADLC</text>
-                  <text x="449" y="72" text-anchor="middle" class="visual-label">&gt;=0.85 Judge Gate</text>
-                  <text x="449" y="94" text-anchor="middle" class="visual-badge">&lt; 3 min Setup</text>
-                  <text x="449" y="114" text-anchor="middle" class="visual-label">$1.96M ARR</text>
-                </svg>
-              </div>
-              <div class="highlight-card-footer">
-                <span class="highlight-meta">32 / 32 Security Checks, 70% Less Engineering Effort</span>
-                <span class="highlight-jump-pill">Explore Jumpgate Stage &#8595;</span>
-              </div>
-            </article>
-            -->
-
             <!-- Highlight Card 1: Agent Tracer -->
             <article class="highlight-card" data-highlight-target="#showcase-agent-tracer">
               <div class="highlight-card-copy">
@@ -815,7 +755,7 @@
             </article>
 
             <!-- Highlight Card 3: Gemini AI for Science (A*STAR FoldRun 3D Protein Showcase) -->
-            <article class="highlight-card" data-highlight-target="#milestone-gcloud">
+            <article class="highlight-card" data-highlight-target="#inspect-foldrun-showcase">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
                   <span class="highlight-eyebrow">GEMINI AI FOR SCIENCE</span>
@@ -854,7 +794,7 @@
               <div class="highlight-card-footer">
                 <span class="highlight-meta">Google Cloud Life Sciences &amp; A*STAR</span>
                 <div class="highlight-footer-cta">
-                  <span class="highlight-jump-pill">View Experience</span>
+                  <span class="highlight-jump-pill">Inspect 3D Viewer</span>
                   <span class="apple-card-plus" aria-hidden="true">+</span>
                 </div>
               </div>
@@ -1002,143 +942,6 @@
           </button>
         </div>
       </section>
-
-      <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS ENTIRE SECTION TO RE-ENABLE STAGE 00: JUMPGATE]
-      <section class="repo-showcase surface-alabaster scroll-stage" id="showcase-jumpgate">
-        <div class="hero-copy">
-          <span class="hero-eyebrow">ZERO-TRUST AGENTIC CLOUD ARCHITECTURE, TERRAFORM &amp; GEMINI PLATFORM</span>
-          <h2 class="hero-headline stage-hero-headline">Jumpgate: Agentic AI Landing Zone &amp; Vending Machine</h2>
-          <p class="hero-subhead">
-            IM8-compliant Dual-VPC landing zone and 14-step Vending Machine Agent that compresses 4 to 6 weeks of cloud setup into under 3 minutes, driving $1.96M in realised public sector ARR (+$1.46M pipeline).
-          </p>
-          <div class="cta-pill-group">
-            <a
-              href="https://github.com/RZOWQ/trainee-project-jumpgate-agentic-lz"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill solid"
-            >
-              <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              <span>View Landing Zone Repo &#8599;</span>
-            </a>
-            <a
-              href="https://github.com/jarrettyeo/vending-machine-agent"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              <span>View Vending Machine Repo &#8599;</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          <div class="metallic-wordmark" aria-hidden="true">
-            JUMPGATE
-          </div>
-
-          <div class="hardware-deck stage-deck" id="flagship-jumpgate-sandbox">
-            <div class="hardware-bezel">
-              <div class="bezel-top-bar">
-                <div class="bezel-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="bezel-title">JUMPGATE DUAL-VPC &amp; 14-STEP VENDING MACHINE, INTERACTIVE TOPOLOGY</div>
-              </div>
-
-              <div class="bezel-grid">
-                <div class="bezel-pane">
-                  <div class="pane-header">
-                    <span class="pane-label">ZERO-TRUST TOPOLOGY (CLICK ANY NODE)</span>
-                    <span class="pane-badge" id="flagship-jg-readout">14-Step ADLC, &lt; 3 min (&gt;=0.85 Judge)</span>
-                  </div>
-                  <svg class="hero-deck-svg" viewBox="0 0 380 116" aria-hidden="true">
-                    <path class="trace-edge" d="M 96 58 L 132 58" />
-                    <path class="trace-edge" d="M 244 44 L 274 34" />
-                    <path class="trace-edge" d="M 244 72 L 274 82" />
-                    <path class="trace-packet hero-stream" d="M 96 58 L 132 58" />
-                    <path class="trace-packet hero-stream" d="M 244 44 L 274 34" />
-                    <path class="trace-packet hero-stream" d="M 244 72 L 274 82" />
-
-                    <g class="clickable-node" data-fjg="vpc">
-                      <rect class="trace-node" x="12" y="34" width="84" height="48" rx="8" />
-                      <text x="54" y="53" text-anchor="middle" class="visual-label">01: INGRESS</text>
-                      <text x="54" y="68" text-anchor="middle" class="deck-svg-label">14/14 IM8 PASS</text>
-                    </g>
-
-                    <g class="clickable-node is-selected" data-fjg="adlc">
-                      <rect class="trace-node node-accent" x="132" y="30" width="112" height="56" rx="9" />
-                      <text x="188" y="49" text-anchor="middle" class="visual-badge">02: 14-STEP ADLC</text>
-                      <text x="188" y="64" text-anchor="middle" class="visual-label">&lt; 3 min Deploy</text>
-                      <text x="188" y="77" text-anchor="middle" class="deck-svg-label">&gt;=0.85 LLM Judge</text>
-                    </g>
-
-                    <g class="clickable-node" data-fjg="egress">
-                      <rect class="trace-node node-accent" x="274" y="14" width="94" height="40" rx="7" />
-                      <text x="321" y="31" text-anchor="middle" class="visual-badge">03: EGRESS VPC</text>
-                      <text x="321" y="45" text-anchor="middle" class="deck-svg-label">18/18, PSC + SWP</text>
-                    </g>
-
-                    <g class="clickable-node" data-fjg="arr">
-                      <rect class="trace-node" x="274" y="62" width="94" height="40" rx="7" />
-                      <text x="321" y="79" text-anchor="middle" class="visual-label">04: IMPACT</text>
-                      <text x="321" y="93" text-anchor="middle" class="deck-svg-label">$1.96M ARR</text>
-                    </g>
-                  </svg>
-                  <div class="sandbox-pills">
-                    <button type="button" class="sandbox-pill" data-fjg-btn="vpc">01: Ingress (14/14)</button>
-                    <button type="button" class="sandbox-pill active" data-fjg-btn="adlc">02: 14-Step ADLC</button>
-                    <button type="button" class="sandbox-pill" data-fjg-btn="egress">03: Egress (18/18)</button>
-                    <button type="button" class="sandbox-pill" data-fjg-btn="arr">04: $1.96M ARR</button>
-                  </div>
-                </div>
-
-                <div class="bezel-pane">
-                  <div class="pane-header">
-                    <span class="pane-label">IM8 POSTURE &amp; COMMERCIAL IMPACT</span>
-                    <span class="pane-badge" id="flagship-jg-badge">32 / 32 Checks Passed</span>
-                  </div>
-                  <div class="telemetry-metrics">
-                    <div class="metric-row">
-                      <div class="metric-top">
-                        <span>Ingress Runtime Posture (WAF, TLS, Serverless NEG)</span>
-                        <span class="metric-val" id="flagship-jg-bar1-val">14 / 14 PASS</span>
-                      </div>
-                      <div class="metric-track">
-                        <div class="metric-fill fill-green" id="flagship-jg-bar1-fill" style="width: 100%"></div>
-                      </div>
-                    </div>
-                    <div class="metric-row">
-                      <div class="metric-top">
-                        <span>Egress Static Terraform Checks (PSC Gemini platform, SWP L7)</span>
-                        <span class="metric-val" id="flagship-jg-bar2-val">18 / 18 PASS</span>
-                      </div>
-                      <div class="metric-track">
-                        <div class="metric-fill fill-blue" id="flagship-jg-bar2-fill" style="width: 100%"></div>
-                      </div>
-                    </div>
-                    <div class="metric-row">
-                      <div class="metric-top">
-                        <span>Public Sector Realised &amp; Pipeline ARR</span>
-                        <span class="metric-val" id="flagship-jg-bar3-val">$1.96M + $1.46M</span>
-                      </div>
-                      <div class="metric-track">
-                        <div class="metric-fill fill-teal" id="flagship-jg-bar3-fill" style="width: 96%"></div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      -->
 
       <!-- Repo Showcase 01: Antigravity Agent Tracer & Harness -->
       <section class="repo-showcase surface-white scroll-stage" id="showcase-agent-tracer">
@@ -1347,7 +1150,7 @@
                       id="tracer-embedded-iframe"
                       class="tracer-sandbox-frame"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      data-src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261023-62"
+                      data-src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Agent Tracer Sandbox"
                     ></iframe>
                   </div>
@@ -1474,8 +1277,8 @@
                       id="prep-embedded-iframe"
                       class="tracer-sandbox-frame"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261023-62"
-                      data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261023-62"
+                      src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261130e"
+                      data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Meeting Prep Week Calendar"
                     ></iframe>
                   </div>
@@ -1506,16 +1309,16 @@
                   <!-- Tab 3: Pipeline Diagram Overview -->
                   <div class="about-scene" data-prep-scene="pipeline">
                     <svg class="hero-deck-svg" viewBox="0 0 420 132" aria-hidden="true">
-                      <line x1="40" y1="24" x2="408" y2="24" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-                      <line x1="40" y1="66" x2="408" y2="66" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
-                      <line x1="40" y1="108" x2="408" y2="108" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 3" />
+                      <line x1="40" y1="24" x2="408" y2="24" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
+                      <line x1="40" y1="66" x2="408" y2="66" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
+                      <line x1="40" y1="108" x2="408" y2="108" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
                       <text x="34" y="28" text-anchor="end" class="visual-label">09:00</text>
                       <text x="34" y="70" text-anchor="end" class="visual-label">11:00</text>
                       <text x="34" y="112" text-anchor="end" class="visual-label">14:00</text>
                       <g class="clickable-node is-selected" data-fprep="nbd">
                         <rect class="trace-node node-accent" x="46" y="12" width="112" height="106" rx="8" />
                         <text x="102" y="31" text-anchor="middle" class="visual-badge">THU 09:00 SCAN</text>
-                        <rect x="54" y="40" width="96" height="28" rx="5" style="fill: var(--bg-subtle); stroke: var(--border); stroke-dasharray: 2.5 2;" />
+                        <rect x="54" y="40" width="96" height="28" rx="5" style="fill: var(--bg-subtle); stroke: var(--border-strong); stroke-dasharray: 2.5 2;" />
                         <text x="102" y="57" text-anchor="middle" class="visual-label">09:00 Standup (Skip)</text>
                         <rect x="54" y="76" width="96" height="32" rx="5" style="fill: rgba(0, 102, 204, 0.1); stroke: var(--accent);" />
                         <text x="102" y="96" text-anchor="middle" class="visual-badge">10:00 Meridian</text>
@@ -1667,8 +1470,8 @@
                       id="uq-embedded-iframe"
                       class="tracer-sandbox-frame"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/uq-battery/index.html?embed=1&amp;v=20261023-62"
-                      data-src="sandbox/uq-battery/index.html?embed=1&amp;v=20261023-62"
+                      src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
+                      data-src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Battery UQ and XAI Digital Twin"
                     ></iframe>
                   </div>
@@ -2056,14 +1859,14 @@
           </div>
           <div class="skill-chips">
             <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Python|Agent">LLM &amp; LangGraph Agents</button>
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="MCP">MCP Tooling</button>
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="36-Check Eval|200k Context">Evaluation Harnesses</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="PyTorch">PyTorch &amp; TensorFlow</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Conformal">Conformal Prediction</button>
+            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Workspace APIs|Connect-RPC|Live Logs">MCP Tooling</button>
+            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="36 Quality Checks|200k">Evaluation Harnesses</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="PyTorch">PyTorch &amp; TensorFlow</button>
+            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Confidence|Calibration|McMaster">Conformal Prediction</button>
             <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="SHAP">SHAP &amp; LIME</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="YOLOv3">DeepLabV3 &amp; YOLOv3</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Whisper">BLIP &amp; OpenAI Whisper</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Conformal|PyTorch|YOLOv3">scikit-learn &amp; NumPy</button>
+            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="DeepLabV3|YOLOv3">DeepLabV3 &amp; YOLOv3</button>
+            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="BLIP|Whisper">BLIP &amp; OpenAI Whisper</button>
+            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Deep Learning|PyTorch|YOLOv3">scikit-learn &amp; NumPy</button>
           </div>
         </div>
 
@@ -2072,15 +1875,15 @@
             <h3 class="skill-group-title">Backend &amp; Full-Stack Systems</h3>
           </div>
           <div class="skill-chips">
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Go">Golang</button>
+            <button type="button" class="skill-chip" data-skill-jump="#about-grab">Golang</button>
             <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Python">Python</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="TypeScript">TypeScript &amp; JavaScript</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="TypeScript|JavaScript">TypeScript &amp; JavaScript</button>
             <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Kotlin">Java &amp; Kotlin</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="C++">C &amp; C++</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="React">React &amp; Next.js</button>
+            <button type="button" class="skill-chip" data-skill-jump="#about-beyond">C &amp; C++</button>
+            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="React|Next.js">React &amp; Next.js</button>
             <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Svelte">Svelte &amp; Angular</button>
             <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Connect-RPC">Connect-RPC</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="SQL">PostgreSQL, MySQL &amp; MongoDB</button>
+            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="PostgreSQL|SQLite|SQL">PostgreSQL, MySQL &amp; MongoDB</button>
           </div>
         </div>
 
@@ -2089,14 +1892,14 @@
             <h3 class="skill-group-title">Cloud, Security &amp; DevOps</h3>
           </div>
           <div class="skill-chips">
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="GCP|Workspace MCP|Agent">Google Cloud (Cloud Run, Gemini platform, Pub/Sub)</button>
-            <!-- [JUMPGATE HIDDEN: Dual-VPC &amp; Private Service Connect] --><button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Zero-Trust|OAuth2 &amp; RBAC">Cloud Armor &amp; Private Service Connect</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Workspace|Agent|Cloud">Google Cloud (Cloud Run, Gemini platform, Pub/Sub)</button>
+            <button type="button" class="skill-chip" data-skill-jump="#about-google">Cloud Armor &amp; Private Service Connect</button>
             <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Terraform">Terraform IaC</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Docker &amp; Kubernetes">Docker &amp; Kubernetes</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Docker|Kubernetes">Docker &amp; Kubernetes</button>
             <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Cloudflare">Cloudflare Workers</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Supabase">AWS &amp; Supabase</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Telemetry">Prometheus &amp; Grafana</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="GitHub">GitHub Actions CI/CD</button>
+            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Supabase|AWS">AWS &amp; Supabase</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Live Logs|WebSockets|Telemetry">Prometheus &amp; Grafana</button>
+            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="GitHub Actions">GitHub Actions CI/CD</button>
           </div>
         </div>
       </div>
@@ -2314,11 +2117,6 @@
           <span class="stage-dot-fill"></span>
         </button>
         -->
-        <!-- [JUMPGATE HIDDEN: UNCOMMENT THIS DOT AND RE-INDEX TO RE-ENABLE STAGE: JUMPGATE]
-        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="2" aria-label="Stage 3: Jumpgate Zero-Trust Landing Zone">
-          <span class="stage-dot-fill"></span>
-        </button>
-        -->
         <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="1" aria-label="Stage 2: Agent Tracer &amp; Harness">
           <span class="stage-dot-fill"></span>
         </button>
@@ -2382,8 +2180,8 @@
     >
       <div class="closer-look-topbar">
         <div class="closer-look-meta">
-          <span class="closer-look-eyebrow" id="closer-look-eyebrow">AGENTIC &amp; CLOUD SECURITY</span>
-          <span class="closer-look-counter" id="closer-look-counter">01 / 13</span>
+          <span class="closer-look-eyebrow" id="closer-look-eyebrow">AGENTIC &amp; DEVTOOLS</span>
+          <span class="closer-look-counter" id="closer-look-counter">01 / 14</span>
         </div>
         <div class="closer-look-controls">
           <button
@@ -2416,7 +2214,7 @@
 
       <div class="closer-look-body">
         <div class="closer-look-header">
-          <!-- [JUMPGATE HIDDEN: Jumpgate: Zero-Trust Agentic AI Landing Zone &amp; Vending Machine] --><h3 class="closer-look-title" id="closer-look-title">Antigravity Agent Tracer Plugin</h3>
+          <h3 class="closer-look-title" id="closer-look-title">Antigravity Agent Tracer Plugin</h3>
           <p class="closer-look-summary" id="closer-look-summary"></p>
         </div>
 
@@ -2426,6 +2224,10 @@
           <div class="closer-spec-col">
             <span class="closer-spec-heading">TECHNICAL ARCHITECTURE</span>
             <p class="closer-spec-text" id="closer-look-arch"></p>
+            <div class="closer-tradeoff-box" id="closer-look-tradeoff-box" hidden>
+              <span class="closer-spec-heading">WHY BUILT THIS WAY</span>
+              <p class="closer-tradeoff-text" id="closer-look-tradeoff"></p>
+            </div>
           </div>
           <div class="closer-spec-col">
             <span class="closer-spec-heading">ENGINEERING STACK &amp; ACTIONS</span>
@@ -2477,15 +2279,16 @@
           type="text"
           id="cmd-input"
           class="cmd-input"
-          placeholder="Search repositories, research papers, or actions..."
+          placeholder="Ask about Elias's work (e.g. golang, foldrun, hackathons) or search projects..."
           autocomplete="off"
           spellcheck="false"
         />
         <kbd class="kbd-pill" id="cmd-esc-btn">ESC</kbd>
       </div>
+      <div class="cmd-qa-slot" id="cmd-qa-slot" aria-live="polite"></div>
       <div class="cmd-results" id="cmd-results" role="listbox"></div>
       <div class="cmd-footer">
-        <span>Navigate with <kbd>&#8593;</kbd> <kbd>&#8595;</kbd> <kbd>&#8592;</kbd> <kbd>&#8594;</kbd></span>
+        <span>Navigate with <kbd>&#8593;</kbd> <kbd>&#8595;</kbd></span>
         <span>Press <kbd>&#9166;</kbd> to select</span>
       </div>
     </div>
@@ -2515,6 +2318,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261130c"></script>
+  <script src="app.js?v=20261130e"></script>
 </body>
 </html>
