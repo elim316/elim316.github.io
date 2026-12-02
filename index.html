@@ -64,10 +64,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261130e" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261202a" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261130e" />
+  <link rel="stylesheet" href="styles.css?v=20261202a" />
 </head>
 <body>
   <!-- Frosted Global Navigation Bar -->
@@ -1986,13 +1986,18 @@
                     <div class="iphone-lock-hero">
                       <span class="iphone-lock-date" id="iphone-lock-date">Monday, 30 November</span>
                       <span class="iphone-lock-clock" id="iphone-lock-time">10:48</span>
-                      <div class="iphone-identity-chip">
+                      <button
+                        type="button"
+                        class="iphone-identity-chip"
+                        data-phone-target="#about"
+                        aria-label="Jump to Elias Lim profile"
+                      >
                         <span class="iphone-mini-monogram">EL</span>
-                        <div class="iphone-identity-copy">
+                        <span class="iphone-identity-copy">
                           <span class="iphone-identity-name">Elias Lim</span>
                           <span class="iphone-identity-role">Singapore (GMT+8)</span>
-                        </div>
-                      </div>
+                        </span>
+                      </button>
                     </div>
 
                     <button
