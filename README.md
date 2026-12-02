@@ -155,10 +155,11 @@ and pre-configured with `vercel.json` for zero-config Vercel deployment from
 
 5. CURRENT STATE & CHANGELOG (UPDATE THIS BEFORE ENDING YOUR SESSION)
 --------------------------------------------------------------------------------
-- Last updated: 2026-11-30
-- Asset version in `index.html`: `?v=20261130e`
+- Last updated: 2026-12-02
+- Asset version in `index.html`: `?v=20261202a`
 - SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
+  * Upgraded the 3D Titanium Pocket Card identity box (`.iphone-identity-chip`, "EL Elias Lim / Singapore (GMT+8)") to a semantic `<button type="button" data-phone-target="#about">` with matching Apple-blue hover outline, lift, and active press feedback in Light and Dark Mode (`?v=20261202a`).
   * Shipped 5 high-impact feature & UI upgrades plus 3 full audit passes (`?v=20261130e`):
     1. Interactive FoldRun 3D Protein Ribbon Visualiser (`#inspect-foldrun-showcase`, `initFoldRun3DViewer()`): zero-dependency HiDPI Canvas 2D rotatable 3D alpha-helix and catalytic-loop ribbon coloured by AlphaFold pLDDT confidence bands with `AlphaFold 3` / `OpenFold 3` / `Boltz-2` model selector, `ResizeObserver` full-resolution sizing (immune to FLIP scale transforms), pointerId-filtered drag rotation, and theme/reduced-motion redraws.
     2. Grounded Recruiter Q&A inside `⌘K` Command Palette (`#cmd-qa-slot`, `PORTFOLIO_QA`, `QUICK_PROMPTS`): quick-ask chips when empty, exact-token short-keyword matching (`matchPortfolioQa`) to prevent substring false positives, in-place arrow selection (`updateSelectedCommandItem`), and `Enter` action fallback when only a Q&A card matches.
