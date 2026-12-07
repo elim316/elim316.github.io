@@ -3083,33 +3083,192 @@
       });
   }
 
-  function applyTheme(theme) {
-    const clean = theme === "dark" ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", clean);
+  let cubistCanvasController = null;
+
+  function applyAppearanceMode(mode) {
+    const cleanMode = mode === "dark" || mode === "cubist" ? mode : "light";
+    const theme = cleanMode === "dark" ? "dark" : "light";
+    const styleMode = cleanMode === "cubist" ? "cubist" : "minimal";
+
+    document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-style", styleMode);
+
     try {
-      localStorage.setItem("eliaslim_theme_pref", clean);
+      localStorage.setItem("eliaslim_appearance_pref", cleanMode);
+      localStorage.setItem("eliaslim_theme_pref", theme);
     } catch (_) {}
-    const label = document.getElementById("theme-toggle-label");
-    if (label) {
-      label.textContent = clean === "dark" ? "Light" : "Dark";
-    }
-    syncSandboxIframesTheme(clean);
+
+    document.querySelectorAll("[data-appearance]").forEach((btn) => {
+      const isSelected = btn.getAttribute("data-appearance") === cleanMode;
+      btn.classList.toggle("active", isSelected);
+      btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+    });
+
+    syncSandboxIframesTheme(theme);
     if (typeof activeFoldRunRedraw === "function") {
       activeFoldRunRedraw();
     }
+    if (cubistCanvasController && typeof cubistCanvasController.setActive === "function") {
+      cubistCanvasController.setActive(cleanMode === "cubist");
+    }
+  }
+
+  function applyTheme(theme) {
+    applyAppearanceMode(theme === "dark" ? "dark" : "light");
   }
 
   function toggleTheme() {
-    const cur = document.documentElement.getAttribute("data-theme");
-    applyTheme(cur === "dark" ? "light" : "dark");
+    const curStyle = document.documentElement.getAttribute("data-style");
+    const curTheme = document.documentElement.getAttribute("data-theme");
+    if (curStyle === "cubist") {
+      applyAppearanceMode("light");
+    } else if (curTheme === "dark") {
+      applyAppearanceMode("cubist");
+    } else {
+      applyAppearanceMode("dark");
+    }
+  }
+
+  function initCubistBackdropCanvas() {
+    const canvas = document.getElementById("cubist-backdrop-canvas");
+    if (!canvas) return null;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return null;
+
+    const reducedMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const FACETS = [
+      { pts: [[0.02, 0.06], [0.24, 0.02], [0.18, 0.36], [0.01, 0.28]], depth: 1.0, tone: "blue" },
+      { pts: [[0.14, 0.18], [0.36, 0.11], [0.30, 0.48], [0.08, 0.42]], depth: 1.5, tone: "glass" },
+      { pts: [[0.72, 0.04], [0.97, 0.10], [0.91, 0.42], [0.68, 0.30]], depth: 1.2, tone: "sky" },
+      { pts: [[0.64, 0.22], [0.89, 0.17], [0.98, 0.56], [0.74, 0.52]], depth: 1.7, tone: "neutral" },
+      { pts: [[0.35, 0.03], [0.58, 0.01], [0.51, 0.31], [0.28, 0.24]], depth: 0.85, tone: "neutral" },
+      { pts: [[0.46, 0.24], [0.69, 0.16], [0.63, 0.49], [0.41, 0.41]], depth: 1.35, tone: "blue" },
+      { pts: [[0.04, 0.56], [0.27, 0.50], [0.22, 0.90], [0.01, 0.82]], depth: 1.45, tone: "sky" },
+      { pts: [[0.75, 0.58], [0.97, 0.52], [0.99, 0.92], [0.70, 0.84]], depth: 1.15, tone: "glass" },
+    ];
+
+    let active = false;
+    let cssW = window.innerWidth || 1280;
+    let cssH = window.innerHeight || 800;
+    let targetX = 0;
+    let targetY = 0;
+    let curX = 0;
+    let curY = 0;
+    let scrollDrift = 0;
+    let rafId = 0;
+
+    function resize() {
+      cssW = Math.max(320, window.innerWidth || 1280);
+      cssH = Math.max(400, window.innerHeight || 800);
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(cssW * dpr);
+      canvas.height = Math.round(cssH * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (active) draw();
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, cssW, cssH);
+      if (!active) return;
+
+      const palette = {
+        blue: "rgba(0, 102, 204, 0.09)",
+        sky: "rgba(14, 165, 233, 0.085)",
+        neutral: "rgba(15, 23, 42, 0.05)",
+        glass: "rgba(255, 255, 255, 0.62)",
+        stroke: "rgba(15, 23, 42, 0.11)",
+        crease: "rgba(0, 102, 204, 0.09)",
+      };
+
+      for (let i = 0; i < FACETS.length; i += 1) {
+        const facet = FACETS[i];
+        const dx = curX * 18 * facet.depth * (i % 2 === 0 ? 1 : -0.8);
+        const dy = (curY * 12 + scrollDrift) * facet.depth;
+
+        ctx.beginPath();
+        for (let j = 0; j < facet.pts.length; j += 1) {
+          const x = facet.pts[j][0] * cssW + dx;
+          const y = facet.pts[j][1] * cssH + dy;
+          if (j === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fillStyle = palette[facet.tone];
+        ctx.fill();
+        ctx.lineWidth = 1.15;
+        ctx.strokeStyle = palette.stroke;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(facet.pts[0][0] * cssW + dx, facet.pts[0][1] * cssH + dy);
+        ctx.lineTo(facet.pts[2][0] * cssW + dx, facet.pts[2][1] * cssH + dy);
+        ctx.strokeStyle = palette.crease;
+        ctx.lineWidth = 0.85;
+        ctx.stroke();
+      }
+    }
+
+    function tick() {
+      if (!active) {
+        rafId = 0;
+        return;
+      }
+      curX += (targetX - curX) * 0.1;
+      curY += (targetY - curY) * 0.1;
+      draw();
+      if (Math.abs(targetX - curX) > 0.002 || Math.abs(targetY - curY) > 0.002) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
+    }
+
+    function onPointerMove(e) {
+      if (!active || reducedMotion) return;
+      targetX = (e.clientX / Math.max(1, cssW) - 0.5) * 2;
+      targetY = (e.clientY / Math.max(1, cssH) - 0.5) * 2;
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    function onScrollUpdate() {
+      if (!active || reducedMotion) return;
+      const y = window.scrollY || window.pageYOffset || 0;
+      scrollDrift = Math.sin(y * 0.0012) * 18;
+      draw();
+    }
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
+    onViewportScroll(onScrollUpdate);
+
+    return {
+      setActive(nextActive) {
+        active = Boolean(nextActive);
+        if (active) {
+          resize();
+        } else {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          ctx.clearRect(0, 0, cssW, cssH);
+        }
+      },
+    };
   }
 
   function initTheme() {
+    cubistCanvasController = initCubistBackdropCanvas();
+
     let saved = null;
     try {
-      saved = localStorage.getItem("eliaslim_theme_pref");
+      saved =
+        localStorage.getItem("eliaslim_appearance_pref") ||
+        localStorage.getItem("eliaslim_theme_pref");
     } catch (_) {}
-    applyTheme(saved || "light");
+    applyAppearanceMode(saved || "light");
 
     document
       .querySelectorAll("#tracer-embedded-iframe, #prep-embedded-iframe, #uq-embedded-iframe")
@@ -3120,10 +3279,12 @@
         });
       });
 
-    const btn = document.getElementById("theme-toggle-btn");
-    if (btn) {
-      btn.addEventListener("click", toggleTheme);
-    }
+    document.querySelectorAll("[data-appearance]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-appearance") || "light";
+        applyAppearanceMode(mode);
+      });
+    });
   }
 
   /* Command Palette (Cmd+K / Ctrl+K) */
@@ -3161,10 +3322,22 @@
         action: () => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
       },
       {
-        title: "Toggle Light / Dark Theme",
-        sub: "Switch between Alabaster Light and Obsidian Dark",
-        badge: "Action",
-        action: () => toggleTheme(),
+        title: "Switch Appearance: Light Mode",
+        sub: "Alabaster Light Apple-clean minimal mode (default)",
+        badge: "Theme",
+        action: () => applyAppearanceMode("light"),
+      },
+      {
+        title: "Switch Appearance: Dark Mode",
+        sub: "Obsidian OLED Dark Mode across site and sandboxes",
+        badge: "Theme",
+        action: () => applyAppearanceMode("dark"),
+      },
+      {
+        title: "Switch Appearance: Full Cubist Mode",
+        sub: "Digital Cubism chamfered planes, facet backdrop, and angled slabs",
+        badge: "Theme",
+        action: () => applyAppearanceMode("cubist"),
       },
       {
         title: "Filter: Agentic & DevTools Projects",
