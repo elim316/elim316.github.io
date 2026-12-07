@@ -3399,7 +3399,7 @@
       },
       {
         title: "Watch Portfolio Launch Film",
-        sub: "Play the 63-second Apple-style narrated film covering live projects and sandboxes",
+        sub: "Play the 70-second Apple-style launch film with chapter transitions across live sandboxes",
         badge: "Film",
         action: () => openFilmModal(),
       },
