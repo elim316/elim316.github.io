@@ -3399,7 +3399,7 @@
       },
       {
         title: "Watch Portfolio Launch Film",
-        sub: "Play the 56-second narrated Apple keynote film covering projects and sandboxes",
+        sub: "Play the 63-second Apple-style narrated film covering live projects and sandboxes",
         badge: "Film",
         action: () => openFilmModal(),
       },
