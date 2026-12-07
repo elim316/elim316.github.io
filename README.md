@@ -53,24 +53,27 @@ and pre-configured with `vercel.json` for zero-config Vercel deployment from
   palette (`#cmd-backdrop`).
 - `styles.css`: Apple-inspired minimal design system in Light Mode by default
   (`:root`), with full OLED Dark Mode variables under `[data-theme="dark"]`,
-  luminous non-triangle liquid-glass hover overlay on `.project-card::before`
-  in Light and Dark modes, opt-in Full Digital Cubism mode under
-  `html[data-style="cubist"]` (translucent polygon backdrop, chamfered bezels
-  and cards, counter-shifting architectural slabs, diagonal corner prism
-  overlay, and parallelogram buttons), dedicated `390px` mobile and `768px`
-  tablet responsive rules, reduced-motion fallbacks, and reduced-transparency
-  solid surface fallbacks (`var(--bg-elevated)`).
-- `app.js`: Single coalesced `onViewportScroll()` RAF loop, unified 3-way
-  appearance controller (`applyAppearanceMode()` for `light`, `dark`, and
-  `cubist` with `localStorage` persistence under `eliaslim_appearance_pref` and
-  on-demand `initCubistBackdropCanvas()`), scroll-driven 3D stage physics
-  (cached stage nodes), cursor-tracked metallic wordmark specular reflections,
-  About Me chapter switcher, flagship sandboxes, bespoke per-project SVG
-  visualisations, zero-dependency HiDPI Canvas 3D FoldRun protein ribbon
-  visualiser (`initFoldRun3DViewer()`), engineering trade-offs callout,
-  grounded Command+K recruiter Q&A (`PORTFOLIO_QA` + `QUICK_PROMPTS`), live
-  in-place GitHub freshness badges (`initScalableProjects()`), and GPU-composited
-  3D Titanium Pocket Card (`initIphoneStudioIntro()`).
+  luminous non-triangle liquid-glass hover fade overlays on `.bento-spec-tile`,
+  `.highlight-card`, and `.project-card` (fading out the resting 2px top blue
+  hairline on `.bento-spec-tile:hover`), opt-in `Studio` creative UI mode under
+  `html[data-style="studio"]` working across both Light and OLED Dark themes
+  (translucent polygon backdrop, chamfered bezels and cards, counter-shifting
+  architectural slabs, diagonal corner prism overlay, and parallelogram
+  buttons), dedicated `390px` mobile and `768px` tablet responsive rules,
+  reduced-motion fallbacks, and reduced-transparency solid surface fallbacks
+  (`var(--bg-elevated)`).
+- `app.js`: Single coalesced `onViewportScroll()` RAF loop, decoupled Light/Dark
+  theme (`#theme-toggle-btn`, `eliaslim_theme_pref`) and `Studio` creative UI
+  mode (`#studio-toggle-btn`, `eliaslim_style_pref`, on-demand Light/Dark
+  `initStudioBackdropCanvas()`), scroll-driven 3D stage physics (cached stage
+  nodes), cursor-tracked metallic wordmark specular reflections, About Me
+  chapter switcher, flagship sandboxes, bespoke per-project SVG visualisations,
+  zero-dependency HiDPI Canvas 3D FoldRun protein ribbon visualiser
+  (`initFoldRun3DViewer()`), engineering trade-offs callout, grounded Command+K
+  recruiter Q&A (`PORTFOLIO_QA` + `QUICK_PROMPTS`), live in-place GitHub
+  freshness badges (`initScalableProjects()`), and GPU-composited 3D Titanium
+  Pocket Card (`initIphoneStudioIntro()`, positioned in `#connect-pocket-stage`
+  directly above `#projects`).
 - `projects.json`: Declarative 14-project catalogue (each with `tradeoff`
   rationale) and `excludedRepos` list.
 - `fonts/`: Self-hosted `SFProDisplay-*.woff2` and `SFProText-*.woff2` webfonts
@@ -168,9 +171,10 @@ and pre-configured with `vercel.json` for zero-config Vercel deployment from
 5. CURRENT STATE & CHANGELOG (UPDATE THIS BEFORE ENDING YOUR SESSION)
 --------------------------------------------------------------------------------
 - Last updated: 2026-12-07
-- Asset version in `index.html`: `?v=20261207d`
+- Asset version in `index.html`: `?v=20261207e`
 - SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
+  * Moved the "Let's Connect" 3D Titanium Pocket Card (`#closing-cta` inside `#connect-pocket-stage`) directly above `#projects` (with viewport-intersection dock auto-hide), updated `.bento-spec-tile` so its 2px top blue hairline fades cleanly to 0 on hover while revealing the unified liquid-glass fading hover wash (also extended to `.highlight-card`), and replaced the 3-tab navbar bar with a compact moon/sun `#theme-toggle-btn` plus a dedicated `#studio-toggle-btn` (`Studio` creative UI mode working across both Light and OLED Dark themes, `?v=20261207e`).
   * Polished the embedded Apple launch film (`video/portfolio-film.mp4`, `video/portfolio-film-poster.jpg`, `video/portfolio-film.vtt`, 70.5s 1080p 30fps) to open straight on `01 Profile` (dropping generic portfolio framing) with smooth blank-white chapter transition cards (`01 Profile`, `02 Agent Tracer`, `03 Algo Studio`, `04 Meeting Prep`, dark `05 Research`, `06 Projects & Impact`) and soft fade-outs between every beat, white-limbo 3D brushed-titanium hardware framing, 3D exploded optical-glass layer-peel cutaway on Antigravity Agent Tracer, realistic pointer-driven calendar-to-briefing match cut on Meeting Prep, brief dark-studio contrast beat on IEEE Battery UQ & XAI, 14 curated projects / 4,000+ engineers trained, Charon narration, 105 BPM indie-soul groove, and 23 tactile Apple foley cues (`?v=20261207d`).
   * Added 3-way Appearance Segmented Switcher (`#theme-mode-switch`: `Light` | `Dark` | `Cubist`) in `#site-header` and `⌘K` Command Palette, upgraded `.project-card::before` in Light and Dark modes to a luminous non-triangle Apple liquid-glass radial and top-edge sheen overlay, and shipped opt-in Full Digital Cubism mode (`html[data-style="cubist"]`, zero-dependency HiDPI `#cubist-backdrop-canvas` with 0 RAF overhead when inactive, chamfered polygon hardware bezels and cards, dual counter-shifting architectural slabs, diagonal corner prism hover overlay, and parallelogram CTA pills, `?v=20261207a`).
   * Upgraded the 3D Titanium Pocket Card identity box (`.iphone-identity-chip`, "EL Elias Lim / Singapore (GMT+8)") to a semantic `<button type="button" data-phone-target="#about">` with matching Apple-blue hover outline, lift, and active press feedback in Light and Dark Mode (`?v=20261202a`).
