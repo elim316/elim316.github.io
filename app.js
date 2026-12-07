@@ -3434,8 +3434,8 @@
       },
       {
         title: "Watch Portfolio Launch Film",
-        sub: "Play the 70-second Apple-style launch film with chapter transitions across live sandboxes",
-        badge: "Film",
+        sub: "Play the 1:51 launch film with chapter jumps, speed controls, and live sandbox links",
+        badge: "1:51",
         action: () => openFilmModal(),
       },
       {
@@ -6323,11 +6323,197 @@
   function initFilmModal() {
     const triggerBtn = document.getElementById("hero-watch-film-btn");
     const backdrop = document.getElementById("film-modal-backdrop");
+    const sheetEl = document.getElementById("film-modal-sheet");
     const closeBtn = document.getElementById("film-modal-close-btn");
+    const speedBtn = document.getElementById("film-speed-btn");
     const videoEl = document.getElementById("portfolio-film-video");
+    const chapterBar = document.getElementById("film-chapter-bar");
+    const liveCta = document.getElementById("film-live-cta");
     if (!backdrop || !videoEl) return;
 
+    const FILM_CHAPTERS = [
+      {
+        id: "profile",
+        start: 0,
+        ctaLabel: "Explore Profile",
+        ctaArrow: "\u2193",
+        ctaHref: "#about",
+        external: false,
+      },
+      {
+        id: "tracer",
+        start: 18.25,
+        ctaLabel: "Try Agent Tracer Sandbox",
+        ctaArrow: "\u2197",
+        ctaHref: "sandbox/agent-tracer/index.html",
+        external: true,
+      },
+      {
+        id: "algo",
+        start: 37.87,
+        ctaLabel: "Launch Algo Studio",
+        ctaArrow: "\u2197",
+        ctaHref: "https://elim316.github.io/algo-studio/",
+        external: true,
+      },
+      {
+        id: "dossier",
+        start: 57.53,
+        ctaLabel: "Try Meeting Prep Sandbox",
+        ctaArrow: "\u2197",
+        ctaHref: "sandbox/meeting-prep/index.html",
+        external: true,
+      },
+      {
+        id: "research",
+        start: 73.64,
+        ctaLabel: "Open Battery UQ Sandbox",
+        ctaArrow: "\u2197",
+        ctaHref: "sandbox/uq-battery/index.html",
+        external: true,
+      },
+      {
+        id: "projects",
+        start: 92.25,
+        ctaLabel: "Explore All 15 Projects",
+        ctaArrow: "\u2193",
+        ctaHref: "#projects",
+        external: false,
+      },
+    ];
+
+    const SPEED_STEPS = [1, 1.25, 1.5];
+    const RESUME_KEY = "elias_portfolio_film_resume_s";
+    const chapterBtns = chapterBar
+      ? Array.from(chapterBar.querySelectorAll(".film-chapter-btn"))
+      : [];
+    const liveCtaLabelEl = liveCta ? liveCta.querySelector(".film-live-cta-label") : null;
+    const liveCtaArrowEl = liveCta ? liveCta.querySelector(".film-live-cta-arrow") : null;
+
     let lastTriggerEl = null;
+    let activeChapterId = FILM_CHAPTERS[0].id;
+    let speedIndex = 0;
+    let savedResumeTime = 0;
+    let pendingSeekTarget = null;
+
+    try {
+      const stored = parseFloat(window.sessionStorage.getItem(RESUME_KEY) || "0");
+      if (Number.isFinite(stored) && stored > 1.5 && stored < 108) {
+        savedResumeTime = stored;
+      }
+    } catch {
+      /* sessionStorage unavailable */
+    }
+
+    function persistResumeTime(seconds) {
+      const clean = Number.isFinite(seconds) && seconds > 1.5 ? seconds : 0;
+      savedResumeTime = clean;
+      try {
+        if (clean > 0) {
+          window.sessionStorage.setItem(RESUME_KEY, clean.toFixed(2));
+        } else {
+          window.sessionStorage.removeItem(RESUME_KEY);
+        }
+      } catch {
+        /* sessionStorage unavailable */
+      }
+    }
+
+    function getChapterForTime(timeSec) {
+      const t = Number.isFinite(timeSec) ? timeSec : 0;
+      let match = FILM_CHAPTERS[0];
+      for (let i = 0; i < FILM_CHAPTERS.length; i += 1) {
+        if (t + 0.15 >= FILM_CHAPTERS[i].start) {
+          match = FILM_CHAPTERS[i];
+        }
+      }
+      return match;
+    }
+
+    function applyChapterState(chapter) {
+      if (!chapter) return;
+      activeChapterId = chapter.id;
+
+      let activeBtn = null;
+      chapterBtns.forEach((btn) => {
+        const isCurrent = btn.dataset.chapterId === chapter.id;
+        btn.classList.toggle("is-active", isCurrent);
+        btn.setAttribute("aria-selected", isCurrent ? "true" : "false");
+        if (isCurrent) activeBtn = btn;
+      });
+
+      if (activeBtn && chapterBar && chapterBar.scrollWidth > chapterBar.clientWidth + 4) {
+        activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+      }
+
+      if (liveCta) {
+        liveCta.setAttribute("href", chapter.ctaHref);
+        if (chapter.external) {
+          liveCta.setAttribute("target", "_blank");
+          liveCta.setAttribute("rel", "noopener noreferrer");
+        } else {
+          liveCta.removeAttribute("target");
+          liveCta.removeAttribute("rel");
+        }
+        if (liveCtaLabelEl) {
+          liveCtaLabelEl.textContent = chapter.ctaLabel;
+        }
+        if (liveCtaArrowEl) {
+          liveCtaArrowEl.textContent = chapter.ctaArrow;
+        }
+      }
+    }
+
+    function syncChapterFromVideo() {
+      if (pendingSeekTarget) {
+        const nearTarget = Math.abs((videoEl.currentTime || 0) - pendingSeekTarget.time) < 1.5;
+        if (nearTarget || performance.now() > pendingSeekTarget.expiresAt) {
+          pendingSeekTarget = null;
+        } else {
+          return;
+        }
+      }
+      const chapter = getChapterForTime(videoEl.currentTime);
+      if (chapter.id !== activeChapterId) {
+        applyChapterState(chapter);
+      }
+    }
+
+    function applyPlaybackRate(rate) {
+      videoEl.playbackRate = rate;
+      if (speedBtn) {
+        const label = `${rate}x`;
+        speedBtn.textContent = label;
+        speedBtn.classList.toggle("is-fast", rate > 1);
+        speedBtn.setAttribute("aria-label", `Playback speed ${label}`);
+      }
+    }
+
+    function seekToChapter(chapter) {
+      if (!chapter) return;
+      pendingSeekTarget = {
+        id: chapter.id,
+        time: chapter.start,
+        expiresAt: performance.now() + 2000,
+      };
+      applyChapterState(chapter);
+      const performSeek = () => {
+        videoEl.currentTime = chapter.start;
+        videoEl.playbackRate = SPEED_STEPS[speedIndex];
+        persistResumeTime(chapter.start);
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (videoEl.readyState >= 1) {
+        performSeek();
+      } else {
+        videoEl.addEventListener("loadedmetadata", performSeek, { once: true });
+        videoEl.load();
+      }
+    }
 
     function open(originEl = null) {
       if (typeof stopSharedNarrationFn === "function") {
@@ -6337,17 +6523,50 @@
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      if (closeBtn) {
+
+      const targetTime = savedResumeTime > 1.5 ? savedResumeTime : 0;
+      applyChapterState(getChapterForTime(targetTime));
+      applyPlaybackRate(SPEED_STEPS[speedIndex]);
+
+      if (sheetEl) {
+        requestAnimationFrame(() => sheetEl.focus({ preventScroll: true }));
+      } else if (closeBtn) {
         requestAnimationFrame(() => closeBtn.focus());
       }
-      const playPromise = videoEl.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(() => {});
+
+      const startPlayback = () => {
+        if (targetTime > 1.5) {
+          const maxSeek = Number.isFinite(videoEl.duration) && videoEl.duration > 4
+            ? Math.min(targetTime, videoEl.duration - 3)
+            : targetTime;
+          if (Math.abs(videoEl.currentTime - maxSeek) > 0.4) {
+            videoEl.currentTime = maxSeek;
+          }
+        }
+        videoEl.playbackRate = SPEED_STEPS[speedIndex];
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
+        }
+      };
+
+      if (targetTime > 1.5 && videoEl.readyState < 1) {
+        videoEl.addEventListener("loadedmetadata", startPlayback, { once: true });
+        videoEl.load();
+      } else {
+        startPlayback();
       }
     }
 
     function close() {
       if (!backdrop.classList.contains("is-open")) return;
+      const cur = videoEl.currentTime;
+      const dur = videoEl.duration;
+      if (videoEl.ended || (Number.isFinite(dur) && cur >= dur - 3)) {
+        persistResumeTime(0);
+      } else if (cur > 1.5) {
+        persistResumeTime(cur);
+      }
       videoEl.pause();
       backdrop.classList.remove("is-open");
       backdrop.setAttribute("aria-hidden", "true");
@@ -6365,15 +6584,116 @@
     if (closeBtn) {
       closeBtn.addEventListener("click", close);
     }
+    if (speedBtn) {
+      speedBtn.addEventListener("click", () => {
+        speedIndex = (speedIndex + 1) % SPEED_STEPS.length;
+        applyPlaybackRate(SPEED_STEPS[speedIndex]);
+      });
+    }
+
+    chapterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chapter = FILM_CHAPTERS.find((item) => item.id === btn.dataset.chapterId);
+        seekToChapter(chapter);
+      });
+    });
+
+    if (liveCta) {
+      liveCta.addEventListener("click", (e) => {
+        const chapter = FILM_CHAPTERS.find((item) => item.id === activeChapterId) || FILM_CHAPTERS[0];
+        if (!chapter.external) {
+          e.preventDefault();
+          close();
+          const targetEl = document.querySelector(chapter.ctaHref);
+          if (targetEl) {
+            const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            targetEl.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+          }
+        } else {
+          if (videoEl.currentTime > 1.5) {
+            persistResumeTime(videoEl.currentTime);
+          }
+          videoEl.pause();
+        }
+      });
+    }
+
+    videoEl.addEventListener("timeupdate", syncChapterFromVideo);
+    videoEl.addEventListener("seeked", syncChapterFromVideo);
+    videoEl.addEventListener("ended", () => {
+      persistResumeTime(0);
+      applyChapterState(FILM_CHAPTERS[FILM_CHAPTERS.length - 1]);
+    });
+
     backdrop.addEventListener("click", (e) => {
       if (e.target === backdrop) close();
     });
+
     window.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+      if (!backdrop.classList.contains("is-open")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const activeEl = document.activeElement;
+      const activeTag = activeEl && activeEl.tagName ? activeEl.tagName.toUpperCase() : "";
+      if (activeTag === "INPUT" || activeTag === "TEXTAREA" || activeTag === "SELECT" || (activeEl && activeEl.isContentEditable)) {
+        return;
+      }
+
+      if (e.key === "Escape") {
         e.preventDefault();
         close();
+        return;
+      }
+
+      if (e.code === "Space" || e.key === " ") {
+        if (activeEl === videoEl) return;
+        e.preventDefault();
+        if (videoEl.paused) {
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === "function") {
+            playPromise.catch(() => {});
+          }
+        } else {
+          videoEl.pause();
+        }
+        return;
+      }
+
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+        if (activeEl === videoEl) return;
+        e.preventDefault();
+        const delta = e.key === "ArrowRight" ? 5 : -5;
+        const maxDur = Number.isFinite(videoEl.duration) ? videoEl.duration : 111.3;
+        const nextTime = Math.max(0, Math.min(maxDur, (videoEl.currentTime || 0) + delta));
+        videoEl.currentTime = nextTime;
+        syncChapterFromVideo();
+        return;
+      }
+
+      if (e.key === "m" || e.key === "M") {
+        e.preventDefault();
+        videoEl.muted = !videoEl.muted;
+        return;
+      }
+
+      if (e.key === "f" || e.key === "F") {
+        e.preventDefault();
+        try {
+          if (document.fullscreenElement) {
+            if (typeof document.exitFullscreen === "function") {
+              document.exitFullscreen().catch(() => {});
+            }
+          } else if (typeof videoEl.requestFullscreen === "function") {
+            videoEl.requestFullscreen().catch(() => {});
+          }
+        } catch {
+          /* Fullscreen API unavailable */
+        }
       }
     });
+
+    applyChapterState(FILM_CHAPTERS[0]);
+    applyPlaybackRate(SPEED_STEPS[0]);
   }
 
   document.addEventListener("DOMContentLoaded", () => {
