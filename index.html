@@ -64,10 +64,10 @@
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207b" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261207a" />
+  <link rel="stylesheet" href="styles.css?v=20261207b" />
 </head>
 <body>
   <canvas class="cubist-backdrop-canvas" id="cubist-backdrop-canvas" aria-hidden="true"></canvas>
@@ -150,6 +150,12 @@
             <span>Browse projects</span>
             <span aria-hidden="true">&#8595;</span>
           </a>
+          <button type="button" class="apple-pill outline" id="hero-watch-film-btn">
+            <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+            </svg>
+            <span>Watch the film</span>
+          </button>
           <a
             href="https://github.com/elim316"
             target="_blank"
@@ -2283,6 +2289,49 @@
     </div>
   </div>
 
+  <!-- Apple Cinema Lightbox Modal (Watch the Film) -->
+  <div class="film-modal-backdrop" id="film-modal-backdrop" aria-hidden="true">
+    <div
+      class="film-modal-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="film-modal-title"
+    >
+      <div class="film-modal-bar">
+        <div class="film-modal-meta">
+          <span class="film-modal-kicker">PORTFOLIO LAUNCH FILM</span>
+          <h2 class="film-modal-title" id="film-modal-title">Elias Lim, Cloud and AI Engineer</h2>
+        </div>
+        <button
+          type="button"
+          class="film-modal-close-btn"
+          id="film-modal-close-btn"
+          aria-label="Close film modal"
+        >
+          <span aria-hidden="true">&#215;</span>
+        </button>
+      </div>
+      <div class="film-video-frame">
+        <video
+          id="portfolio-film-video"
+          class="film-video-el"
+          controls
+          playsinline
+          preload="none"
+          poster="video/portfolio-film-poster.jpg?v=20261207b"
+        >
+          <source src="video/portfolio-film.mp4?v=20261207b" type="video/mp4" />
+          <track
+            kind="captions"
+            src="video/portfolio-film.vtt?v=20261207b"
+            srclang="en"
+            label="English"
+          />
+        </video>
+      </div>
+    </div>
+  </div>
+
   <!-- Command Palette Modal (Cmd+K / Ctrl+K) -->
   <div class="cmd-backdrop" id="cmd-backdrop" aria-hidden="true">
     <div
@@ -2339,6 +2388,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261207a"></script>
+  <script src="app.js?v=20261207b"></script>
 </body>
 </html>
