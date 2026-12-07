@@ -56,10 +56,10 @@ This site is deployed directly via GitHub Pages (`https://elim316.github.io/`) a
 
 ## 5. Current State & Changelog
 - Last updated: 2026-12-07
-- Asset version in `index.html`: `?v=20261207b`
+- Asset version in `index.html`: `?v=20261207c`
 - SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
-  * Produced and embedded a 56-second 1080p 30fps Apple Keynote promotional film (`video/portfolio-film.mp4`, `video/portfolio-film-poster.jpg`, `video/portfolio-film.vtt`) narrated by Charon with a 100 BPM felt-piano and ambient pad score and synced UI sound effects covering Profile, Antigravity Agent Tracer, Algo Studio offline WebAssembly, Meeting Prep Agent, IEEE Xplore Battery UQ & XAI, and 14 curated projects / 4,000+ engineers trained; launched from `"Watch the film"` (`#hero-watch-film-btn`) and `⌘K` inside `#film-modal-backdrop` (`?v=20261207b`).
+  * Upgraded the embedded Apple launch film (`video/portfolio-film.mp4`, `video/portfolio-film-poster.jpg`, `video/portfolio-film.vtt`, 63s 1080p 30fps) using white-limbo 3D brushed-titanium hardware framing, zero loud slide headers (whisper-quiet bottom micro-captions), 3D exploded optical glass layer-peel cutaway on Antigravity Agent Tracer, realistic pointer-driven calendar-to-briefing match cut on Meeting Prep, a brief dark-studio contrast beat on IEEE Battery UQ & XAI, 14 curated projects / 4,000+ engineers trained, conversational Charon voice-over, 105 BPM indie-soul groove, and 20 tactile Apple foley cues (`?v=20261207c`).
   * Added 3-way Appearance Segmented Switcher (`#theme-mode-switch`: `Light` | `Dark` | `Cubist`) in `#site-header` and `⌘K` Command Palette, upgraded `.project-card::before` in Light and Dark modes to a luminous non-triangle Apple liquid-glass radial and top-edge sheen overlay, and shipped opt-in Full Digital Cubism mode (`html[data-style="cubist"]`, zero-dependency HiDPI `#cubist-backdrop-canvas` with 0 RAF overhead when inactive, chamfered polygon hardware bezels and cards, dual counter-shifting architectural slabs, diagonal corner prism hover overlay, and parallelogram CTA pills, `?v=20261207a`).
   * Upgraded the 3D Titanium Pocket Card identity box (`.iphone-identity-chip`, "EL Elias Lim / Singapore (GMT+8)") to a semantic `<button type="button" data-phone-target="#about">` with matching Apple-blue hover outline, lift, and active press feedback in Light and Dark Mode (`?v=20261202a`).
   * Shipped 5 high-impact feature & UI upgrades plus 3 full audit passes (`?v=20261130e`):
