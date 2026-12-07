@@ -19,6 +19,7 @@ This site is deployed directly via GitHub Pages (`https://elim316.github.io/`) a
 - `projects.json`: Declarative 14-project catalogue (each with `tradeoff` rationale) and `excludedRepos` list.
 - `fonts/`: Self-hosted `SFProDisplay-*.woff2` and `SFProText-*.woff2` webfonts used across the main site and all 3 sandboxes.
 - `audio/`: 8 neural voice-over tracks (`stage-builder.mp3`, `stage-profile-google.mp3`, `stage-profile-grab.mp3`, `stage-profile-astar.mp3`, `stage-profile-beyond.mp3`, `stage-tracer.mp3`, `stage-dossier.mp3`, `stage-research.mp3`).
+- `video/`: 1080p 30fps Apple keynote portfolio launch film (`portfolio-film.mp4`, `portfolio-film-poster.jpg`, `portfolio-film.vtt`) opened from `#hero-watch-film-btn` and `⌘K` inside `#film-modal-backdrop` (`preload="none"` for zero initial landing page overhead).
 - `astar-logo.png`, `favicon.svg`, `og-image.png`: Static visual assets.
 - `vercel.json`: Static hosting and strict self-hosted security headers (`CSP`, `HSTS`, `X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`).
 - `sandbox/agent-tracer/` (`index.html`, `sandbox-mock.js`, `vendor/vis-network.min.js` v9.1.9, `vendor/marked.min.js` v12.0.2): 100% self-hosted zero-backend interactive browser sandbox of Antigravity Agent Tracer (`https://elim316.github.io/sandbox/agent-tracer/`), intercepting all 6 `/api/*` endpoints in `window.fetch` across 3 preloaded multi-agent scenarios with strict CSP, fail-closed `postMessage` origin verification, and URL-parsed HTML sanitisation (`sanitizeRenderedHtml`).
@@ -55,9 +56,10 @@ This site is deployed directly via GitHub Pages (`https://elim316.github.io/`) a
 
 ## 5. Current State & Changelog
 - Last updated: 2026-12-07
-- Asset version in `index.html`: `?v=20261207a`
+- Asset version in `index.html`: `?v=20261207b`
 - SessionStorage cache key in `app.js`: `gh_repos_v7_elim316`
 - Recent milestones completed:
+  * Produced and embedded a 56-second 1080p 30fps Apple Keynote promotional film (`video/portfolio-film.mp4`, `video/portfolio-film-poster.jpg`, `video/portfolio-film.vtt`) narrated by Charon with a 100 BPM felt-piano and ambient pad score and synced UI sound effects covering Profile, Antigravity Agent Tracer, Algo Studio offline WebAssembly, Meeting Prep Agent, IEEE Xplore Battery UQ & XAI, and 14 curated projects / 4,000+ engineers trained; launched from `"Watch the film"` (`#hero-watch-film-btn`) and `⌘K` inside `#film-modal-backdrop` (`?v=20261207b`).
   * Added 3-way Appearance Segmented Switcher (`#theme-mode-switch`: `Light` | `Dark` | `Cubist`) in `#site-header` and `⌘K` Command Palette, upgraded `.project-card::before` in Light and Dark modes to a luminous non-triangle Apple liquid-glass radial and top-edge sheen overlay, and shipped opt-in Full Digital Cubism mode (`html[data-style="cubist"]`, zero-dependency HiDPI `#cubist-backdrop-canvas` with 0 RAF overhead when inactive, chamfered polygon hardware bezels and cards, dual counter-shifting architectural slabs, diagonal corner prism hover overlay, and parallelogram CTA pills, `?v=20261207a`).
   * Upgraded the 3D Titanium Pocket Card identity box (`.iphone-identity-chip`, "EL Elias Lim / Singapore (GMT+8)") to a semantic `<button type="button" data-phone-target="#about">` with matching Apple-blue hover outline, lift, and active press feedback in Light and Dark Mode (`?v=20261202a`).
   * Shipped 5 high-impact feature & UI upgrades plus 3 full audit passes (`?v=20261130e`):
