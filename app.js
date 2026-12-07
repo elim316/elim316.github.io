@@ -3398,6 +3398,12 @@
         action: () => openCloserLookModal("foldrun-showcase"),
       },
       {
+        title: "Watch Portfolio Launch Film",
+        sub: "Play the 56-second narrated Apple keynote film covering projects and sandboxes",
+        badge: "Film",
+        action: () => openFilmModal(),
+      },
+      {
         title: "Take a Closer Look: Architecture Inspector",
         sub: "Open full-scale interactive architecture sheet modal",
         badge: "Inspector",
@@ -6273,6 +6279,65 @@
     updateProgress();
   }
 
+  /* Apple Cinema Lightbox Modal (Watch the Film) */
+  let openFilmModal = () => {};
+
+  function initFilmModal() {
+    const triggerBtn = document.getElementById("hero-watch-film-btn");
+    const backdrop = document.getElementById("film-modal-backdrop");
+    const closeBtn = document.getElementById("film-modal-close-btn");
+    const videoEl = document.getElementById("portfolio-film-video");
+    if (!backdrop || !videoEl) return;
+
+    let lastTriggerEl = null;
+
+    function open(originEl = null) {
+      if (typeof stopSharedNarrationFn === "function") {
+        stopSharedNarrationFn();
+      }
+      lastTriggerEl = originEl || document.activeElement || triggerBtn;
+      backdrop.classList.add("is-open");
+      backdrop.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      if (closeBtn) {
+        requestAnimationFrame(() => closeBtn.focus());
+      }
+      const playPromise = videoEl.play();
+      if (playPromise && typeof playPromise.catch === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+
+    function close() {
+      if (!backdrop.classList.contains("is-open")) return;
+      videoEl.pause();
+      backdrop.classList.remove("is-open");
+      backdrop.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function" && lastTriggerEl.isConnected) {
+        lastTriggerEl.focus();
+      }
+    }
+
+    openFilmModal = () => open(triggerBtn);
+
+    if (triggerBtn) {
+      triggerBtn.addEventListener("click", () => open(triggerBtn));
+    }
+    if (closeBtn) {
+      closeBtn.addEventListener("click", close);
+    }
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) close();
+    });
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && backdrop.classList.contains("is-open")) {
+        e.preventDefault();
+        close();
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
     updateFilterCounts();
@@ -6287,6 +6352,7 @@
     initScrollReveal();
     initBibtexButtons();
     initLocalClock();
+    initFilmModal();
     initCommandPalette();
     initCloserLookModal();
     initAppleStageDock();
