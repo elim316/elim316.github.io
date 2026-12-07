@@ -316,52 +316,32 @@ textarea {
   gap: 7px;
 }
 
-.theme-mode-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-subtle);
-  background: var(--bg-subtle);
+.studio-toggle-btn.is-active {
+  background: var(--apple-blue);
+  border-color: var(--apple-blue);
+  color: #ffffff;
 }
 
-.theme-mode-btn {
-  border: none;
-  background: transparent;
-  color: var(--text-secondary);
-  font-family: var(--font-sans);
-  font-size: 0.69rem;
-  font-weight: 500;
-  padding: 3.5px 9px;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  white-space: nowrap;
-  transition:
-    background-color 180ms var(--ease-out),
-    color 180ms var(--ease-out),
-    box-shadow 180ms var(--ease-out),
-    transform 140ms var(--ease-out);
+.studio-toggle-btn.is-active:hover {
+  background: var(--apple-blue-hover);
+  border-color: var(--apple-blue-hover);
+  color: #ffffff;
 }
 
-.theme-mode-btn:hover {
-  color: var(--text-primary);
+.theme-icon-only {
+  padding: 5px 8px;
 }
 
-.theme-mode-btn.active {
-  background: var(--bg-elevated);
-  color: var(--text-primary);
-  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+.theme-icon-sun {
+  display: none;
 }
 
-[data-theme="dark"] .theme-mode-btn.active {
-  background: #232734;
-  color: #f5f5f7;
-  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+html[data-theme="dark"] .theme-icon-moon {
+  display: none;
 }
 
-.theme-mode-btn:active {
-  transform: scale(0.96);
+html[data-theme="dark"] .theme-icon-sun {
+  display: block;
 }
 
 .nav-icon-btn {
@@ -2572,7 +2552,7 @@ textarea {
 
 .bento-spec-tile:hover {
   transform: translateY(-3px);
-  border-color: var(--accent);
+  border-color: color-mix(in srgb, var(--apple-blue) 42%, var(--border-strong));
   box-shadow: var(--shadow-card-hover);
 }
 
@@ -4191,6 +4171,15 @@ textarea {
   }
 }
 
+.connect-pocket-section {
+  padding-top: 64px;
+  padding-bottom: 12px;
+}
+
+.connect-pocket-section .closing-cta-card {
+  margin-top: 0;
+}
+
 .closing-cta-card {
   margin-top: 38px;
   padding: 34px 36px;
@@ -4250,6 +4239,7 @@ textarea {
   .project-visual,
   .promo-links,
   .pub-actions,
+  .connect-pocket-section,
   .closing-cta-card {
     display: none !important;
   }
@@ -5241,6 +5231,99 @@ select:focus-visible,
 .apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:hover {
   transition-delay: 0ms;
   transform: translateY(-3px);
+}
+
+/* Fade out the top blue hairline on hover so the card transitions seamlessly into the liquid-glass sheen */
+.apple-bento-specs.reveal-on-scroll.is-visible .bento-spec-tile:hover::before {
+  opacity: 0;
+  transition-delay: 0ms;
+  transition-duration: 160ms;
+}
+
+/* Match the fading Apple liquid-glass hover overlay used on project cards below */
+.bento-spec-tile::after {
+  padding: 0;
+  z-index: 2;
+  -webkit-mask: none;
+  mask: none;
+  background:
+    radial-gradient(
+      420px circle at var(--card-mx, 68%) var(--card-my, 16%),
+      rgba(0, 113, 227, 0.13) 0%,
+      rgba(56, 189, 248, 0.065) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 113, 227, 0.08) 0%,
+      rgba(0, 113, 227, 0.018) 46%,
+      transparent 76%
+    );
+  box-shadow: inset 0 1.5px 0 rgba(0, 113, 227, 0.24);
+  transition: opacity 260ms var(--ease-out);
+}
+
+[data-theme="dark"] .bento-spec-tile::after {
+  background:
+    radial-gradient(
+      420px circle at var(--card-mx, 68%) var(--card-my, 16%),
+      rgba(41, 151, 255, 0.19) 0%,
+      rgba(56, 189, 248, 0.08) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(41, 151, 255, 0.11) 0%,
+      rgba(41, 151, 255, 0.025) 48%,
+      transparent 78%
+    );
+  box-shadow: inset 0 1.5px 0 rgba(82, 168, 255, 0.34);
+}
+
+.highlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      460px circle at var(--card-mx, 74%) var(--card-my, 16%),
+      rgba(0, 113, 227, 0.12) 0%,
+      rgba(56, 189, 248, 0.055) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 113, 227, 0.07) 0%,
+      rgba(0, 113, 227, 0.016) 46%,
+      transparent 76%
+    );
+  box-shadow: inset 0 1.5px 0 rgba(0, 113, 227, 0.22);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+}
+
+[data-theme="dark"] .highlight-card::before {
+  background:
+    radial-gradient(
+      460px circle at var(--card-mx, 74%) var(--card-my, 16%),
+      rgba(41, 151, 255, 0.17) 0%,
+      rgba(56, 189, 248, 0.075) 42%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(41, 151, 255, 0.1) 0%,
+      rgba(41, 151, 255, 0.022) 48%,
+      transparent 78%
+    );
+  box-shadow: inset 0 1.5px 0 rgba(82, 168, 255, 0.32);
+}
+
+.highlight-card:hover::before {
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -6397,9 +6480,8 @@ html[data-theme="dark"] .foldrun-canvas-wrap {
     padding: 4px 8px;
   }
 
-  .theme-mode-btn {
-    padding: 3px 7.5px;
-    font-size: 0.66rem;
+  .theme-icon-only {
+    padding: 5px 7px;
   }
 
   .closing-cta-card.closing-cta-with-phone {
@@ -6439,10 +6521,11 @@ html[data-theme="dark"] .foldrun-canvas-wrap {
 }
 
 /* ==========================================================================
-   Full Digital Cubism Mode (html[data-style="cubist"]) (?v=20261207a)
+   Studio Creative UI Mode (html[data-style="studio"]) (?v=20261207e)
+   Works seamlessly across both Light Mode and OLED Dark Mode
    ========================================================================== */
 
-.cubist-backdrop-canvas {
+.studio-backdrop-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -6459,53 +6542,56 @@ main,
   z-index: 1;
 }
 
-html[data-style="cubist"] {
-  --cubist-cut: 20px;
-  --cubist-card-cut: 16px;
+html[data-style="studio"] {
+  --studio-cut: 20px;
+  --studio-card-cut: 16px;
 }
 
-html[data-style="cubist"] .cubist-backdrop-canvas {
+html[data-style="studio"] .studio-backdrop-canvas {
   opacity: 1;
 }
 
-html[data-style="cubist"] .theme-mode-switch {
-  border-radius: 0;
-  border-color: var(--border-strong);
-}
-
-html[data-style="cubist"] .theme-mode-btn.active {
-  border-radius: 0;
-  background: var(--apple-blue);
-  color: #ffffff;
-  clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
-  padding-inline: 10px;
-}
-
-html[data-style="cubist"] .nav-icon-btn {
+html[data-style="studio"] .nav-icon-btn {
   border-radius: 0;
   clip-path: polygon(5px 0%, 100% 0%, calc(100% - 5px) 100%, 0% 100%);
   padding-inline: 11px;
 }
 
-html[data-style="cubist"] .hero-stage {
+html[data-style="studio"] .theme-icon-only {
+  padding-inline: 10px;
+}
+
+html[data-style="studio"] .hero-stage {
   background: rgba(245, 245, 247, 0.56);
 }
 
-html[data-style="cubist"] .repo-showcase.surface-white {
+html[data-style="studio"] .repo-showcase.surface-white {
   background: rgba(255, 255, 255, 0.56);
 }
 
-html[data-style="cubist"] .repo-showcase.surface-alabaster {
+html[data-style="studio"] .repo-showcase.surface-alabaster {
   background: rgba(245, 245, 247, 0.62);
 }
 
+html[data-theme="dark"][data-style="studio"] .hero-stage {
+  background: rgba(8, 10, 15, 0.62);
+}
+
+html[data-theme="dark"][data-style="studio"] .repo-showcase.surface-white {
+  background: rgba(10, 12, 18, 0.64);
+}
+
+html[data-theme="dark"][data-style="studio"] .repo-showcase.surface-alabaster {
+  background: rgba(6, 8, 12, 0.68);
+}
+
 /* Dual Counter-Shifting Architectural Slabs Behind Hardware Bezels */
-html[data-style="cubist"] .hardware-deck {
+html[data-style="studio"] .hardware-deck {
   position: relative;
 }
 
-html[data-style="cubist"] .hardware-deck::before,
-html[data-style="cubist"] .hardware-deck::after {
+html[data-style="studio"] .hardware-deck::before,
+html[data-style="studio"] .hardware-deck::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -6513,85 +6599,95 @@ html[data-style="cubist"] .hardware-deck::after {
   transition: transform 280ms var(--ease-out);
 }
 
-html[data-style="cubist"] .hardware-deck::before {
+html[data-style="studio"] .hardware-deck::before {
   background: rgba(0, 102, 204, 0.14);
   clip-path: polygon(
     0% 0%,
-    calc(100% - var(--cubist-cut)) 0%,
-    100% var(--cubist-cut),
+    calc(100% - var(--studio-cut)) 0%,
+    100% var(--studio-cut),
     100% 100%,
-    var(--cubist-cut) 100%,
-    0% calc(100% - var(--cubist-cut))
+    var(--studio-cut) 100%,
+    0% calc(100% - var(--studio-cut))
   );
   transform: translate(-11px, 11px);
   z-index: -1;
 }
 
-html[data-style="cubist"] .hardware-deck::after {
+html[data-style="studio"] .hardware-deck::after {
   background: rgba(215, 223, 236, 0.72);
   border: 1px solid rgba(15, 23, 42, 0.14);
   clip-path: polygon(
-    var(--cubist-cut) 0%,
+    var(--studio-cut) 0%,
     100% 0%,
-    100% calc(100% - var(--cubist-cut)),
-    calc(100% - var(--cubist-cut)) 100%,
+    100% calc(100% - var(--studio-cut)),
+    calc(100% - var(--studio-cut)) 100%,
     0% 100%,
-    0% var(--cubist-cut)
+    0% var(--studio-cut)
   );
   transform: translate(11px, -9px);
   z-index: -2;
 }
 
-html[data-style="cubist"] .hardware-deck:hover::before {
+html[data-theme="dark"][data-style="studio"] .hardware-deck::before {
+  background: rgba(41, 151, 255, 0.22);
+}
+
+html[data-theme="dark"][data-style="studio"] .hardware-deck::after {
+  background: rgba(26, 33, 48, 0.78);
+  border-color: rgba(148, 163, 184, 0.22);
+}
+
+html[data-style="studio"] .hardware-deck:hover::before {
   transform: translate(-16px, 15px);
 }
 
-html[data-style="cubist"] .hardware-deck:hover::after {
+html[data-style="studio"] .hardware-deck:hover::after {
   transform: translate(16px, -13px);
 }
 
-html[data-style="cubist"] .hardware-bezel,
-html[data-style="cubist"] .browser-window-bezel,
-html[data-style="cubist"] .closer-look-sheet,
-html[data-style="cubist"] .closing-cta-card,
-html[data-style="cubist"] .compare-systems-box {
+html[data-style="studio"] .hardware-bezel,
+html[data-style="studio"] .browser-window-bezel,
+html[data-style="studio"] .closer-look-sheet,
+html[data-style="studio"] .closing-cta-card,
+html[data-style="studio"] .compare-systems-box {
   border-radius: 0;
   border-color: var(--border-strong);
   clip-path: polygon(
     0% 0%,
-    calc(100% - var(--cubist-cut)) 0%,
-    100% var(--cubist-cut),
+    calc(100% - var(--studio-cut)) 0%,
+    100% var(--studio-cut),
     100% 100%,
-    var(--cubist-cut) 100%,
-    0% calc(100% - var(--cubist-cut))
+    var(--studio-cut) 100%,
+    0% calc(100% - var(--studio-cut))
   );
 }
 
-/* Chamfered Cards, Diagonal Cubist Corner Prism Overlay & Counter-Shift Hover */
-html[data-style="cubist"] .project-card,
-html[data-style="cubist"] .highlight-card,
-html[data-style="cubist"] .bento-spec-tile,
-html[data-style="cubist"] .leadership-card,
-html[data-style="cubist"] .pub-card,
-html[data-style="cubist"] .skill-group,
-html[data-style="cubist"] .compare-card {
+/* Chamfered Cards, Diagonal Corner Prism Overlay & Counter-Shift Hover */
+html[data-style="studio"] .project-card,
+html[data-style="studio"] .highlight-card,
+html[data-style="studio"] .bento-spec-tile,
+html[data-style="studio"] .leadership-card,
+html[data-style="studio"] .pub-card,
+html[data-style="studio"] .skill-group,
+html[data-style="studio"] .compare-card {
   border-radius: 0;
   border-color: var(--border-strong);
   clip-path: polygon(
     0% 0%,
-    calc(100% - var(--cubist-card-cut)) 0%,
-    100% var(--cubist-card-cut),
+    calc(100% - var(--studio-card-cut)) 0%,
+    100% var(--studio-card-cut),
     100% 100%,
-    var(--cubist-card-cut) 100%,
-    0% calc(100% - var(--cubist-card-cut))
+    var(--studio-card-cut) 100%,
+    0% calc(100% - var(--studio-card-cut))
   );
 }
 
-html[data-style="cubist"] .project-card {
+html[data-style="studio"] .project-card,
+html[data-style="studio"] .bento-spec-tile {
   border-left: 3px solid var(--apple-blue);
 }
 
-html[data-style="cubist"] .project-card::before {
+html[data-style="studio"] .project-card::before {
   inset: 0 0 auto auto;
   width: 148px;
   height: 148px;
@@ -6610,52 +6706,72 @@ html[data-style="cubist"] .project-card::before {
     transform 240ms var(--ease-out);
 }
 
-html[data-style="cubist"] .project-card:hover {
+html[data-theme="dark"][data-style="studio"] .project-card::before {
+  background: linear-gradient(
+    135deg,
+    transparent 38%,
+    rgba(41, 151, 255, 0.22) 38%,
+    rgba(56, 189, 248, 0.3) 100%
+  );
+}
+
+html[data-style="studio"] .project-card:hover {
   transform: translate(-4px, -4px);
   border-color: var(--apple-blue);
 }
 
-html[data-style="cubist"] .project-card:hover::before {
+html[data-style="studio"] .project-card:hover::before {
   opacity: 1;
   transform: scale(1.08);
 }
 
 /* Angled Parallelogram Buttons, Active Tabs & Architectural Stack Tags */
-html[data-style="cubist"] .apple-pill {
+html[data-style="studio"] .apple-pill {
   border-radius: 0;
   clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
   padding-inline: 22px;
 }
 
-html[data-style="cubist"] .browser-tab.active {
+html[data-style="studio"] .apple-pill.outline {
+  border-color: transparent;
+  background: rgba(0, 113, 227, 0.11);
+}
+
+html[data-theme="dark"][data-style="studio"] .apple-pill.outline {
+  border-color: transparent;
+  background: rgba(41, 151, 255, 0.18);
+}
+
+html[data-style="studio"] .apple-pill.outline:hover {
+  background: var(--apple-blue);
+  color: #ffffff;
+}
+
+html[data-style="studio"] .browser-tab.active {
   border-radius: 0;
   background: var(--apple-blue);
   color: #ffffff;
   clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
 }
 
-html[data-style="cubist"] .browser-tab.active span {
+html[data-style="studio"] .browser-tab.active span {
   color: #ffffff;
 }
 
-html[data-style="cubist"] .stack-tag,
-html[data-style="cubist"] .skill-chip,
-html[data-style="cubist"] .timeline-proof-pill,
-html[data-style="cubist"] .bento-delta-pill {
+html[data-style="studio"] .stack-tag,
+html[data-style="studio"] .skill-chip,
+html[data-style="studio"] .timeline-proof-pill,
+html[data-style="studio"] .bento-delta-pill {
   border-radius: 0;
   border-left: 2px solid var(--apple-blue);
 }
 
-html[data-style="cubist"] .bento-spec-tile {
-  border-top: 3px solid var(--apple-blue);
-}
-
-html[data-style="cubist"] .timeline-item {
+html[data-style="studio"] .timeline-item {
   border-radius: 0;
   border-left: 3px solid var(--border-strong);
 }
 
-html[data-style="cubist"] .timeline-item.is-lit {
+html[data-style="studio"] .timeline-item.is-lit {
   border-left-color: var(--apple-blue);
 }
 
@@ -6714,16 +6830,16 @@ html[data-style="cubist"] .timeline-item.is-lit {
   transition: transform 250ms var(--ease-out);
 }
 
-html[data-style="cubist"] .film-modal-sheet {
+html[data-style="studio"] .film-modal-sheet {
   border-radius: 0;
   border-color: var(--border-strong);
   clip-path: polygon(
     0% 0%,
-    calc(100% - var(--cubist-cut)) 0%,
-    100% var(--cubist-cut),
+    calc(100% - var(--studio-cut)) 0%,
+    100% var(--studio-cut),
     100% 100%,
-    var(--cubist-cut) 100%,
-    0% calc(100% - var(--cubist-cut))
+    var(--studio-cut) 100%,
+    0% calc(100% - var(--studio-cut))
   );
 }
 
@@ -6798,7 +6914,7 @@ html[data-style="cubist"] .film-modal-sheet {
   border: 1px solid var(--border-subtle);
 }
 
-html[data-style="cubist"] .film-video-frame {
+html[data-style="studio"] .film-video-frame {
   border-radius: 0;
 }
 
