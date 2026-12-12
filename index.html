@@ -67,8 +67,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207e" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261212d" />
-  <link rel="stylesheet" href="styles.css?v=20261212d" />
+  <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261212e" />
+  <link rel="stylesheet" href="styles.css?v=20261212e" />
 </head>
 <body>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
@@ -160,10 +160,10 @@
           loop
           playsinline
           preload="auto"
-          poster="video/hero-ambient-poster.jpg?v=20261212d"
+          poster="video/hero-ambient-poster.jpg?v=20261212e"
           aria-hidden="true"
         >
-          <source src="video/hero-ambient.mp4?v=20261212d" type="video/mp4" />
+          <source src="video/hero-ambient.mp4?v=20261212e" type="video/mp4" />
         </video>
         <div class="hero-reel-scrim"></div>
       </div>
@@ -422,8 +422,8 @@
                   <button type="button" class="about-next-tab-btn" id="about-next-tab-btn">
                     <span id="about-next-tab-label">Next tab: Grab &#8594;</span>
                   </button>
-                  <a href="#featured" class="about-scroll-pill">
-                    <span>Highlights &#8595;</span>
+                  <a href="#showcase-agent-tracer" class="about-scroll-pill">
+                    <span>Featured &#8595;</span>
                   </a>
                 </div>
               </div>
@@ -444,10 +444,9 @@
     <section id="journey" class="section container" data-section-target="journey">
       <div class="section-header reveal-on-scroll">
         <div>
-          <span class="section-eyebrow">EXPERIENCE &amp; EDUCATION</span>
-          <h2 class="section-title">Career progression. <span class="apple-tone-muted">Cloud, systems, and research.</span></h2>
+          <h2 class="section-title">Experience</h2>
           <p class="section-subtitle">
-            Engineering roles across cloud infrastructure, high-scale backend systems, and applied machine learning research.
+            Engineering roles across cloud infrastructure, backend systems, and applied AI research.
           </p>
         </div>
       </div>
@@ -567,41 +566,32 @@
         </div>
       </div>
 
-      <!-- Scannable Full-Width Hackathon Honours Showcase Card -->
+      <!-- Borderless Apple-Style Hackathon Honours Hairline List -->
       <div class="leadership-bento-grid reveal-on-scroll" id="leadership-strip">
         <div class="leadership-card">
           <div class="leadership-card-header">
-            <span class="leadership-eyebrow">HACKATHON HONOURS</span>
-            <span class="leadership-badge">4x Award Winner / Finalist</span>
+            <h3 class="leadership-title">Hackathon honours</h3>
+            <span class="leadership-meta">4 awards and finals</span>
           </div>
-          <h3 class="leadership-title">Competitive AI &amp; Systems Engineering</h3>
           <div class="award-pill-list">
             <button type="button" class="award-row-btn" data-bento-target="#inspect-agent-tracer">
-              <div class="award-row-main">
-                <span class="award-rank-pill rank-blue">1st Place Overall</span>
-                <span class="award-event-name">Google AI Agent Lab Hackathon 2026</span>
-              </div>
+              <span class="award-rank-text">1st Place Overall</span>
+              <span class="award-event-name">Google AI Agent Lab Hackathon 2026</span>
               <span class="award-project-link">Antigravity Agent Tracer &#8599;</span>
             </button>
             <button type="button" class="award-row-btn" data-bento-target="#inspect-eduverse">
-              <div class="award-row-main">
-                <span class="award-rank-pill rank-blue">2nd Place Overall</span>
-                <span class="award-event-name">NUS, Singtel &amp; Millennium LifeHack 2025</span>
-              </div>
+              <span class="award-rank-text">2nd Place Overall</span>
+              <span class="award-event-name">NUS, Singtel &amp; Millennium LifeHack 2025</span>
               <span class="award-project-link">EduVerse AI Platform &#8599;</span>
             </button>
             <button type="button" class="award-row-btn" data-bento-target="#inspect-mindsync">
-              <div class="award-row-main">
-                <span class="award-rank-pill rank-emerald">Overall Best &amp; Most Impactful</span>
-                <span class="award-event-name">AI Singapore, SMU &amp; CyberYouthSG</span>
-              </div>
+              <span class="award-rank-text">Overall Best &amp; Most Impactful</span>
+              <span class="award-event-name">AI Singapore, SMU &amp; CyberYouthSG</span>
               <span class="award-project-link">MINDSync Suite &#8599;</span>
             </button>
             <button type="button" class="award-row-btn" data-bento-target="#inspect-operation-guardian">
-              <div class="award-row-main">
-                <span class="award-rank-pill rank-amber">Semifinalist</span>
-                <span class="award-event-name">DSTA BrainHack 2024 (TIL-AI)</span>
-              </div>
+              <span class="award-rank-text">Semifinalist</span>
+              <span class="award-event-name">DSTA BrainHack 2024 (TIL-AI)</span>
               <span class="award-project-link">Autonomous Air Defence &#8599;</span>
             </button>
           </div>
@@ -611,11 +601,11 @@
       <!-- Apple "By the Numbers" Spec Bento Subsection -->
       <div class="section-header by-numbers-header reveal-on-scroll" id="by-the-numbers">
         <div>
-          <h2 class="section-title">By the numbers. <span class="apple-tone-muted">Built for production.</span></h2>
-          <p class="section-subtitle">Compare the automated AI systems against traditional manual baselines, or click any tile below to explore the repositories.</p>
+          <h2 class="section-title">By the numbers</h2>
+          <p class="section-subtitle">Select any metric to open the matching project.</p>
         </div>
 
-        <!-- Apple-Style Before vs. After Architecture Comparison Toggle -->
+        <!-- [BENTO COMPARE TOGGLE HIDDEN: UNCOMMENT THIS BLOCK TO RESTORE BEFORE VS AFTER TOGGLE]
         <div class="bento-compare-bar" id="bento-compare-bar" role="tablist" aria-label="Compare automated AI systems vs traditional baseline">
           <button
             type="button"
@@ -636,44 +626,33 @@
             Traditional Baseline (Before)
           </button>
         </div>
+        -->
       </div>
 
-      <!-- Apple M4-Inspired Sculpted Titanium Spec Bento Grid -->
+      <!-- Monochrome Apple Spec Bento Grid -->
       <div class="apple-bento-specs reveal-on-scroll" id="bento-specs-grid">
         <button type="button" class="bento-spec-tile" data-bento-target="#inspect-agent-tracer">
-          <div class="bento-tile-top">
-            <span class="bento-spec-eyebrow">AGENT VISIBILITY</span>
-            <span class="bento-delta-pill" id="bento-delta-1">Live Visual Timeline</span>
-          </div>
+          <span class="bento-spec-eyebrow">Agent visibility</span>
           <span class="bento-spec-stat stat-blue" id="bento-stat-1">200k</span>
-          <span class="bento-spec-caption" id="bento-cap-1">Live step-by-step agent visualiser and 200k token memory bar inside Antigravity Harness.</span>
+          <span class="bento-spec-caption" id="bento-cap-1">Live step timeline and 200k token memory bar inside Antigravity Harness.</span>
         </button>
 
         <button type="button" class="bento-spec-tile" data-bento-target="#about-google">
-          <div class="bento-tile-top">
-            <span class="bento-spec-eyebrow">TECHNICAL WORKSHOPS</span>
-            <span class="bento-delta-pill" id="bento-delta-2">4 Partner Institutions</span>
-          </div>
+          <span class="bento-spec-eyebrow">Technical workshops</span>
           <span class="bento-spec-stat stat-teal" id="bento-stat-2">4,000+</span>
-          <span class="bento-spec-caption" id="bento-cap-2">Engineers and students trained in hands-on cloud and AI workshops across GovTech, DBS, NTU, and A*STAR.</span>
+          <span class="bento-spec-caption" id="bento-cap-2">Engineers and students trained across GovTech, DBS, NTU, and A*STAR.</span>
         </button>
 
         <button type="button" class="bento-spec-tile" data-bento-target="#projects-agentic">
-          <div class="bento-tile-top">
-            <span class="bento-spec-eyebrow">FACT VERIFICATION</span>
-            <span class="bento-delta-pill" id="bento-delta-3">36 Quality Checks</span>
-          </div>
+          <span class="bento-spec-eyebrow">Fact verification</span>
           <span class="bento-spec-stat stat-emerald" id="bento-stat-3">100%</span>
-          <span class="bento-spec-caption" id="bento-cap-3">Automated fact checks verifying every document link and speaker role before sending meeting briefings.</span>
+          <span class="bento-spec-caption" id="bento-cap-3">36 automated checks verifying every link and speaker role before sending briefings.</span>
         </button>
 
         <button type="button" class="bento-spec-tile" data-bento-target="#projects-ml">
-          <div class="bento-tile-top">
-            <span class="bento-spec-eyebrow">IEEE PUBLISHED AI</span>
-            <span class="bento-delta-pill" id="bento-delta-4">Verified Error Range</span>
-          </div>
+          <span class="bento-spec-eyebrow">Published research</span>
           <span class="bento-spec-stat stat-amber" id="bento-stat-4">95.2%</span>
-          <span class="bento-spec-caption" id="bento-cap-4">Verified confidence range for deep learning battery health predictions published in IEEE Xplore.</span>
+          <span class="bento-spec-caption" id="bento-cap-4">Calibrated confidence range for battery health forecasts in IEEE Xplore.</span>
         </button>
       </div>
     </section>
@@ -699,7 +678,7 @@
             (Unified to the exact same large BUILDER stage size & browser tab system)
          ====================================================================== -->
     <div id="featured" data-section-target="featured">
-      <!-- Apple-Inspired "Get the highlights." Horizontal Media Scroller -->
+      <!-- [HIGHLIGHTS CAROUSEL HIDDEN: UNCOMMENT THIS BLOCK TO RESTORE 6-CARD MEDIA SCROLLER]
       <section class="highlights-section reveal-on-scroll" id="highlights-section" aria-label="Key portfolio highlights">
         <div class="highlights-header container">
           <div>
@@ -733,7 +712,7 @@
           </button>
 
           <div class="highlights-track" id="highlights-track">
-            <!-- Highlight Card 1: Agent Tracer -->
+            [Highlight Card 1: Agent Tracer]
             <article class="highlight-card" data-highlight-target="#showcase-agent-tracer">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -778,7 +757,7 @@
               </div>
             </article>
 
-            <!-- Highlight Card 2: Algo Studio Live Offline PWA -->
+            [Highlight Card 2: Algo Studio Live Offline PWA]
             <article class="highlight-card" data-highlight-target="#inspect-algo-studio">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -832,7 +811,7 @@
               </div>
             </article>
 
-            <!-- Highlight Card 3: Gemini AI for Science (A*STAR FoldRun 3D Protein Showcase) -->
+            [Highlight Card 3: Gemini AI for Science (A*STAR FoldRun 3D Protein Showcase)]
             <article class="highlight-card" data-highlight-target="#inspect-foldrun-showcase">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -878,7 +857,7 @@
               </div>
             </article>
 
-            <!-- Highlight Card 4: IEEE Xplore Conformal & Explainable AI -->
+            [Highlight Card 4: IEEE Xplore Conformal & Explainable AI]
             <article class="highlight-card" data-highlight-target="#showcase-uq-xai">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -919,7 +898,7 @@
               </div>
             </article>
 
-            <!-- Highlight Card 5: Verified Meeting Dossier & Scribe Suite -->
+            [Highlight Card 5: Verified Meeting Dossier & Scribe Suite]
             <article class="highlight-card" data-highlight-target="#showcase-meeting-prep">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -970,7 +949,7 @@
               </div>
             </article>
 
-            <!-- Highlight Card 6: Technical Enablement & Hackathon Honours -->
+            [Highlight Card 6: Technical Enablement & Hackathon Honours]
             <article class="highlight-card" data-highlight-target="#leadership-strip">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
@@ -1020,11 +999,11 @@
           </button>
         </div>
       </section>
+      -->
 
       <!-- Repo Showcase 01: Antigravity Agent Tracer & Harness -->
       <section class="repo-showcase surface-white scroll-stage" id="showcase-agent-tracer">
         <div class="hero-copy">
-          <span class="hero-eyebrow">1ST PLACE, GOOGLE AI AGENT LAB HACKATHON 2026</span>
           <h2 class="hero-headline stage-hero-headline">Antigravity Agent Tracer &amp; Harness</h2>
           <p class="hero-subhead">
             Awarded 1st Place at Google's AI Agent Lab Hackathon 2026. Watch every step an AI agent takes live, from user prompt and planning to tool calls and subagents, inside a unified workspace with a 200k token memory meter.
@@ -1270,7 +1249,6 @@
       <!-- Repo Showcase 02: Smart Meeting Prep & Dossier Agent -->
       <section class="repo-showcase surface-alabaster scroll-stage" id="showcase-meeting-prep">
         <div class="hero-copy">
-          <span class="hero-eyebrow">AUTOMATED EXECUTIVE BRIEFINGS &amp; FACT CHECKER</span>
           <h2 class="hero-headline stage-hero-headline">Smart Meeting Prep &amp; Dossier Agent</h2>
           <p class="hero-subhead">
             Pulls together emails, chats, calendar invites, and documents into clean one-page meeting briefings, backed by 36 automated quality checks so links are never made up.
@@ -1475,13 +1453,12 @@
         </div>
       </section>
 
-      <!-- Repo Showcase 03: UQ & Explainable AI for Battery Analytics -->
-      <section class="repo-showcase surface-white scroll-stage" id="showcase-uq-xai">
+      <!-- Repo Showcase 03: UQ & Explainable AI for Battery Analytics (Intentional Obsidian Engineering Band) -->
+      <section class="repo-showcase surface-obsidian scroll-stage" id="showcase-uq-xai">
         <div class="hero-copy">
-          <span class="hero-eyebrow">FIRST AUTHOR, APSIPA ASC 2025 &amp; IEEE XPLORE (DOC 11249263)</span>
           <h2 class="hero-headline stage-hero-headline">Uncertainty &amp; Explainable AI for Battery Health</h2>
           <p class="hero-subhead">
-            Deep learning framework that predicts battery health alongside a guaranteed confidence range (95.2% accuracy) and explains which sensor signals drove every forecast.
+            First-author IEEE Xplore paper (APSIPA ASC 2025). Deep learning framework that predicts battery health inside a calibrated 95.2% confidence range and explains which sensor signals drove each forecast.
           </p>
           <div class="cta-pill-group">
             <a
@@ -1850,10 +1827,9 @@
     <section id="projects" class="section container" data-section-target="projects">
       <div class="section-header reveal-on-scroll">
         <div>
-          <span class="section-eyebrow">ALL REPOSITORIES</span>
-          <h2 class="section-title">Explore the line-up. <span class="apple-tone-muted">Built end to end.</span></h2>
+          <h2 class="section-title">All projects</h2>
           <p class="section-subtitle">
-            Filter by engineering domain or expand any project tile to inspect its technical architecture.
+            Filter by domain or open any card for full architecture details.
           </p>
         </div>
 
@@ -1908,9 +1884,8 @@
     <section id="publications" class="section container" data-section-target="publications">
       <div class="section-header reveal-on-scroll">
         <div>
-          <span class="section-eyebrow">PUBLICATIONS</span>
-          <h2 class="section-title">Peer-reviewed research. <span class="apple-tone-muted">Published in IEEE Xplore.</span></h2>
-          <p class="section-subtitle">Published in IEEE Xplore, with one-click BibTeX citations.</p>
+          <h2 class="section-title">Research</h2>
+          <p class="section-subtitle">Peer-reviewed papers in IEEE Xplore, with one-click BibTeX.</p>
         </div>
       </div>
 
@@ -2097,61 +2072,58 @@
     <section id="stack" class="section container" data-section-target="stack">
       <div class="section-header reveal-on-scroll">
         <div>
-          <span class="section-eyebrow">TECHNICAL TOOLKIT</span>
-          <h2 class="section-title">Core technologies. <span class="apple-tone-muted">Click any chip to filter repositories.</span></h2>
-          <p class="section-subtitle">Select any technology below to filter and highlight matching repositories in All Projects.</p>
+          <h2 class="section-title">Technical toolkit</h2>
+          <p class="section-subtitle">Core languages, cloud platforms, and AI frameworks.</p>
         </div>
       </div>
 
-      <div class="skills-grid">
-        <div class="skill-group reveal-on-scroll" id="skill-agentic">
-          <div class="skill-group-header">
-            <h3 class="skill-group-title">Agentic AI &amp; Machine Learning</h3>
-          </div>
-          <div class="skill-chips">
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Python|Agent">LLM &amp; LangGraph Agents</button>
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Workspace APIs|Connect-RPC|Live Logs">MCP Tooling</button>
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="36 Quality Checks|200k">Evaluation Harnesses</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="PyTorch">PyTorch &amp; TensorFlow</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Confidence|Calibration|McMaster">Conformal Prediction</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="SHAP">SHAP &amp; LIME</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="DeepLabV3|YOLOv3">DeepLabV3 &amp; YOLOv3</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="BLIP|Whisper">BLIP &amp; OpenAI Whisper</button>
-            <button type="button" class="skill-chip" data-skill-cat="ml" data-skill-query="Deep Learning|PyTorch|YOLOv3">scikit-learn &amp; NumPy</button>
-          </div>
+      <div class="tech-quick-filters reveal-on-scroll" aria-label="Quick filter projects by core technology">
+        <span class="tech-filter-label">Filter projects</span>
+        <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Python">Python</button>
+        <button type="button" class="skill-chip" data-skill-jump="#about-grab">Go</button>
+        <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="TypeScript|JavaScript">TypeScript</button>
+        <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="PyTorch">PyTorch</button>
+        <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Workspace|Agent|Cloud">Google Cloud</button>
+        <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Terraform">Terraform</button>
+        <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Docker|Kubernetes">Docker</button>
+        <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Pyodide|WASM">WebAssembly</button>
+      </div>
+
+      <div class="tech-specs-grid reveal-on-scroll">
+        <div class="tech-spec-col" id="skill-agentic">
+          <h3 class="tech-spec-heading">Agentic AI &amp; Machine Learning</h3>
+          <ul class="tech-spec-list">
+            <li>LLM &amp; LangGraph Agents</li>
+            <li>MCP Tooling &amp; Evaluation Harnesses</li>
+            <li>PyTorch, TensorFlow &amp; scikit-learn</li>
+            <li>Conformal Prediction, SHAP &amp; LIME</li>
+            <li>DeepLabV3, YOLOv3, BLIP &amp; Whisper</li>
+            <li>NumPy &amp; Calibration Diagnostics</li>
+          </ul>
         </div>
 
-        <div class="skill-group reveal-on-scroll" id="skill-fullstack">
-          <div class="skill-group-header">
-            <h3 class="skill-group-title">Backend &amp; Full-Stack Systems</h3>
-          </div>
-          <div class="skill-chips">
-            <button type="button" class="skill-chip" data-skill-jump="#about-grab">Golang</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Python">Python</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="TypeScript|JavaScript">TypeScript &amp; JavaScript</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Kotlin">Java &amp; Kotlin</button>
-            <button type="button" class="skill-chip" data-skill-jump="#about-beyond">C &amp; C++</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="React|Next.js">React &amp; Next.js</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Svelte">Svelte &amp; Angular</button>
-            <button type="button" class="skill-chip" data-skill-cat="agentic" data-skill-query="Connect-RPC">Connect-RPC</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="PostgreSQL|SQLite|SQL">PostgreSQL, MySQL &amp; MongoDB</button>
-          </div>
+        <div class="tech-spec-col" id="skill-fullstack">
+          <h3 class="tech-spec-heading">Backend &amp; Full-Stack Systems</h3>
+          <ul class="tech-spec-list">
+            <li>Go, Python, TypeScript &amp; JavaScript</li>
+            <li>Java, Kotlin, C &amp; C++</li>
+            <li>React, Next.js, Svelte &amp; Angular</li>
+            <li>Connect-RPC &amp; WebSockets</li>
+            <li>Pyodide WebAssembly &amp; Offline PWAs</li>
+            <li>PostgreSQL, SQLite, MySQL &amp; MongoDB</li>
+          </ul>
         </div>
 
-        <div class="skill-group reveal-on-scroll" id="skill-cloud">
-          <div class="skill-group-header">
-            <h3 class="skill-group-title">Cloud, Security &amp; DevOps</h3>
-          </div>
-          <div class="skill-chips">
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Workspace|Agent|Cloud">Google Cloud (Cloud Run, Gemini platform, Pub/Sub)</button>
-            <button type="button" class="skill-chip" data-skill-jump="#about-google">Cloud Armor &amp; Private Service Connect</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Terraform">Terraform IaC</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Docker|Kubernetes">Docker &amp; Kubernetes</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Cloudflare">Cloudflare Workers</button>
-            <button type="button" class="skill-chip" data-skill-cat="fullstack" data-skill-query="Supabase|AWS">AWS &amp; Supabase</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="Live Logs|WebSockets|Telemetry">Prometheus &amp; Grafana</button>
-            <button type="button" class="skill-chip" data-skill-cat="all" data-skill-query="GitHub Actions">GitHub Actions CI/CD</button>
-          </div>
+        <div class="tech-spec-col" id="skill-cloud">
+          <h3 class="tech-spec-heading">Cloud, Security &amp; DevOps</h3>
+          <ul class="tech-spec-list">
+            <li>Google Cloud (Cloud Run, Gemini platform, Pub/Sub)</li>
+            <li>Cloud Armor &amp; Private Service Connect</li>
+            <li>Terraform Infrastructure as Code</li>
+            <li>Docker &amp; Kubernetes</li>
+            <li>Cloudflare Workers, AWS &amp; Supabase</li>
+            <li>Prometheus, Grafana &amp; GitHub Actions</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -2202,7 +2174,7 @@
     <div class="stage-dock-row">
     <div class="stage-dock-pill">
       <button type="button" class="stage-step-btn" id="stage-dock-prev-btn" aria-label="Scroll to previous section" title="Previous section (↑)">&#8593;</button>
-      <span class="stage-dock-caption" id="stage-dock-caption">01 / 04 PROFILE</span>
+      <span class="stage-dock-caption" id="stage-dock-caption">Profile</span>
       <div class="stage-dock-dots" role="tablist" aria-label="Jump to stage">
         <button type="button" role="tab" aria-selected="true" class="stage-dock-dot active" data-dock-idx="0" aria-label="Stage 1: Engineering Profile">
           <span class="stage-dot-fill"></span>
@@ -2402,12 +2374,12 @@
           controls
           playsinline
           preload="none"
-          poster="video/portfolio-film-poster.jpg?v=20261212d"
+          poster="video/portfolio-film-poster.jpg?v=20261212e"
         >
-          <source src="video/portfolio-film.mp4?v=20261212d" type="video/mp4" />
+          <source src="video/portfolio-film.mp4?v=20261212e" type="video/mp4" />
           <track
             kind="captions"
-            src="video/portfolio-film.vtt?v=20261212d"
+            src="video/portfolio-film.vtt?v=20261212e"
             srclang="en"
             label="English"
           />
@@ -2486,6 +2458,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261212d"></script>
+  <script src="app.js?v=20261212e"></script>
 </body>
 </html>
