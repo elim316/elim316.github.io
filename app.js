@@ -1141,18 +1141,32 @@
     const grid = document.getElementById("projects-grid");
     if (!grid) return;
 
-    const filtered =
+    const rawFiltered =
       activeFilter === "all"
         ? PROJECTS
         : PROJECTS.filter((p) => p.category === activeFilter);
+    /* Pick 1 lead card when total is odd (1 + 14 = 7 even rows), or 2 when even (zero orphan cards) */
+    const LEAD_IDS = new Set(
+      rawFiltered.length % 2 === 1
+        ? ["agent-tracer"]
+        : ["agent-tracer", "algo-studio"]
+    );
+    const filtered =
+      activeFilter === "all"
+        ? [
+            ...rawFiltered.filter((p) => LEAD_IDS.has(p.id)),
+            ...rawFiltered.filter((p) => !LEAD_IDS.has(p.id)),
+          ]
+        : rawFiltered;
 
     grid.innerHTML = filtered
       .map(
         (p, idx) => {
           const safeSlug = sanitizeDomSlug(p.id);
+          const isLead = activeFilter === "all" && LEAD_IDS.has(p.id);
           return `
       <article
-        class="project-card${animateFilter ? " is-filter-entering" : ""}"
+        class="project-card${isLead ? " is-lead-card" : ""}${animateFilter ? " is-filter-entering" : ""}"
         id="project-${safeSlug}"
         style="--card-delay: ${Math.min(idx * 30, 240)}ms"
       >
@@ -3072,12 +3086,13 @@
     document
       .querySelectorAll("#tracer-embedded-iframe, #prep-embedded-iframe, #uq-embedded-iframe")
       .forEach((frame) => {
+        const frameTheme = frame.id === "uq-embedded-iframe" ? "dark" : clean;
         try {
           if (frame.contentDocument && frame.contentDocument.documentElement) {
-            frame.contentDocument.documentElement.setAttribute("data-theme", clean);
+            frame.contentDocument.documentElement.setAttribute("data-theme", frameTheme);
           }
           if (frame.contentWindow) {
-            frame.contentWindow.postMessage({ type: "setTheme", theme: clean }, targetOrigin);
+            frame.contentWindow.postMessage({ type: "setTheme", theme: frameTheme }, targetOrigin);
           }
         } catch (_) {}
       });
@@ -4267,7 +4282,7 @@
     const stageConfigs = [
       {
         id: "about",
-        label: "01 / 04  PROFILE",
+        label: "Profile",
         projectId: "agent-tracer",
         audioSrc: "audio/stage-profile-google.mp3?v=20261011-50",
         durationSec: 29.08,
@@ -4287,7 +4302,7 @@
       */
       {
         id: "showcase-agent-tracer",
-        label: "02 / 04  TRACER",
+        label: "Tracer",
         projectId: "agent-tracer",
         audioSrc: "audio/stage-tracer.mp3?v=20261023-62",
         durationSec: 22.8,
@@ -4296,7 +4311,7 @@
       },
       {
         id: "showcase-meeting-prep",
-        label: "03 / 04  DOSSIER",
+        label: "Dossier",
         projectId: "meeting-prep-agent",
         audioSrc: "audio/stage-dossier.mp3?v=20261023-62",
         durationSec: 23.32,
@@ -4305,7 +4320,7 @@
       },
       {
         id: "showcase-uq-xai",
-        label: "04 / 04  RESEARCH",
+        label: "Research",
         projectId: "uq-xai-battery",
         audioSrc: "audio/stage-research.mp3?v=20261023-62",
         durationSec: 30.52,
@@ -4741,23 +4756,20 @@
       }
       const vh = window.innerHeight || 800;
       const projectsSection = document.getElementById("projects");
-      const closingEl = document.getElementById("closing-cta");
-      const footerEl = document.querySelector(".site-footer");
       let isBelowStages = false;
       if (projectsSection) {
         const projRect = projectsSection.getBoundingClientRect();
         isBelowStages = projRect.top < vh * 0.45;
         dock.classList.toggle("is-compact", isBelowStages);
       }
-      const heroReelEl = document.getElementById("hero-reel-stage");
-      const heroReelRect = heroReelEl ? heroReelEl.getBoundingClientRect() : null;
-      const heroReelVisible = Boolean(heroReelRect && heroReelRect.bottom > vh * 0.62);
-      const closingRect = closingEl ? closingEl.getBoundingClientRect() : null;
-      const closingVisible = Boolean(
-        closingRect && closingRect.top < vh - 80 && closingRect.bottom > 80
-      );
-      const footerHidden = footerEl ? footerEl.getBoundingClientRect().top < vh - 20 : false;
-      const shouldHide = Boolean(heroReelVisible || closingVisible || footerHidden) && !isNarrating && !hasActiveTrack;
+      /* Keep floating stage dock visible strictly inside active interactive hardware stages */
+      const inActiveStage = stageConfigs.some((cfg) => {
+        const el = document.getElementById(cfg.id);
+        if (!el) return false;
+        const r = el.getBoundingClientRect();
+        return r.top < vh * 0.62 && r.bottom > vh * 0.36;
+      });
+      const shouldHide = !inActiveStage && !isNarrating && !hasActiveTrack;
       dock.classList.toggle("is-hidden", shouldHide);
 
       if (isAutoScrolling || isAudioAutoAdvancing) {
@@ -6351,9 +6363,9 @@
         durationLabel: "1:23",
         durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261212d",
-        poster: "video/portfolio-film-poster.jpg?v=20261212d",
-        vtt: "video/portfolio-film.vtt?v=20261212d",
+        src: "video/portfolio-film.mp4?v=20261212e",
+        poster: "video/portfolio-film-poster.jpg?v=20261212e",
+        vtt: "video/portfolio-film.vtt?v=20261212e",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
