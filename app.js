@@ -3436,7 +3436,13 @@
         title: "Watch Portfolio Launch Film",
         sub: "Play the 1:51 launch film with chapter jumps, speed controls, and live sandbox links",
         badge: "1:51",
-        action: () => openFilmModal(),
+        action: () => openFilmModal("portfolio"),
+      },
+      {
+        title: "Watch Agent Tracer Launch Film",
+        sub: "Play the 1:11 Antigravity Agent Tracer walkthrough with chapter jumps and telemetry demo",
+        badge: "1:11",
+        action: () => openFilmModal("agent-tracer"),
       },
       {
         title: "Take a Closer Look: Architecture Inspector",
@@ -6321,98 +6327,197 @@
   let openFilmModal = () => {};
 
   function initFilmModal() {
-    const triggerBtn = document.getElementById("hero-watch-film-btn");
+    const heroTriggerBtn = document.getElementById("hero-watch-film-btn");
+    const tracerTriggerBtn = document.getElementById("tracer-watch-film-btn");
     const backdrop = document.getElementById("film-modal-backdrop");
     const sheetEl = document.getElementById("film-modal-sheet");
     const closeBtn = document.getElementById("film-modal-close-btn");
     const speedBtn = document.getElementById("film-speed-btn");
+    const kickerEl = document.getElementById("film-modal-kicker");
+    const durationEl = document.getElementById("film-modal-duration");
+    const titleEl = document.getElementById("film-modal-title");
     const videoEl = document.getElementById("portfolio-film-video");
     const chapterBar = document.getElementById("film-chapter-bar");
     const liveCta = document.getElementById("film-live-cta");
     if (!backdrop || !videoEl) return;
 
-    const FILM_CHAPTERS = [
-      {
-        id: "profile",
-        start: 0,
-        ctaLabel: "Explore Profile",
-        ctaArrow: "\u2193",
-        ctaHref: "#about",
-        external: false,
+    const FILMS = {
+      portfolio: {
+        id: "portfolio",
+        kicker: "PORTFOLIO LAUNCH FILM",
+        durationLabel: "1:51",
+        durationSec: 111.3,
+        title: "Elias Lim, Cloud and AI Engineer",
+        src: "video/portfolio-film.mp4?v=20261207j",
+        poster: "video/portfolio-film-poster.jpg?v=20261207j",
+        vtt: "video/portfolio-film.vtt?v=20261207j",
+        resumeKey: "elias_portfolio_film_resume_s",
+        chapters: [
+          {
+            id: "profile",
+            label: "Profile",
+            start: 0,
+            ctaLabel: "Explore Profile",
+            ctaArrow: "\u2193",
+            ctaHref: "#about",
+            external: false,
+          },
+          {
+            id: "tracer",
+            label: "Agent Tracer",
+            start: 18.25,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "algo",
+            label: "Algo Studio",
+            start: 37.87,
+            ctaLabel: "Launch Algo Studio",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+          {
+            id: "dossier",
+            label: "Meeting Prep",
+            start: 57.53,
+            ctaLabel: "Try Meeting Prep Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/meeting-prep/index.html",
+            external: true,
+          },
+          {
+            id: "research",
+            label: "Research",
+            start: 73.64,
+            ctaLabel: "Open Battery UQ Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+          {
+            id: "projects",
+            label: "Projects",
+            start: 92.25,
+            ctaLabel: "Explore All 15 Projects",
+            ctaArrow: "\u2193",
+            ctaHref: "#projects",
+            external: false,
+          },
+        ],
       },
-      {
-        id: "tracer",
-        start: 18.25,
-        ctaLabel: "Try Agent Tracer Sandbox",
-        ctaArrow: "\u2197",
-        ctaHref: "sandbox/agent-tracer/index.html",
-        external: true,
+      "agent-tracer": {
+        id: "agent-tracer",
+        kicker: "AGENT TRACER LAUNCH FILM",
+        durationLabel: "1:11",
+        durationSec: 71.2,
+        title: "Antigravity Agent Tracer",
+        src: "video/agent-tracer-film.mp4?v=20261212a",
+        poster: "video/agent-tracer-film-poster.jpg?v=20261212a",
+        vtt: "video/agent-tracer-film.vtt?v=20261212a",
+        resumeKey: "elias_tracer_film_resume_s",
+        chapters: [
+          {
+            id: "overview",
+            label: "Overview",
+            start: 0,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "timeline",
+            label: "Timeline",
+            start: 4.85,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "architecture",
+            label: "Architecture",
+            start: 17.83,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "orbit",
+            label: "Orbit",
+            start: 27.89,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "references",
+            label: "References",
+            start: 33.67,
+            ctaLabel: "Try Agent Tracer Sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/agent-tracer/index.html",
+            external: true,
+          },
+          {
+            id: "telemetry",
+            label: "Telemetry",
+            start: 44.18,
+            ctaLabel: "View Agent Tracer Repo",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
+            external: true,
+          },
+          {
+            id: "metrics",
+            label: "Metrics",
+            start: 53.18,
+            ctaLabel: "View Agent Tracer Repo",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
+            external: true,
+          },
+        ],
       },
-      {
-        id: "algo",
-        start: 37.87,
-        ctaLabel: "Launch Algo Studio",
-        ctaArrow: "\u2197",
-        ctaHref: "https://elim316.github.io/algo-studio/",
-        external: true,
-      },
-      {
-        id: "dossier",
-        start: 57.53,
-        ctaLabel: "Try Meeting Prep Sandbox",
-        ctaArrow: "\u2197",
-        ctaHref: "sandbox/meeting-prep/index.html",
-        external: true,
-      },
-      {
-        id: "research",
-        start: 73.64,
-        ctaLabel: "Open Battery UQ Sandbox",
-        ctaArrow: "\u2197",
-        ctaHref: "sandbox/uq-battery/index.html",
-        external: true,
-      },
-      {
-        id: "projects",
-        start: 92.25,
-        ctaLabel: "Explore All 15 Projects",
-        ctaArrow: "\u2193",
-        ctaHref: "#projects",
-        external: false,
-      },
-    ];
+    };
 
     const SPEED_STEPS = [1, 1.25, 1.5];
-    const RESUME_KEY = "elias_portfolio_film_resume_s";
-    const chapterBtns = chapterBar
-      ? Array.from(chapterBar.querySelectorAll(".film-chapter-btn"))
-      : [];
     const liveCtaLabelEl = liveCta ? liveCta.querySelector(".film-live-cta-label") : null;
     const liveCtaArrowEl = liveCta ? liveCta.querySelector(".film-live-cta-arrow") : null;
 
+    let activeFilm = FILMS.portfolio;
+    let loadedFilmId = "portfolio";
+    let chapterBtns = [];
     let lastTriggerEl = null;
-    let activeChapterId = FILM_CHAPTERS[0].id;
+    let activeChapterId = activeFilm.chapters[0].id;
     let speedIndex = 0;
-    let savedResumeTime = 0;
     let pendingSeekTarget = null;
 
-    try {
-      const stored = parseFloat(window.sessionStorage.getItem(RESUME_KEY) || "0");
-      if (Number.isFinite(stored) && stored > 1.5 && stored < 108) {
-        savedResumeTime = stored;
+    function readResumeTime(film) {
+      try {
+        const stored = parseFloat(window.sessionStorage.getItem(film.resumeKey) || "0");
+        if (Number.isFinite(stored) && stored > 1.5 && stored < film.durationSec - 3) {
+          return stored;
+        }
+      } catch {
+        /* sessionStorage unavailable */
       }
-    } catch {
-      /* sessionStorage unavailable */
+      return 0;
     }
 
-    function persistResumeTime(seconds) {
+    function persistResumeTime(seconds, film = activeFilm) {
       const clean = Number.isFinite(seconds) && seconds > 1.5 ? seconds : 0;
-      savedResumeTime = clean;
       try {
         if (clean > 0) {
-          window.sessionStorage.setItem(RESUME_KEY, clean.toFixed(2));
+          window.sessionStorage.setItem(film.resumeKey, clean.toFixed(2));
         } else {
-          window.sessionStorage.removeItem(RESUME_KEY);
+          window.sessionStorage.removeItem(film.resumeKey);
         }
       } catch {
         /* sessionStorage unavailable */
@@ -6421,13 +6526,32 @@
 
     function getChapterForTime(timeSec) {
       const t = Number.isFinite(timeSec) ? timeSec : 0;
-      let match = FILM_CHAPTERS[0];
-      for (let i = 0; i < FILM_CHAPTERS.length; i += 1) {
-        if (t + 0.15 >= FILM_CHAPTERS[i].start) {
-          match = FILM_CHAPTERS[i];
+      const list = activeFilm.chapters;
+      let match = list[0];
+      for (let i = 0; i < list.length; i += 1) {
+        if (t + 0.15 >= list[i].start) {
+          match = list[i];
         }
       }
       return match;
+    }
+
+    function renderChapterButtons(film) {
+      if (!chapterBar) return;
+      chapterBar.textContent = "";
+      chapterBtns = film.chapters.map((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "tab");
+        btn.className = idx === 0 ? "film-chapter-btn is-active" : "film-chapter-btn";
+        btn.dataset.chapterId = ch.id;
+        btn.dataset.chapterTime = String(ch.start);
+        btn.setAttribute("aria-selected", idx === 0 ? "true" : "false");
+        btn.textContent = ch.label;
+        btn.addEventListener("click", () => seekToChapter(ch));
+        chapterBar.appendChild(btn);
+        return btn;
+      });
     }
 
     function applyChapterState(chapter) {
@@ -6489,6 +6613,31 @@
       }
     }
 
+    function loadFilmIntoPlayer(film) {
+      activeFilm = film;
+      if (kickerEl) kickerEl.textContent = film.kicker;
+      if (durationEl) durationEl.textContent = film.durationLabel;
+      if (titleEl) titleEl.textContent = film.title;
+      renderChapterButtons(film);
+
+      if (loadedFilmId !== film.id) {
+        videoEl.pause();
+        videoEl.setAttribute("poster", film.poster);
+        const sourceEl = videoEl.querySelector("source");
+        if (sourceEl) {
+          sourceEl.setAttribute("src", film.src);
+        } else {
+          videoEl.setAttribute("src", film.src);
+        }
+        const trackEl = videoEl.querySelector("track");
+        if (trackEl) {
+          trackEl.setAttribute("src", film.vtt);
+        }
+        loadedFilmId = film.id;
+        videoEl.load();
+      }
+    }
+
     function seekToChapter(chapter) {
       if (!chapter) return;
       pendingSeekTarget = {
@@ -6515,16 +6664,22 @@
       }
     }
 
-    function open(originEl = null) {
+    function open(filmId = "portfolio", originEl = null) {
+      const film = Object.prototype.hasOwnProperty.call(FILMS, filmId) ? FILMS[filmId] : FILMS.portfolio;
       if (typeof stopSharedNarrationFn === "function") {
         stopSharedNarrationFn();
       }
-      lastTriggerEl = originEl || document.activeElement || triggerBtn;
+      pendingSeekTarget = null;
+      const defaultTrigger = film.id === "agent-tracer" ? (tracerTriggerBtn || heroTriggerBtn) : heroTriggerBtn;
+      lastTriggerEl = originEl || document.activeElement || defaultTrigger;
+      const switchingFilm = loadedFilmId !== film.id;
+      loadFilmIntoPlayer(film);
+
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
 
-      const targetTime = savedResumeTime > 1.5 ? savedResumeTime : 0;
+      const targetTime = readResumeTime(film);
       applyChapterState(getChapterForTime(targetTime));
       applyPlaybackRate(SPEED_STEPS[speedIndex]);
 
@@ -6542,6 +6697,8 @@
           if (Math.abs(videoEl.currentTime - maxSeek) > 0.4) {
             videoEl.currentTime = maxSeek;
           }
+        } else if (switchingFilm && videoEl.currentTime > 0.4) {
+          videoEl.currentTime = 0;
         }
         videoEl.playbackRate = SPEED_STEPS[speedIndex];
         const playPromise = videoEl.play();
@@ -6550,7 +6707,7 @@
         }
       };
 
-      if (targetTime > 1.5 && videoEl.readyState < 1) {
+      if ((switchingFilm || targetTime > 1.5) && videoEl.readyState < 1) {
         videoEl.addEventListener("loadedmetadata", startPlayback, { once: true });
         videoEl.load();
       } else {
@@ -6576,10 +6733,13 @@
       }
     }
 
-    openFilmModal = () => open(triggerBtn);
+    openFilmModal = (filmId = "portfolio", originEl = null) => open(filmId, originEl);
 
-    if (triggerBtn) {
-      triggerBtn.addEventListener("click", () => open(triggerBtn));
+    if (heroTriggerBtn) {
+      heroTriggerBtn.addEventListener("click", () => open("portfolio", heroTriggerBtn));
+    }
+    if (tracerTriggerBtn) {
+      tracerTriggerBtn.addEventListener("click", () => open("agent-tracer", tracerTriggerBtn));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", close);
@@ -6591,16 +6751,9 @@
       });
     }
 
-    chapterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const chapter = FILM_CHAPTERS.find((item) => item.id === btn.dataset.chapterId);
-        seekToChapter(chapter);
-      });
-    });
-
     if (liveCta) {
       liveCta.addEventListener("click", (e) => {
-        const chapter = FILM_CHAPTERS.find((item) => item.id === activeChapterId) || FILM_CHAPTERS[0];
+        const chapter = activeFilm.chapters.find((item) => item.id === activeChapterId) || activeFilm.chapters[0];
         if (!chapter.external) {
           e.preventDefault();
           close();
@@ -6622,7 +6775,7 @@
     videoEl.addEventListener("seeked", syncChapterFromVideo);
     videoEl.addEventListener("ended", () => {
       persistResumeTime(0);
-      applyChapterState(FILM_CHAPTERS[FILM_CHAPTERS.length - 1]);
+      applyChapterState(activeFilm.chapters[activeFilm.chapters.length - 1]);
     });
 
     backdrop.addEventListener("click", (e) => {
@@ -6663,7 +6816,7 @@
         if (activeEl === videoEl) return;
         e.preventDefault();
         const delta = e.key === "ArrowRight" ? 5 : -5;
-        const maxDur = Number.isFinite(videoEl.duration) ? videoEl.duration : 111.3;
+        const maxDur = Number.isFinite(videoEl.duration) ? videoEl.duration : activeFilm.durationSec;
         const nextTime = Math.max(0, Math.min(maxDur, (videoEl.currentTime || 0) + delta));
         videoEl.currentTime = nextTime;
         syncChapterFromVideo();
@@ -6692,7 +6845,8 @@
       }
     });
 
-    applyChapterState(FILM_CHAPTERS[0]);
+    renderChapterButtons(FILMS.portfolio);
+    applyChapterState(FILMS.portfolio.chapters[0]);
     applyPlaybackRate(SPEED_STEPS[0]);
   }
 
