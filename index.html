@@ -67,14 +67,15 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207e" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261212a" />
+  <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261212b" />
+  <link rel="stylesheet" href="styles.css?v=20261212b" />
 </head>
 <body>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
   <!-- Frosted Global Navigation Bar -->
   <header class="global-nav" id="site-header">
     <div class="nav-content">
-      <a href="#about" class="nav-brand" id="nav-brand" aria-label="Elias Lim Home">
+      <a href="#top" class="nav-brand" id="nav-brand" aria-label="Elias Lim Home">
         <span class="nav-monogram">EL</span>
         <span class="nav-brand-text">Elias Lim</span>
       </a>
@@ -146,11 +147,28 @@
 
   <main id="top">
     <!-- ======================================================================
-         1. Initial Landing Hero Stage (#about - PROFILE First)
-            (Light Mode, Scroll-Animated Career & Education Browser Window)
+         0. Full-Bleed Apple Hero Background Video Stage
+            (Silent 12s Seamless Product Showcase Loop + Corner Pause Control)
          ====================================================================== -->
-    <section class="hero-stage" id="about" data-section-target="top">
-      <div class="hero-copy">
+    <section class="hero-reel-stage" id="hero-reel-stage" data-section-target="top">
+      <div class="hero-reel-media" aria-hidden="true">
+        <video
+          id="hero-ambient-video"
+          class="hero-ambient-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="video/hero-ambient-poster.jpg?v=20261212b"
+          aria-hidden="true"
+        >
+          <source src="video/hero-ambient.mp4?v=20261212b" type="video/mp4" />
+        </video>
+        <div class="hero-reel-scrim"></div>
+      </div>
+
+      <div class="hero-copy hero-reel-copy">
         <span class="hero-eyebrow reveal-hero" style="--d: 20ms">
           CLOUD &amp; AI ENGINEER AT GOOGLE SINGAPORE
         </span>
@@ -210,6 +228,29 @@
         </div>
       </div>
 
+      <button
+        type="button"
+        class="hero-reel-toggle-btn"
+        id="hero-reel-toggle-btn"
+        aria-label="Pause background showcase video"
+        aria-pressed="false"
+        title="Pause or play background showcase video"
+      >
+        <svg class="reel-icon-pause" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <rect x="3.2" y="2.5" width="3.2" height="11" rx="1"></rect>
+          <rect x="9.6" y="2.5" width="3.2" height="11" rx="1"></rect>
+        </svg>
+        <svg class="reel-icon-play" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ======================================================================
+         1. Interactive Career & Education Profile Stage (#about)
+            (Light Mode, Scroll-Animated Career & Education Browser Window)
+         ====================================================================== -->
+    <section class="hero-stage profile-stage" id="about" data-section-target="top">
       <!-- Sculpted Metallic Backdrop Typography + Unified macOS Browser Window Stage -->
       <div class="hero-visual-stage reveal-hero" style="--d: 280ms">
         <div class="metallic-wordmark" id="hero-wordmark" aria-hidden="true">
@@ -2444,6 +2485,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261212a"></script>
+  <script src="app.js?v=20261212b"></script>
 </body>
 </html>
