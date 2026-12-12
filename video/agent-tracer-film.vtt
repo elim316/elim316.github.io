@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.140 --> 00:00:02.267
+Stop grepping massive agent logs.
+
+2
+00:00:02.307 --> 00:00:04.774
+Meet Agent Tracer for Antigravity.
+
+3
+00:00:05.190 --> 00:00:08.804
+Let's start on the live timeline and expand parallel subagents.
+
+4
+00:00:08.885 --> 00:00:12.859
+Users can click on any edit to inspect the exact code diff.
+
+5
+00:00:14.450 --> 00:00:17.002
+Or jump straight to failing steps in one click.
+
+6
+00:00:17.840 --> 00:00:22.746
+Alternatively, users can switch to Architecture to inspect capability clusters,
+
+7
+00:00:22.786 --> 00:00:27.472
+replay each turn step by step, and track latency waterfalls live.
+
+8
+00:00:27.916 --> 00:00:31.973
+Opening Simplified view shows a clean orbital map anyone can follow.
+
+9
+00:00:33.723 --> 00:00:39.075
+Moving on to the References tab, every cited file, search, and document is verified against real tool outputs,
+
+10
+00:00:39.115 --> 00:00:43.828
+flagging unverified claims and linking straight back to the source.
+
+11
+00:00:44.463 --> 00:00:49.465
+In Session Overview, track live model telemetry, prompt cache reuse, and session cost,
+
+12
+00:00:49.505 --> 00:00:52.715
+or click Slow Calls to rank every bottleneck.
+
+13
+00:00:53.383 --> 00:00:57.210
+Delta streaming runs 3,290x faster,
+
+14
+00:00:57.250 --> 00:01:00.923
+cutting triage to under 10 seconds with live context tracking.
+
+15
+00:01:00.963 --> 00:01:04.735
+Clone it from GitHub, or try the live browser sandbox today.
