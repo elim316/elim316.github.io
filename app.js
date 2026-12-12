@@ -3434,8 +3434,8 @@
       },
       {
         title: "Watch Portfolio Launch Film",
-        sub: "Play the 1:51 launch film with chapter jumps, speed controls, and live sandbox links",
-        badge: "1:51",
+        sub: "Play the 1:23 3D Apple-style launch film with chapter jumps, speed controls, and live sandbox links",
+        badge: "1:23",
         action: () => openFilmModal("portfolio"),
       },
       {
@@ -6348,12 +6348,12 @@
       portfolio: {
         id: "portfolio",
         kicker: "PORTFOLIO LAUNCH FILM",
-        durationLabel: "1:51",
-        durationSec: 111.3,
+        durationLabel: "1:23",
+        durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261207j",
-        poster: "video/portfolio-film-poster.jpg?v=20261207j",
-        vtt: "video/portfolio-film.vtt?v=20261207j",
+        src: "video/portfolio-film.mp4?v=20261212c",
+        poster: "video/portfolio-film-poster.jpg?v=20261212c",
+        vtt: "video/portfolio-film.vtt?v=20261212c",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
@@ -6368,7 +6368,7 @@
           {
             id: "tracer",
             label: "Agent Tracer",
-            start: 18.25,
+            start: 11.37,
             ctaLabel: "Try Agent Tracer Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/agent-tracer/index.html",
@@ -6377,7 +6377,7 @@
           {
             id: "algo",
             label: "Algo Studio",
-            start: 37.87,
+            start: 25.24,
             ctaLabel: "Launch Algo Studio",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
@@ -6386,7 +6386,7 @@
           {
             id: "dossier",
             label: "Meeting Prep",
-            start: 57.53,
+            start: 40.43,
             ctaLabel: "Try Meeting Prep Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/meeting-prep/index.html",
@@ -6395,7 +6395,7 @@
           {
             id: "research",
             label: "Research",
-            start: 73.64,
+            start: 53.72,
             ctaLabel: "Open Battery UQ Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
@@ -6404,7 +6404,7 @@
           {
             id: "projects",
             label: "Projects",
-            start: 92.25,
+            start: 69.14,
             ctaLabel: "Explore All 15 Projects",
             ctaArrow: "\u2193",
             ctaHref: "#projects",
