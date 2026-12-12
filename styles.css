@@ -6795,7 +6795,8 @@ html[data-style="studio"] .timeline-item.is-lit {
     opacity 180ms var(--ease-smooth);
 }
 
-#hero-watch-film-btn:hover .film-btn-duration {
+#hero-watch-film-btn:hover .film-btn-duration,
+#tracer-watch-film-btn:hover .film-btn-duration {
   color: currentColor;
   opacity: 0.85;
 }
