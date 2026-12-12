@@ -4749,12 +4749,15 @@
         isBelowStages = projRect.top < vh * 0.45;
         dock.classList.toggle("is-compact", isBelowStages);
       }
+      const heroReelEl = document.getElementById("hero-reel-stage");
+      const heroReelRect = heroReelEl ? heroReelEl.getBoundingClientRect() : null;
+      const heroReelVisible = Boolean(heroReelRect && heroReelRect.bottom > vh * 0.62);
       const closingRect = closingEl ? closingEl.getBoundingClientRect() : null;
       const closingVisible = Boolean(
         closingRect && closingRect.top < vh - 80 && closingRect.bottom > 80
       );
       const footerHidden = footerEl ? footerEl.getBoundingClientRect().top < vh - 20 : false;
-      const shouldHide = Boolean(closingVisible || footerHidden) && !isNarrating && !hasActiveTrack;
+      const shouldHide = Boolean(heroReelVisible || closingVisible || footerHidden) && !isNarrating && !hasActiveTrack;
       dock.classList.toggle("is-hidden", shouldHide);
 
       if (isAutoScrolling || isAudioAutoAdvancing) {
@@ -6669,6 +6672,9 @@
       if (typeof stopSharedNarrationFn === "function") {
         stopSharedNarrationFn();
       }
+      if (typeof pauseHeroAmbientReel === "function") {
+        pauseHeroAmbientReel();
+      }
       pendingSeekTarget = null;
       const defaultTrigger = film.id === "agent-tracer" ? (tracerTriggerBtn || heroTriggerBtn) : heroTriggerBtn;
       lastTriggerEl = originEl || document.activeElement || defaultTrigger;
@@ -6730,6 +6736,9 @@
       document.body.style.overflow = "";
       if (lastTriggerEl && typeof lastTriggerEl.focus === "function" && lastTriggerEl.isConnected) {
         lastTriggerEl.focus();
+      }
+      if (typeof syncHeroAmbientReel === "function") {
+        syncHeroAmbientReel();
       }
     }
 
@@ -6850,8 +6859,93 @@
     applyPlaybackRate(SPEED_STEPS[0]);
   }
 
+  let pauseHeroAmbientReel = () => {};
+  let syncHeroAmbientReel = () => {};
+
+  function initHeroAmbientVideo() {
+    const stageEl = document.getElementById("hero-reel-stage");
+    const videoEl = document.getElementById("hero-ambient-video");
+    const toggleBtn = document.getElementById("hero-reel-toggle-btn");
+    if (!stageEl || !videoEl) return;
+
+    const reducedMotionQuery =
+      typeof window.matchMedia === "function"
+        ? window.matchMedia("(prefers-reduced-motion: reduce)")
+        : null;
+
+    let userPaused = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+    let inViewport = true;
+
+    function updateToggleUi(isPaused) {
+      if (!toggleBtn) return;
+      toggleBtn.classList.toggle("is-paused", isPaused);
+      toggleBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
+      toggleBtn.setAttribute(
+        "aria-label",
+        isPaused ? "Play background showcase video" : "Pause background showcase video"
+      );
+    }
+
+    function syncPlayback() {
+      const modalOpen = Boolean(
+        document.getElementById("film-modal-backdrop")?.classList.contains("is-open")
+      );
+      const shouldPlay = !userPaused && inViewport && !document.hidden && !modalOpen;
+      if (shouldPlay) {
+        videoEl.muted = true;
+        const p = videoEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            updateToggleUi(true);
+          });
+        }
+        updateToggleUi(false);
+      } else {
+        videoEl.pause();
+        updateToggleUi(userPaused);
+      }
+    }
+
+    pauseHeroAmbientReel = () => {
+      videoEl.pause();
+    };
+    syncHeroAmbientReel = syncPlayback;
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", () => {
+        userPaused = !userPaused;
+        syncPlayback();
+      });
+    }
+
+    if (typeof IntersectionObserver === "function") {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inViewport = entry.isIntersecting;
+            syncPlayback();
+          });
+        },
+        { threshold: 0.08 }
+      );
+      observer.observe(stageEl);
+    }
+
+    document.addEventListener("visibilitychange", syncPlayback);
+
+    if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === "function") {
+      reducedMotionQuery.addEventListener("change", (ev) => {
+        userPaused = ev.matches;
+        syncPlayback();
+      });
+    }
+
+    syncPlayback();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    initHeroAmbientVideo();
     updateFilterCounts();
     renderProjects();
     initScrollProgressHairline();
