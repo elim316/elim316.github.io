@@ -6351,9 +6351,9 @@
         durationLabel: "1:23",
         durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261212c",
-        poster: "video/portfolio-film-poster.jpg?v=20261212c",
-        vtt: "video/portfolio-film.vtt?v=20261212c",
+        src: "video/portfolio-film.mp4?v=20261212d",
+        poster: "video/portfolio-film-poster.jpg?v=20261212d",
+        vtt: "video/portfolio-film.vtt?v=20261212d",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
