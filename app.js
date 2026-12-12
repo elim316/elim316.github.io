@@ -3086,13 +3086,12 @@
     document
       .querySelectorAll("#tracer-embedded-iframe, #prep-embedded-iframe, #uq-embedded-iframe")
       .forEach((frame) => {
-        const frameTheme = frame.id === "uq-embedded-iframe" ? "dark" : clean;
         try {
           if (frame.contentDocument && frame.contentDocument.documentElement) {
-            frame.contentDocument.documentElement.setAttribute("data-theme", frameTheme);
+            frame.contentDocument.documentElement.setAttribute("data-theme", clean);
           }
           if (frame.contentWindow) {
-            frame.contentWindow.postMessage({ type: "setTheme", theme: frameTheme }, targetOrigin);
+            frame.contentWindow.postMessage({ type: "setTheme", theme: clean }, targetOrigin);
           }
         } catch (_) {}
       });
@@ -6363,9 +6362,9 @@
         durationLabel: "1:23",
         durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261212e",
-        poster: "video/portfolio-film-poster.jpg?v=20261212e",
-        vtt: "video/portfolio-film.vtt?v=20261212e",
+        src: "video/portfolio-film.mp4?v=20261212f",
+        poster: "video/portfolio-film-poster.jpg?v=20261212f",
+        vtt: "video/portfolio-film.vtt?v=20261212f",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
