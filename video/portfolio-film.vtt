@@ -1,103 +1,67 @@
 WEBVTT
 
-00:00:00.280 --> 00:00:03.950
+00:00:00.900 --> 00:00:04.020
 Elias Lim. Cloud and AI engineer at Google Singapore,
 
-00:00:03.950 --> 00:00:08.350
-building cloud infrastructure, multi-agent systems, and applied machine learning.
+00:00:04.020 --> 00:00:07.700
+building cloud infrastructure, multi-agent systems,
 
-00:00:08.800 --> 00:00:12.850
-Before Google, he engineered real-time fraud protection microservices at Grab
+00:00:07.700 --> 00:00:10.480
+and applied machine learning from Grab to A*STAR.
 
-00:00:12.850 --> 00:00:15.100
-and published deep learning research at A*STAR,
+00:00:11.916 --> 00:00:15.216
+Without further ado, meet Antigravity Agent Tracer.
 
-00:00:15.100 --> 00:00:17.900
-turning complex systems into live interactive tools.
+00:00:15.216 --> 00:00:18.116
+It maps every subagent and tool call live,
 
-00:00:18.390 --> 00:00:21.150
-Without further ado, let's dive right into Agent Tracer.
+00:00:18.116 --> 00:00:20.996
+turning raw logs into a clear visual timeline
 
-00:00:21.520 --> 00:00:24.200
-Multi-agent traces get messy fast.
+00:00:20.996 --> 00:00:24.396
+so engineers spot failures and verify fixes in seconds.
 
-00:00:24.540 --> 00:00:28.200
-Antigravity Agent Tracer maps every subagent and tool call live,
+00:00:25.786 --> 00:00:27.186
+Next, Algo Studio.
 
-00:00:28.370 --> 00:00:31.100
-winning first place at Google's AI Agent Lab Hackathon,
+00:00:27.186 --> 00:00:31.166
+It runs Python, SQLite, and 286 interview problems
 
-00:00:31.340 --> 00:00:34.450
-turning raw agent logs into a clear visual timeline
+00:00:31.166 --> 00:00:34.526
+completely offline inside browser WebAssembly,
 
-00:00:34.450 --> 00:00:37.550
-so engineers can spot failures and verify fixes in seconds.
+00:00:34.526 --> 00:00:39.586
+giving developers instant execution and visual debugging anywhere.
 
-00:00:38.010 --> 00:00:39.700
-Next up, Algo Studio.
-
-00:00:40.010 --> 00:00:42.000
-Code runners usually need a cloud backend.
-
-00:00:42.260 --> 00:00:45.800
-Algo Studio runs Python, SQLite, and 286 problems
-
-00:00:45.800 --> 00:00:49.150
-completely offline inside browser WebAssembly.
-
-00:00:49.390 --> 00:00:53.720
-With zero server cost, instant execution, and a live complexity visualiser,
-
-00:00:53.890 --> 00:00:57.220
-developers can practise and debug step by step from anywhere.
-
-00:00:57.670 --> 00:00:59.100
+00:00:40.976 --> 00:00:42.676
 Moving on to Meeting Prep.
 
-00:00:59.600 --> 00:01:02.900
-One click on a calendar invite opens a finished executive briefing,
+00:00:42.676 --> 00:00:47.116
+One click turns a calendar invite into a finished executive briefing
 
-00:01:03.120 --> 00:01:05.850
-with 36 citations verified before you walk in.
+00:00:47.116 --> 00:00:50.756
+with 36 verified citations, blocking hallucinated links
 
-00:01:06.350 --> 00:01:10.560
-It cuts out manual prep across emails and docs while blocking hallucinated links,
+00:00:50.756 --> 00:00:52.876
+so teams walk in ready to decide.
 
-00:01:10.670 --> 00:01:13.320
-so teams arrive informed and ready to make decisions.
+00:00:54.366 --> 00:00:57.606
+Under the hood, research published in IEEE Xplore
 
-00:01:13.780 --> 00:01:14.850
-Turning to Research.
+00:00:57.606 --> 00:01:01.426
+pairs adaptive conformal bounds with four attribution methods,
 
-00:01:15.060 --> 00:01:16.780
-Published in IEEE Xplore,
+00:01:01.426 --> 00:01:03.706
+holding 95.2% battery safety coverage
 
-00:01:16.880 --> 00:01:21.200
-adaptive conformal bounds hold 95.2% battery safety coverage,
+00:01:03.706 --> 00:01:08.006
+while explaining the exact sensor drivers behind every forecast.
 
-00:01:21.360 --> 00:01:23.600
-explained across four attribution methods.
+00:01:09.691 --> 00:01:13.151
+15 curated projects and 4,000 engineers trained
 
-00:01:23.830 --> 00:01:26.480
-This means engineers see both reliable safety margins
-
-00:01:26.480 --> 00:01:29.080
-and the exact sensor drivers behind each prediction,
-
-00:01:29.280 --> 00:01:31.950
-making battery health models transparent and trustworthy.
-
-00:01:32.390 --> 00:01:34.750
-Finally, Projects and Impact.
-
-00:01:35.040 --> 00:01:38.850
-15 curated projects, and 4,000 engineers trained
-
-00:01:38.850 --> 00:01:42.350
+00:01:13.151 --> 00:01:16.920
 across GovTech, DBS, NTU, and A*STAR.
 
-00:01:42.900 --> 00:01:45.350
-Every live sandbox is ready in your browser.
-
-00:01:45.580 --> 00:01:49.550
-Explore the repositories, try the interactive demos, and reach out anytime.
+00:01:17.220 --> 00:01:20.811
+Explore every live sandbox in your browser and reach out anytime.
