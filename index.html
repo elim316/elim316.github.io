@@ -67,7 +67,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207e" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=20261207j" />
+  <link rel="stylesheet" href="styles.css?v=20261212a" />
 </head>
 <body>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
@@ -998,6 +998,13 @@
             >
               <span>Launch Live Sandbox &#8599;</span>
             </a>
+            <button type="button" class="apple-pill outline" id="tracer-watch-film-btn">
+              <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+              </svg>
+              <span>Watch the film</span>
+              <span class="film-btn-duration">1:11</span>
+            </button>
             <a
               href="https://github.com/elim316/Antigravity-Agent-Tracer-Plugin"
               target="_blank"
@@ -2321,8 +2328,8 @@
       <div class="film-modal-bar">
         <div class="film-modal-meta">
           <div class="film-kicker-row">
-            <span class="film-modal-kicker">PORTFOLIO LAUNCH FILM</span>
-            <span class="film-duration-pill">1:51</span>
+            <span class="film-modal-kicker" id="film-modal-kicker">PORTFOLIO LAUNCH FILM</span>
+            <span class="film-duration-pill" id="film-modal-duration">1:51</span>
           </div>
           <h2 class="film-modal-title" id="film-modal-title">Elias Lim, Cloud and AI Engineer</h2>
         </div>
@@ -2437,6 +2444,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261207j"></script>
+  <script src="app.js?v=20261212a"></script>
 </body>
 </html>
