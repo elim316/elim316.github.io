@@ -9048,32 +9048,71 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   width: 100%;
 }
 
-/* Slim crisp architectural frame instead of thick faux-titanium tablet chrome */
-.showcase-editorial .hardware-bezel.browser-window-bezel,
-[data-theme="dark"] .showcase-editorial .hardware-bezel.browser-window-bezel {
-  border-radius: 12px;
-  padding: 0 !important;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-subtle);
-  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+/* Single restrained metallic wordmark behind the lead Agent Tracer showcase only */
+.tracer-with-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 8px;
+}
+
+.metallic-wordmark.tracer-lead-wordmark {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: left;
+  padding-left: 10px;
+  font-size: clamp(3.8rem, 9.8vw, 7.6rem);
+  line-height: 0.88;
+  letter-spacing: 0.06em;
+  margin: 0 0 -22px;
+  opacity: 0.48;
+  transform: none;
+  background-image: var(--wordmark-gradient);
+  background-size: 220% 100%;
+  animation: titaniumShimmer 7s ease-in-out infinite alternate;
+  pointer-events: none;
+  user-select: none;
+}
+
+[data-theme="dark"] .metallic-wordmark.tracer-lead-wordmark {
+  background-image: var(--wordmark-gradient);
+  opacity: 0.4;
+}
+
+/* Brushed-silver titanium frames (stepped dark anodised titanium in Dark Mode) with concentric 24px/18px radii */
+.showcase-editorial .hardware-bezel.browser-window-bezel {
+  border-radius: 24px;
+  padding: 6px !important;
+  background: linear-gradient(145deg, #eceef2 0%, #d4d8e0 50%, #e4e7ec 100%);
+  border: 1px solid rgba(29, 29, 31, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 22px 54px rgba(15, 23, 42, 0.09);
 }
 
 [data-theme="dark"] .showcase-editorial .hardware-bezel.browser-window-bezel {
-  border-color: var(--border-strong);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+  border-radius: 24px;
+  padding: 6px !important;
+  background: linear-gradient(145deg, #2b303c 0%, #151821 50%, #222734 100%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 26px 64px rgba(0, 0, 0, 0.56);
 }
 
 .showcase-editorial .browser-window-bezel .browser-top-bar {
-  min-height: 40px;
-  padding: 0 16px;
-  border-radius: 11px 11px 0 0;
-  background: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 18px 18px 0 0;
+  background: #f5f5f7;
+  border-bottom: 1px solid rgba(29, 29, 31, 0.08);
   justify-content: space-between;
 }
 
 [data-theme="dark"] .showcase-editorial .browser-window-bezel .browser-top-bar {
   background: var(--bg-canvas);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
 }
 
 .showcase-editorial .browser-window-bezel .browser-tab-strip {
@@ -9116,7 +9155,8 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 }
 
 .showcase-editorial .browser-window-bezel .browser-single-pane {
-  border-radius: 0 0 11px 11px;
+  border-radius: 0 0 18px 18px;
+  overflow: hidden;
 }
 
 /* Rectangular quiet controls inside Agent Tracer sandbox console (no pill clutter) */
@@ -9176,20 +9216,28 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   box-shadow: none;
 }
 
-/* 4. Borderless Connect section keeping the floating 3D Titanium iPhone Pocket Card intact */
+/* 4. Soft rounded Apple card wrapping Get in touch and the floating 3D Titanium iPhone Pocket Card */
 .connect-pocket-section {
   padding-top: 64px;
   padding-bottom: 64px;
 }
 
-.closing-cta-card,
+.closing-cta-card {
+  padding: 40px 48px;
+  border-radius: 28px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated);
+  box-shadow:
+    0 18px 48px rgba(15, 23, 42, 0.07),
+    0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
 [data-theme="dark"] .closing-cta-card {
-  padding: 40px 0;
-  border-radius: 0;
-  border: none;
-  border-top: 1px solid var(--border-subtle);
-  background: transparent;
-  box-shadow: none;
+  padding: 40px 48px;
+  border-radius: 28px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  box-shadow: 0 22px 56px rgba(0, 0, 0, 0.44);
 }
 
 .closing-cta-title {
@@ -9446,13 +9494,18 @@ html[data-style="studio"] .nav-icon-btn,
 html[data-style="studio"] .studio-toggle-btn,
 html[data-style="studio"] .stage-listen-btn,
 html[data-style="studio"] .closer-look-trigger-btn,
+html[data-style="studio"] .closing-cta-card,
 html[data-style="studio"] .showcase-editorial .hardware-bezel.browser-window-bezel,
 html[data-style="studio"] .showcase-editorial .browser-window-bezel .browser-top-bar,
 html[data-style="studio"] .showcase-editorial .browser-window-bezel .browser-single-pane {
   border-radius: 0;
 }
 
-html[data-style="studio"] .closing-cta-card,
+html[data-style="studio"] .closing-cta-card {
+  clip-path: none;
+  border: 1px solid var(--border-strong);
+}
+
 html[data-style="studio"] .timeline-item,
 html[data-style="studio"] .pub-card,
 html[data-style="studio"] .bento-spec-tile {
@@ -9509,9 +9562,34 @@ html[data-style="studio"] .bento-spec-tile {
   .hero-stage.profile-stage.about-editorial-section {
     padding: 48px 0 44px;
   }
+
+  .closing-cta-card,
+  [data-theme="dark"] .closing-cta-card {
+    padding: 28px 24px;
+    border-radius: 22px;
+  }
+
+  .metallic-wordmark.tracer-lead-wordmark {
+    margin-bottom: -14px;
+    padding-left: 4px;
+  }
 }
 
 @media (max-width: 640px) {
+  .showcase-editorial .hardware-bezel.browser-window-bezel,
+  [data-theme="dark"] .showcase-editorial .hardware-bezel.browser-window-bezel {
+    border-radius: 18px;
+    padding: 4px !important;
+  }
+
+  .showcase-editorial .browser-window-bezel .browser-top-bar {
+    border-radius: 14px 14px 0 0;
+    padding: 0 12px;
+  }
+
+  .showcase-editorial .browser-window-bezel .browser-single-pane {
+    border-radius: 0 0 14px 14px;
+  }
   .filter-bar {
     flex-wrap: nowrap;
     overflow-x: auto;
