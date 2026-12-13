@@ -372,7 +372,7 @@ html[data-theme="dark"] .theme-icon-sun {
   width: 100%;
   height: min(calc(100dvh - 44px), 880px);
   min-height: 680px;
-  background: #fafbfd;
+  background: linear-gradient(180deg, #ffffff 0%, #ffffff 42%, #e7ebf1 100%);
   color: var(--text-primary);
   display: flex;
   flex-direction: column;
@@ -381,11 +381,11 @@ html[data-theme="dark"] .theme-icon-sun {
   padding: clamp(32px, 4.4vh, 52px) 20px 28px;
   overflow: hidden;
   text-align: center;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: none;
 }
 
 html[data-theme="dark"] .hero-reel-stage {
-  background: #050608;
+  background: #000000;
 }
 
 .hero-reel-media {
@@ -402,11 +402,11 @@ html[data-theme="dark"] .hero-reel-stage {
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
-  background: #fafbfd;
+  background: transparent;
 }
 
 html[data-theme="dark"] .hero-ambient-video {
-  background: #050608;
+  background: #000000;
   filter: brightness(0.84) contrast(1.06);
 }
 
@@ -417,22 +417,26 @@ html[data-theme="dark"] .hero-ambient-video {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(250, 251, 253, 0.92) 0%,
-    rgba(250, 251, 253, 0.72) 28%,
-    rgba(250, 251, 253, 0.0) 44%,
-    rgba(245, 247, 251, 0.0) 88%,
-    rgba(245, 245, 247, 0.78) 100%
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 255, 255, 0.68) 26%,
+    rgba(255, 255, 255, 0) 42%,
+    rgba(231, 235, 241, 0) 91%,
+    rgba(231, 235, 241, 0.28) 95%,
+    rgba(231, 235, 241, 0.74) 98%,
+    rgba(231, 235, 241, 1) 100%
   );
 }
 
 html[data-theme="dark"] .hero-reel-scrim {
   background: linear-gradient(
     180deg,
-    rgba(0, 0, 0, 0.92) 0%,
-    rgba(0, 0, 0, 0.76) 33%,
-    rgba(0, 0, 0, 0.22) 48%,
-    rgba(0, 0, 0, 0.12) 86%,
-    rgba(0, 0, 0, 0.90) 100%
+    rgba(0, 0, 0, 0.94) 0%,
+    rgba(0, 0, 0, 0.76) 32%,
+    rgba(0, 0, 0, 0.2) 48%,
+    rgba(0, 0, 0, 0.08) 76%,
+    rgba(0, 0, 0, 0.36) 86%,
+    rgba(0, 0, 0, 0.76) 94%,
+    rgba(0, 0, 0, 1) 100%
   );
 }
 
@@ -562,17 +566,38 @@ html[data-style="studio"] .hero-reel-toggle-btn {
 }
 
 .hero-stage.profile-stage {
-  min-height: min(86dvh, 780px);
+  min-height: min(82dvh, 740px);
   justify-content: center;
-  padding: 64px 20px 56px;
+  margin-top: -1px;
+  padding: 48px 20px 60px;
+  background:
+    linear-gradient(
+      180deg,
+      #e7ebf1 0%,
+      #eaeef4 8%,
+      #eff2f7 18%,
+      #f5f7fa 30%,
+      #fafbfd 44%,
+      rgba(255, 255, 255, 0) 60%
+    ),
+    var(--bg-hero);
+}
+
+html[data-theme="dark"] .hero-stage.profile-stage {
+  background: var(--bg-hero);
 }
 
 @media (max-width: 768px) {
   .hero-reel-stage {
     height: auto;
     min-height: 0;
+    background: #ffffff;
     padding: 36px 18px 0;
     gap: 20px;
+  }
+
+  html[data-theme="dark"] .hero-reel-stage {
+    background: #000000;
   }
 
   .hero-reel-copy {
@@ -605,20 +630,30 @@ html[data-style="studio"] .hero-reel-toggle-btn {
   .hero-reel-scrim {
     background: linear-gradient(
       180deg,
-      rgba(250, 251, 253, 0.42) 0%,
-      rgba(250, 251, 253, 0.0) 18%,
-      rgba(245, 245, 247, 0.0) 86%,
-      rgba(245, 245, 247, 0.72) 100%
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0) 18%,
+      rgba(231, 235, 241, 0) 86%,
+      rgba(231, 235, 241, 0.42) 93%,
+      rgba(231, 235, 241, 1) 100%
     );
   }
 
   html[data-theme="dark"] .hero-reel-scrim {
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.65) 0%,
+      rgba(0, 0, 0, 0.9) 0%,
       rgba(0, 0, 0, 0.14) 22%,
-      rgba(0, 0, 0, 0.12) 82%,
-      rgba(0, 0, 0, 0.84) 100%
+      rgba(0, 0, 0, 0.1) 76%,
+      rgba(0, 0, 0, 0.58) 89%,
+      rgba(0, 0, 0, 1) 100%
+    );
+  }
+
+  html[data-style="studio"] .hero-reel-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.85) 0%,
+      rgba(255, 255, 255, 0) 20%
     );
   }
 
@@ -6830,7 +6865,52 @@ html[data-style="studio"] .theme-icon-only {
   padding-inline: 10px;
 }
 
-html[data-style="studio"] .hero-stage {
+html[data-style="studio"] .hero-reel-stage {
+  background: rgba(245, 245, 247, 0.56);
+}
+
+html[data-style="studio"] .hero-reel-media {
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 84%,
+    rgba(0, 0, 0, 0.55) 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    #000000 0%,
+    #000000 84%,
+    rgba(0, 0, 0, 0.55) 93%,
+    transparent 100%
+  );
+}
+
+html[data-style="studio"] .hero-reel-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.56) 26%,
+    rgba(255, 255, 255, 0) 44%
+  );
+}
+
+html[data-theme="dark"][data-style="studio"] .hero-reel-stage {
+  background: rgba(8, 10, 15, 0.62);
+}
+
+html[data-theme="dark"][data-style="studio"] .hero-reel-scrim {
+  background: linear-gradient(
+    180deg,
+    rgba(8, 10, 15, 0.9) 0%,
+    rgba(8, 10, 15, 0.64) 30%,
+    rgba(8, 10, 15, 0.14) 48%,
+    rgba(8, 10, 15, 0) 76%
+  );
+}
+
+html[data-style="studio"] .hero-stage,
+html[data-style="studio"] .hero-stage.profile-stage {
   background: rgba(245, 245, 247, 0.56);
 }
 
@@ -6842,7 +6922,8 @@ html[data-style="studio"] .repo-showcase.surface-alabaster {
   background: rgba(245, 245, 247, 0.62);
 }
 
-html[data-theme="dark"][data-style="studio"] .hero-stage {
+html[data-theme="dark"][data-style="studio"] .hero-stage,
+html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage {
   background: rgba(8, 10, 15, 0.62);
 }
 
