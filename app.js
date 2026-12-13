@@ -1276,63 +1276,63 @@
 
     const chapters = {
       google: {
-        bezelTitle: "INTERACTIVE ENGINEERING PROFILE, GOOGLE CLOUD SINGAPORE",
-        bezelStatus: "APR 2026 TO PRESENT",
-        paneLabel: "CLOUD RUN, GEMINI PLATFORM & AGENT TOOLING",
+        bezelTitle: "Google Cloud Singapore",
+        bezelStatus: "Apr 2026 to Present",
+        paneLabel: "Cloud Run, Gemini platform, and agent tooling",
         paneBadge: "Google Singapore",
-        readout: "Tab 01 / 04",
-        nextTabLabel: "Next tab: Grab \u2192",
+        readout: "1 / 4",
+        nextTabLabel: "Next: Grab \u2192",
         story:
-          "Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing FoldRun (Gemini and ADK orchestration of AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
+          "I focus on the gap between an AI demo and something engineers trust in production: tracing multi-agent runs, checking outputs against real sources, and running hands-on cloud workshops across Singapore.",
         tags: [
-          "Antigravity Tracer (1st Place)",
-          "FoldRun (3D AlphaFold + Gemini)",
-          "4,000+ Engineers Trained",
+          "1st Place, Google AI Agent Lab Hackathon",
+          "FoldRun showcase (AlphaFold and Gemini)",
+          "4,000+ engineers trained across SG",
         ],
       },
       grab: {
-        bezelTitle: "INTERACTIVE ENGINEERING PROFILE, GRAB SINGAPORE",
-        bezelStatus: "JAN 2026 TO MAR 2026",
-        paneLabel: "GOLANG MICROSERVICES & RISK ENGINE",
+        bezelTitle: "Grab Singapore",
+        bezelStatus: "Jan 2026 to Mar 2026",
+        paneLabel: "Go services and fraud risk infrastructure",
         paneBadge: "Grab Singapore",
-        readout: "Tab 02 / 04",
-        nextTabLabel: "Next tab: A*STAR \u2192",
+        readout: "2 / 4",
+        nextTabLabel: "Next: A*STAR \u2192",
         story:
-          "Software Engineer Intern at Grab building high-throughput Golang microservices for real-time fraud detection across petabyte-scale risk pipelines with dynamic runtime controls.",
+          "I worked on Grab's trust and risk backend in Go, adding feature flags, rate limits, and tests for fraud checks running at high volume.",
         tags: [
-          "Golang Microservices",
-          "Dynamic Feature Flags & Rate Limits",
-          "Petabyte-Scale Risk Pipeline",
+          "Go fraud-detection services",
+          "Feature flags and rate limiting",
+          "Petabyte-scale risk pipeline",
         ],
       },
       astar: {
-        bezelTitle: "INTERACTIVE ENGINEERING PROFILE, A*STAR SINGAPORE",
-        bezelStatus: "SEP 2024 TO MAY 2025",
-        paneLabel: "BATTERY HEALTH AI & EXPLAINABILITY",
+        bezelTitle: "A*STAR Singapore",
+        bezelStatus: "Sep 2024 to May 2025",
+        paneLabel: "Battery health forecasting and explainability",
         paneBadge: "A*STAR Singapore",
-        readout: "Tab 03 / 04",
-        nextTabLabel: "Next tab: Education \u2192",
+        readout: "3 / 4",
+        nextTabLabel: "Next: Education \u2192",
         story:
-          "AI Research Intern at A*STAR building deep learning models that predict battery health with a verified 95.2% confidence range and explain which sensor signals matter most, published as first author in IEEE Xplore.",
+          "I built calibrated deep learning models for lithium-ion battery lifespan prediction, pairing conformal intervals with sensor-level explanations for my first-author IEEE paper.",
         tags: [
-          "1st Author IEEE Xplore (APSIPA 2025)",
-          "95.2% Confidence Range",
-          "Voltage & Heat Drivers",
+          "First author, IEEE Xplore (APSIPA 2025)",
+          "95.2% empirical coverage, 0.012 ECE",
+          "SHAP, LIME, IG, and counterfactuals",
         ],
       },
       beyond: {
-        bezelTitle: "INTERACTIVE ENGINEERING PROFILE, EDUCATION",
-        bezelStatus: "GLASGOW, SIT & SINGAPORE",
-        paneLabel: "HONOURS CS, HACKATHONS & COURT SPORTS",
-        paneBadge: "Glasgow & SIT (2:1)",
-        readout: "Tab 04 / 04",
-        nextTabLabel: "Next tab: Google Cloud \u2192",
+        bezelTitle: "Education",
+        bezelStatus: "Glasgow and SIT",
+        paneLabel: "Computer science, hackathons, and court sports",
+        paneBadge: "Glasgow & SIT",
+        readout: "4 / 4",
+        nextTabLabel: "Next: Google Cloud \u2192",
         story:
-          "BSc (Hons) Computer Science (Second Upper Class) graduate from the University of Glasgow and SIT, 4x hackathon award winner, and avid basketball and pickleball player.",
+          "Computer science honours graduate from the University of Glasgow and SIT. Outside work, I play basketball and pickleball and hunt through vintage thrift racks.",
         tags: [
-          "BSc (Hons) Computer Science (2:1)",
-          "4x Hackathon Awards",
-          "Basketball, Pickleball & Thrifting",
+          "BSc (Hons) Computer Science, Second Upper",
+          "4x hackathon awards and finals",
+          "Basketball, pickleball, and vintage thrift",
         ],
       },
     };
@@ -1517,26 +1517,26 @@
       let isTracerBubbleClosed = false;
 
       const tracerTabMeta = {
-        timeline: {
-          label: "LIVE AGENT STEP VISUALISER (CLICK ANY STEP)",
-          readout: "Step 02: AI Planner (640ms)",
+        sandbox: {
+          label: "INTERACTIVE AGENT TRACER WORKSPACE",
+          readout: "Client-side sandbox",
           story:
-            "Turns raw background logs into an interactive visual timeline so engineers can inspect every prompt, reasoning step, and tool call at a glance.",
-          nextLabel: "Next tab: 200k Memory Meter \u2192",
+            "Explore three live multi-agent execution runs inside the browser, with subagent drill-down, unified code diffs, and topology views.",
+          nextLabel: "Next tab: 200k memory meter \u2192",
         },
         memory: {
           label: "FOUR-PANE WORKSPACE & 200K MEMORY METER",
-          readout: "142k / 200k Tokens Used",
+          readout: "142k / 200k tokens used",
           story:
-            "Tracks live memory usage across chat, subagents, step visualiser, and scheduled jobs, compacting older history automatically before hitting 200k tokens.",
-          nextLabel: "Next tab: Interactive Sandbox \u2192",
+            "Tracks live memory usage across chat, subagents, step visualiser, and scheduled jobs, compacting older history before hitting 200k tokens.",
+          nextLabel: "Next tab: Execution flow \u2192",
         },
-        sandbox: {
-          label: "INTERACTIVE AGENT TRACER WORKSPACE",
-          readout: "Client-Side Sandbox",
+        timeline: {
+          label: "AGENT STEP OVERVIEW (CLICK ANY STEP)",
+          readout: "Step 02: AI Planner (640ms)",
           story:
-            "Explore three live multi-agent execution runs right inside the browser, complete with subagent drill-down, colour-coded unified code diffs, and real-time topology views.",
-          nextLabel: "Next tab: Execution Timeline \u2192",
+            "Turns raw background logs into an interactive visual timeline so engineers can inspect every prompt, reasoning step, and tool call.",
+          nextLabel: "Next tab: Interactive sandbox \u2192",
         },
       };
 
@@ -1606,7 +1606,7 @@
         },
       };
 
-      const tTabOrder = ["timeline", "memory", "sandbox"];
+      const tTabOrder = ["sandbox", "memory", "timeline"];
       let tTabIdx = 0;
 
       const tDiagramHeader = document.getElementById("tracer-diagram-header");
@@ -2743,50 +2743,7 @@
       });
     });
 
-    /* Mouse-following metallic wordmark colour reflection ONLY (zero movement) */
-    allStages.forEach((stage) => {
-      const visualStage = stage.querySelector(".hero-visual-stage");
-      const wordmark = stage.querySelector(".metallic-wordmark");
-      if (!visualStage || !wordmark) return;
-
-      let wmRaf = 0;
-      stage.addEventListener(
-        "mousemove",
-        (e) => {
-          const cx = e.clientX;
-          const cy = e.clientY;
-          if (wmRaf) return;
-          wmRaf = requestAnimationFrame(() => {
-            wmRaf = 0;
-            visualStage.classList.add("is-hovered");
-            const wmRect = wordmark.getBoundingClientRect();
-            if (wmRect.width > 0 && wmRect.height > 0) {
-              const spotX = Math.min(
-                Math.max(((cx - wmRect.left) / wmRect.width) * 100, -10),
-                110
-              );
-              const spotY = Math.min(
-                Math.max(((cy - wmRect.top) / wmRect.height) * 100, -20),
-                120
-              );
-              wordmark.style.setProperty("--wordmark-spot-x", `${spotX.toFixed(1)}%`);
-              wordmark.style.setProperty("--wordmark-spot-y", `${spotY.toFixed(1)}%`);
-            }
-          });
-        },
-        { passive: true }
-      );
-
-      stage.addEventListener("mouseleave", () => {
-        if (wmRaf) {
-          cancelAnimationFrame(wmRaf);
-          wmRaf = 0;
-        }
-        visualStage.classList.remove("is-hovered");
-        wordmark.style.setProperty("--wordmark-spot-x", "50%");
-        wordmark.style.setProperty("--wordmark-spot-y", "50%");
-      });
-    });
+    /* Keep stage surfaces calm without cursor-tracked wordmark glow */
   }
 
   function updateFilterCounts() {
@@ -2833,7 +2790,7 @@
 
   function setProjectsView(mode, animate) {
     const validModes = ["showcase", "grid", "list"];
-    const nextMode = validModes.includes(mode) ? mode : "showcase";
+    const nextMode = validModes.includes(mode) ? mode : "list";
     const grid = document.getElementById("projects-grid");
     const switcher = document.getElementById("projects-view-switcher");
     const pill = document.getElementById("view-pill-bg");
@@ -2870,7 +2827,7 @@
     const buttons = document.querySelectorAll("#projects-view-switcher .view-switch-btn");
     if (!switcher || !grid || buttons.length === 0) return;
 
-    let savedView = "showcase";
+    let savedView = "list";
     try {
       const stored = localStorage.getItem("eliaslim_projects_view_pref");
       if (stored === "showcase" || stored === "grid" || stored === "list") {
@@ -2891,7 +2848,7 @@
 
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        setProjectsView(btn.getAttribute("data-view-mode") || "showcase", true);
+        setProjectsView(btn.getAttribute("data-view-mode") || "list", true);
       });
     });
 
@@ -3125,7 +3082,6 @@
           hour12: false,
         });
         const timeStr = formatter.format(now);
-        el.textContent = `Singapore, ${timeStr} SGT`;
         const phoneStatusTime = document.getElementById("iphone-status-time");
         const phoneLockTime = document.getElementById("iphone-lock-time");
         const phoneLockDate = document.getElementById("iphone-lock-date");
@@ -4658,6 +4614,20 @@
       if (closerListenPlay) closerListenPlay.style.display = speaking ? "none" : "block";
       if (closerListenPause) closerListenPause.style.display = speaking ? "block" : "none";
       if (closerListenLabel) closerListenLabel.textContent = speaking ? "Pause" : "Listen";
+
+      document.querySelectorAll(".stage-listen-btn[data-listen-stage]").forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-listen-stage"));
+        const isCurrentPlaying = speaking && idx === activeStageIdx;
+        btn.classList.toggle("is-speaking", isCurrentPlaying);
+        btn.setAttribute("aria-pressed", isCurrentPlaying ? "true" : "false");
+        const lbl = btn.querySelector(".stage-listen-label");
+        if (lbl) lbl.textContent = isCurrentPlaying ? "Pause" : "Listen";
+      });
+      if (!showTeleprompter) {
+        dock.classList.add("is-hidden");
+      } else {
+        dock.classList.remove("is-hidden");
+      }
     }
 
     function pauseNarration() {
@@ -4833,14 +4803,8 @@
         isBelowStages = projRect.top < vh * 0.45;
         dock.classList.toggle("is-compact", isBelowStages);
       }
-      /* Keep floating stage dock visible strictly inside active interactive hardware stages */
-      const inActiveStage = stageConfigs.some((cfg) => {
-        const el = document.getElementById(cfg.id);
-        if (!el) return false;
-        const r = el.getBoundingClientRect();
-        return r.top < vh * 0.62 && r.bottom > vh * 0.36;
-      });
-      const shouldHide = !inActiveStage && !isNarrating && !hasActiveTrack;
+      /* Keep floating audio mini-player hidden until narration is active so sandboxes stay unobstructed */
+      const shouldHide = !isNarrating && !hasActiveTrack;
       dock.classList.toggle("is-hidden", shouldHide);
 
       if (isAutoScrolling || isAudioAutoAdvancing) {
@@ -5188,6 +5152,28 @@
         }
       });
     }
+
+    document.querySelectorAll(".stage-listen-btn[data-listen-stage]").forEach((btn) => {
+      const idx = Number(btn.getAttribute("data-listen-stage") || 0);
+      btn.addEventListener("mouseenter", () => {
+        const cfg = stageConfigs[idx];
+        const src =
+          cfg?.id === "about"
+            ? (aboutChapterAudio[getActiveAboutChapterKey()] || aboutChapterAudio.google).audioSrc
+            : cfg?.audioSrc;
+        if (src) preloadAudioUrl(src);
+      });
+      btn.addEventListener("click", () => {
+        if (isNarrating && activeStageIdx === idx) {
+          pauseNarration();
+          return;
+        }
+        const changedStage = activeStageIdx !== idx;
+        setActiveStageUi(idx, false);
+        dock.classList.remove("is-hidden");
+        playPayload(getTargetVoicePayload(), changedStage || !hasActiveTrack);
+      });
+    });
 
     if (inspectBtn) {
       inspectBtn.addEventListener("click", () => {
@@ -5907,7 +5893,7 @@
     const statTargets = [
       { id: "bento-stat-1", prefix: "", target: 200, decimals: 0, suffix: "k" },
       { id: "bento-stat-2", prefix: "", target: 4000, decimals: 0, suffix: "+", comma: true },
-      { id: "bento-stat-3", prefix: "", target: 100, decimals: 0, suffix: "%" },
+      { id: "bento-stat-3", prefix: "", target: 36, decimals: 0, suffix: "/36" },
       { id: "bento-stat-4", prefix: "", target: 95.2, decimals: 1, suffix: "%" },
     ];
 
@@ -6094,6 +6080,7 @@
     let pendingClientX = 0;
     let pendingClientY = 0;
 
+    return; /* Cursor-tracked radial card glow disabled for calmer surfaces */
     document.addEventListener(
       "pointermove",
       (e) => {
