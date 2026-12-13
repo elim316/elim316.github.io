@@ -9038,6 +9038,7 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 
 .repo-showcase.showcase-editorial .showcase-stage {
   width: 100%;
+  min-width: 0;
   margin: 0;
 }
 
@@ -9048,21 +9049,25 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   width: 100%;
 }
 
-/* Single restrained metallic wordmark behind the lead Agent Tracer showcase only */
-.tracer-with-wordmark {
+/* Restrained left-aligned metallic wordmarks behind the three framed showcase cards */
+.showcase-with-wordmark {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding-top: 8px;
 }
 
-.metallic-wordmark.tracer-lead-wordmark {
+.repo-showcase.showcase-split .showcase-copy {
+  padding-top: clamp(58px, 6.4vw, 93px);
+}
+
+.metallic-wordmark.showcase-card-wordmark {
   position: relative;
   z-index: 1;
   width: 100%;
   text-align: left;
   padding-left: 10px;
-  font-size: clamp(3.8rem, 9.8vw, 7.6rem);
+  font-size: clamp(3.6rem, 9.2vw, 7.6rem);
   line-height: 0.88;
   letter-spacing: 0.06em;
   margin: 0 0 -22px;
@@ -9075,7 +9080,12 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   user-select: none;
 }
 
-[data-theme="dark"] .metallic-wordmark.tracer-lead-wordmark {
+.hero-visual-stage.is-hovered .metallic-wordmark.showcase-card-wordmark {
+  opacity: 0.48;
+}
+
+[data-theme="dark"] .metallic-wordmark.showcase-card-wordmark,
+[data-theme="dark"] .hero-visual-stage.is-hovered .metallic-wordmark.showcase-card-wordmark {
   background-image: var(--wordmark-gradient);
   opacity: 0.4;
 }
@@ -9658,13 +9668,17 @@ html[data-style="studio"] .bento-spec-tile {
 @media (max-width: 1080px) {
   .repo-showcase.showcase-split .showcase-shell,
   .repo-showcase.showcase-split-reverse .showcase-shell {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 22px;
   }
 
   .repo-showcase.showcase-split-reverse .showcase-copy,
   .repo-showcase.showcase-split-reverse .showcase-stage {
     order: initial;
+  }
+
+  .repo-showcase.showcase-split .showcase-copy {
+    padding-top: 0;
   }
 
   .showcase-split .showcase-action-bar .apple-pill.solid {
@@ -9728,13 +9742,18 @@ html[data-style="studio"] .bento-spec-tile {
     border-radius: 22px;
   }
 
-  .metallic-wordmark.tracer-lead-wordmark {
+  .metallic-wordmark.showcase-card-wordmark {
     margin-bottom: -14px;
     padding-left: 4px;
   }
 }
 
 @media (max-width: 640px) {
+  .metallic-wordmark.showcase-card-wordmark {
+    font-size: clamp(2.45rem, 11.4vw, 3.6rem);
+    margin-bottom: -8px;
+  }
+
   .showcase-editorial .hardware-bezel.browser-window-bezel,
   [data-theme="dark"] .showcase-editorial .hardware-bezel.browser-window-bezel {
     border-radius: 18px;
