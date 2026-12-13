@@ -9233,6 +9233,8 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 }
 
 .closing-cta-card {
+  position: relative;
+  z-index: 2;
   padding: 40px 48px;
   border-radius: 28px;
   border: 1px solid var(--border-subtle);
@@ -9243,6 +9245,8 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 }
 
 [data-theme="dark"] .closing-cta-card {
+  position: relative;
+  z-index: 2;
   padding: 40px 48px;
   border-radius: 28px;
   border: 1px solid var(--border-strong);
