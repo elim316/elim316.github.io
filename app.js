@@ -6070,7 +6070,7 @@
         btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
         const labelEl = btn.querySelector(".pub-abstract-label");
         if (labelEl) {
-          labelEl.textContent = isOpen ? "Hide Abstract" : "Read Abstract & Results";
+          labelEl.textContent = isOpen ? "Hide abstract" : "Read abstract";
         }
       });
     });
