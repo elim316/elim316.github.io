@@ -68,7 +68,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261213a" />
-  <link rel="stylesheet" href="styles.css?v=20261213b" />
+  <link rel="stylesheet" href="styles.css?v=20261213c" />
 </head>
 <body>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
@@ -169,15 +169,12 @@
       </div>
 
       <div class="hero-copy hero-reel-copy">
-        <span class="hero-eyebrow reveal-hero" style="--d: 20ms">
-          CLOUD &amp; AI ENGINEER AT GOOGLE SINGAPORE
-        </span>
-        <h1 class="hero-headline reveal-hero" style="--d: 80ms">Elias Lim</h1>
-        <p class="hero-subhead reveal-hero" style="--d: 140ms">
-          Building secure cloud platforms, backend services, reliable machine learning models, and practical AI developer tools.
+        <h1 class="hero-headline reveal-hero" style="--d: 40ms">Elias Lim</h1>
+        <p class="hero-subhead reveal-hero" style="--d: 100ms">
+          Cloud and AI engineer at Google Singapore. I build agent tracing tools, verified workflows, and calibrated ML models.
         </p>
 
-        <div class="cta-pill-group reveal-hero" style="--d: 200ms">
+        <div class="cta-pill-group reveal-hero" style="--d: 160ms">
           <a href="#featured" class="apple-pill solid" id="hero-browse-btn">
             <span>Browse projects</span>
             <span aria-hidden="true">&#8595;</span>
@@ -186,46 +183,16 @@
             <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
               <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
             </svg>
-            <span>Watch the film</span>
+            <span>Watch film</span>
             <span class="film-btn-duration">1:23</span>
           </button>
-          <a
-            href="https://github.com/elim316"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="apple-pill subtle"
-            id="hero-github-link"
-          >
-            <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-            </svg>
-            <span>GitHub (@elim316) &#8599;</span>
-          </a>
-          <a
-            href="https://linkedin.com/in/eliaslim"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="apple-pill subtle"
-            id="hero-linkedin-link"
-          >
-            <svg class="brand-icon icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
-            </svg>
-            <span>LinkedIn &#8599;</span>
-          </a>
-          <a
-            href="https://scholar.google.com/citations?user=f2hfYeoAAAAJ"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="apple-pill subtle"
-            id="hero-scholar-link"
-          >
-            <svg class="brand-icon icon-scholar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"></path>
-            </svg>
-            <span>Google Scholar &#8599;</span>
-          </a>
         </div>
+
+        <nav class="hero-quiet-links reveal-hero" style="--d: 200ms" aria-label="External profiles">
+          <a href="https://github.com/elim316" target="_blank" rel="noopener noreferrer" id="hero-github-link">GitHub (@elim316) &#8599;</a>
+          <a href="https://linkedin.com/in/eliaslim" target="_blank" rel="noopener noreferrer" id="hero-linkedin-link">LinkedIn &#8599;</a>
+          <a href="https://scholar.google.com/citations?user=f2hfYeoAAAAJ" target="_blank" rel="noopener noreferrer" id="hero-scholar-link">Google Scholar &#8599;</a>
+        </nav>
       </div>
 
       <button
@@ -250,192 +217,55 @@
          1. Interactive Career & Education Profile Stage (#about)
             (Light Mode, Scroll-Animated Career & Education Browser Window)
          ====================================================================== -->
-    <section class="hero-stage profile-stage" id="about" data-section-target="top">
-      <!-- Sculpted Metallic Backdrop Typography + Unified macOS Browser Window Stage -->
-      <div class="hero-visual-stage reveal-hero" style="--d: 280ms">
-        <div class="metallic-wordmark" id="hero-wordmark" aria-hidden="true">
-          PROFILE
+    <!-- ======================================================================
+         1. Editorial Profile & Background (#about)
+         ====================================================================== -->
+    <section class="hero-stage profile-stage about-editorial-section" id="about" data-section-target="top">
+      <div class="container about-editorial-inner reveal-hero" style="--d: 180ms">
+        <div class="about-editorial-bar">
+          <div class="about-editorial-tabs" id="about-chapter-tabs" role="tablist" aria-label="Career and education summary tabs">
+            <button type="button" class="editorial-tab active" data-about-tab="google" role="tab" aria-selected="true">Google Cloud</button>
+            <button type="button" class="editorial-tab" data-about-tab="grab" role="tab" aria-selected="false">Grab</button>
+            <button type="button" class="editorial-tab" data-about-tab="astar" role="tab" aria-selected="false">A*STAR</button>
+            <button type="button" class="editorial-tab" data-about-tab="beyond" role="tab" aria-selected="false">Education</button>
+          </div>
+          <button type="button" class="stage-listen-btn" data-listen-stage="0" aria-pressed="false" aria-label="Listen to profile audio summary">
+            <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
+            <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
+            <span class="stage-listen-label">Listen</span>
+          </button>
         </div>
 
-        <div class="hardware-deck" id="about-hardware-deck">
-          <div class="hardware-bezel browser-window-bezel">
-            <div class="bezel-top-bar browser-top-bar">
-              <div class="bezel-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-
-              <div class="browser-tab-strip" id="about-chapter-tabs" role="tablist" aria-label="Interactive career and education tabs">
-                <button type="button" class="browser-tab active" data-about-tab="google" role="tab" aria-selected="true">
-                  <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-                    <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-                  </svg>
-                  <span>Google Cloud</span>
-                </button>
-                <button type="button" class="browser-tab" data-about-tab="grab" role="tab" aria-selected="false">
-                  <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect width="24" height="24" rx="6" fill="#00B14F"/>
-                    <path d="M16.5 11.2h-4.3v2.1h2.2c-.3 1.2-1.3 2-2.6 2-1.7 0-3-1.3-3-3.1s1.3-3.1 3-3.1c.9 0 1.7.4 2.2 1l1.6-1.5C14.6 7.6 13.3 7 11.8 7 8.9 7 6.5 9.3 6.5 12.2s2.4 5.2 5.3 5.2c3 0 5-2.1 5-5 0-.4 0-.8-.3-1.2z" fill="#ffffff"/>
-                  </svg>
-                  <span>Grab</span>
-                </button>
-                <button type="button" class="browser-tab" data-about-tab="astar" role="tab" aria-selected="false">
-                  <img class="brand-icon brand-icon-img" src="astar-logo.png" alt="" aria-hidden="true" />
-                  <span>A*STAR</span>
-                </button>
-                <button type="button" class="browser-tab" data-about-tab="beyond" role="tab" aria-selected="false">
-                  <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
-                    <rect width="24" height="24" rx="6" fill="#00539B"/>
-                    <path d="M12 5L4 9l8 4 6.5-3.25V14.5h1.5V9L12 5zm-5 6.75v3.5L12 18l5-2.75v-3.5L12 14.5l-5-2.75z" fill="#ffffff"/>
-                  </svg>
-                  <span>Education</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="browser-single-pane">
-              <div class="pane-header">
-                <span class="pane-label" id="about-pane-label">CLOUD RUN, GEMINI PLATFORM &amp; AGENT TOOLING</span>
-                <span class="pane-badge" id="about-pane-badge">Google Singapore</span>
-              </div>
-
-              <!-- Dynamic Animated SVG Stage (Switched by JS) -->
-              <div class="about-svg-stage" id="about-svg-stage">
-                <!-- Chapter 01: Google Cloud & AI (Default Visible) -->
-                <svg class="hero-deck-svg about-scene is-active" data-about-scene="google" viewBox="0 0 380 120" aria-hidden="true">
-                  <text x="48" y="18" text-anchor="middle" class="deck-svg-label">SECURITY</text>
-                  <text x="180" y="18" text-anchor="middle" class="deck-svg-label">CLOUD BACKEND</text>
-                  <text x="322" y="18" text-anchor="middle" class="deck-svg-label">AI MODELS</text>
-                  <path class="trace-edge" d="M 74 58 L 144 58" />
-                  <path class="trace-edge" d="M 216 58 L 286 40" />
-                  <path class="trace-edge" d="M 216 58 L 286 80" />
-                  <path class="trace-packet hero-stream" d="M 74 58 L 144 58" />
-                  <path class="trace-packet hero-stream" d="M 216 58 L 286 40" />
-                  <path class="trace-packet hero-stream" d="M 216 58 L 286 80" />
-                  <rect class="deck-node" x="16" y="42" width="58" height="32" rx="7" />
-                  <text x="45" y="61" text-anchor="middle" class="visual-label">FIREWALL</text>
-                  <rect class="deck-node active-ring" x="144" y="38" width="72" height="40" rx="8" />
-                  <text x="180" y="61" text-anchor="middle" class="visual-badge">CLOUD RUN</text>
-                  <rect class="deck-node active-ring" x="286" y="24" width="76" height="28" rx="6" />
-                  <text x="324" y="41" text-anchor="middle" class="visual-label">GEMINI AI</text>
-                  <rect class="deck-node" x="286" y="66" width="76" height="28" rx="6" />
-                  <text x="324" y="83" text-anchor="middle" class="visual-label">TRACER</text>
-                  <text x="190" y="110" text-anchor="middle" class="deck-svg-sub">Enterprise AI Systems &amp; 4,000+ Engineers Trained</text>
-                </svg>
-
-                <!-- Chapter 02: Grab -->
-                <svg class="hero-deck-svg about-scene" data-about-scene="grab" viewBox="0 0 380 120" aria-hidden="true">
-                  <text x="44" y="18" text-anchor="middle" class="deck-svg-label">TRAFFIC</text>
-                  <text x="182" y="18" text-anchor="middle" class="deck-svg-label">SAFETY CONTROLS</text>
-                  <text x="322" y="18" text-anchor="middle" class="deck-svg-label">FRAUD CHECK</text>
-                  <path class="trace-edge" d="M 64 58 L 138 58" />
-                  <path class="trace-edge" d="M 226 58 L 284 58" />
-                  <path class="trace-packet hero-stream" d="M 64 58 L 138 58" />
-                  <path class="trace-packet hero-stream" d="M 226 58 L 284 58" />
-                  <circle class="deck-node" cx="44" cy="58" r="16" />
-                  <text x="44" y="61" text-anchor="middle" class="visual-label">APP</text>
-                  <rect class="deck-node active-ring" x="138" y="36" width="88" height="44" rx="8" />
-                  <text x="182" y="55" text-anchor="middle" class="visual-badge">GO SERVICE</text>
-                  <text x="182" y="69" text-anchor="middle" class="visual-label">RATE LIMIT</text>
-                  <rect class="deck-node active-ring" x="284" y="36" width="76" height="44" rx="8" />
-                  <text x="322" y="55" text-anchor="middle" class="visual-label">RISK ENGINE</text>
-                  <text x="322" y="69" text-anchor="middle" class="visual-badge">Real-Time</text>
-                  <text x="190" y="110" text-anchor="middle" class="deck-svg-sub">High-speed fraud protection services in Go at Grab</text>
-                </svg>
-
-                <!-- Chapter 03: A*STAR AI Research -->
-                <svg class="hero-deck-svg about-scene" data-about-scene="astar" viewBox="0 0 380 120" aria-hidden="true">
-                  <path class="trace-edge" d="M 104 34 L 138 34" />
-                  <path class="trace-edge" d="M 242 34 L 276 34" />
-                  <path class="trace-packet hero-stream" d="M 104 34 L 138 34" />
-                  <path class="trace-packet hero-stream" d="M 242 34 L 276 34" />
-                  <rect class="deck-node" x="16" y="16" width="88" height="36" rx="7" />
-                  <text x="60" y="31" text-anchor="middle" class="visual-label">01: SENSORS</text>
-                  <text x="60" y="43" text-anchor="middle" class="deck-svg-label">Battery Data</text>
-                  <rect class="deck-node active-ring" x="138" y="14" width="104" height="40" rx="8" />
-                  <text x="190" y="31" text-anchor="middle" class="visual-badge">02: AI RANGE</text>
-                  <text x="190" y="44" text-anchor="middle" class="visual-label">95.2% Accurate</text>
-                  <rect class="deck-node active-ring" x="276" y="16" width="88" height="36" rx="7" />
-                  <text x="320" y="31" text-anchor="middle" class="visual-badge">03: REASONS</text>
-                  <text x="320" y="43" text-anchor="middle" class="deck-svg-label">Voltage &amp; Heat</text>
-                  <path
-                    class="ci-band"
-                    d="M 24 62 Q 130 68, 225 78 T 356 88 L 356 100 Q 225 90, 130 80 T 24 74 Z"
-                    fill="var(--accent)"
-                  />
-                  <path
-                    d="M 24 68 Q 130 74, 225 84 T 356 94"
-                    fill="none"
-                    stroke="var(--accent)"
-                    stroke-width="2.2"
-                  />
-                  <path
-                    class="trace-packet hero-stream"
-                    d="M 24 68 Q 130 74, 225 84 T 356 94"
-                  />
-                  <circle class="deck-node active-ring" cx="130" cy="74" r="4.5" />
-                  <circle class="deck-node active-ring" cx="225" cy="84" r="4.5" />
-                  <text x="190" y="113" text-anchor="middle" class="deck-svg-sub">First-author IEEE research predicting battery lifespan with confidence bounds</text>
-                </svg>
-
-                <!-- Chapter 04: Education -->
-                <svg class="hero-deck-svg about-scene" data-about-scene="beyond" viewBox="0 0 380 120" aria-hidden="true">
-                  <path class="trace-edge" d="M 124 53 L 134 53" />
-                  <path class="trace-edge" d="M 246 53 L 256 53" />
-                  <path class="trace-packet hero-stream" d="M 124 53 L 134 53" />
-                  <path class="trace-packet hero-stream" d="M 246 53 L 256 53" />
-                  <rect class="deck-node active-ring" x="12" y="16" width="112" height="74" rx="8" />
-                  <text x="68" y="34" text-anchor="middle" class="visual-badge">GLASGOW &amp; SIT</text>
-                  <text x="68" y="51" text-anchor="middle" class="visual-label">BSc (Hons) CS</text>
-                  <text x="68" y="66" text-anchor="middle" class="visual-label">Second Upper</text>
-                  <text x="68" y="80" text-anchor="middle" class="deck-svg-label">2022 to 2025</text>
-
-                  <rect class="deck-node active-ring" x="134" y="16" width="112" height="74" rx="8" />
-                  <text x="190" y="34" text-anchor="middle" class="visual-badge">4X HACKATHONS</text>
-                  <text x="190" y="51" text-anchor="middle" class="visual-label">Google Agent Lab</text>
-                  <text x="190" y="66" text-anchor="middle" class="visual-label">NUS LifeHack</text>
-                  <text x="190" y="80" text-anchor="middle" class="deck-svg-label">AISG &amp; DSTA</text>
-
-                  <rect class="deck-node active-ring" x="256" y="16" width="112" height="74" rx="8" />
-                  <text x="312" y="34" text-anchor="middle" class="visual-badge">OUTSIDE CODE</text>
-                  <text x="312" y="51" text-anchor="middle" class="visual-label">Basketball</text>
-                  <text x="312" y="66" text-anchor="middle" class="visual-label">Pickleball</text>
-                  <text x="312" y="80" text-anchor="middle" class="deck-svg-label">Vintage Thrift</text>
-                  <text x="190" y="110" text-anchor="middle" class="deck-svg-sub">Honours Computer Science degree, hackathon honours &amp; court sports</text>
-                </svg>
-              </div>
-
-              <p class="about-live-story" id="about-live-story">
-                Customer Engineer at Google Singapore architecting secure Cloud Run and Gemini platform systems, creator of Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon), and technical lead showcasing FoldRun (Gemini and ADK orchestration of AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer) while training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.
-              </p>
-
-              <div class="browser-single-footer">
-                <div class="about-inline-tags" id="about-inline-tags">
-                  <span class="stack-tag" id="about-tag-1">Antigravity Tracer (1st Place)</span>
-                  <span class="stack-tag" id="about-tag-2">FoldRun (3D AlphaFold + Gemini)</span>
-                  <span class="stack-tag" id="about-tag-3">4,000+ Engineers Trained</span>
-                </div>
-
-                <div class="about-pane-actions">
-                  <button type="button" class="about-next-tab-btn" id="about-next-tab-btn">
-                    <span id="about-next-tab-label">Next tab: Grab &#8594;</span>
-                  </button>
-                  <a href="#showcase-agent-tracer" class="about-scroll-pill">
-                    <span>Featured &#8595;</span>
-                  </a>
-                </div>
-              </div>
+        <div class="about-editorial-grid">
+          <div class="about-editorial-copy">
+            <p class="about-editorial-meta">
+              <span id="about-pane-badge">Google Singapore</span>
+              <span class="meta-slash" aria-hidden="true">/</span>
+              <span id="about-pane-label">Cloud Run, Gemini platform, and agent tooling</span>
+            </p>
+            <p class="about-live-story about-editorial-lead" id="about-live-story">
+              I focus on the gap between an AI demo and something engineers trust in production: tracing multi-agent runs, checking outputs against real sources, and running hands-on cloud workshops across Singapore.
+            </p>
+            <div class="about-editorial-links">
+              <button type="button" class="apple-text-link about-next-tab-btn" id="about-next-tab-btn">
+                <span id="about-next-tab-label">Next: Grab &#8594;</span>
+              </button>
+              <a href="#showcase-agent-tracer" class="apple-text-link">Featured demos &#8595;</a>
+              <a href="#journey" class="apple-text-link">Full timeline &#8595;</a>
             </div>
           </div>
+
+          <aside class="about-editorial-aside" aria-label="Selected highlights">
+            <!-- Optional portrait slot: save portrait.jpg in the repo root and uncomment below -->
+            <!-- <img src="portrait.jpg" alt="Elias Lim" class="about-portrait" width="180" height="180" loading="eager" /> -->
+            <ul class="about-facts-list" id="about-inline-tags">
+              <li id="about-tag-1">1st Place, Google AI Agent Lab Hackathon</li>
+              <li id="about-tag-2">FoldRun showcase (AlphaFold and Gemini)</li>
+              <li id="about-tag-3">4,000+ engineers trained across SG</li>
+            </ul>
+          </aside>
         </div>
       </div>
-
-      <a href="#journey" class="scroll-cue" aria-label="Scroll down to career experience, key highlights, and featured repositories">
-        <span>Scroll down to explore experience and repositories</span>
-        <span class="scroll-chevron" aria-hidden="true">&#8595;</span>
-      </a>
     </section>
 
     <!-- ======================================================================
@@ -443,21 +273,11 @@
          ====================================================================== -->
     <section id="journey" class="section container" data-section-target="journey">
       <div class="section-header reveal-on-scroll">
-        <div>
-          <h2 class="section-title">Experience</h2>
-          <p class="section-subtitle">
-            Engineering roles across cloud infrastructure, backend systems, and applied AI research.
-          </p>
-        </div>
+        <h2 class="section-title">Experience</h2>
       </div>
 
       <div class="timeline-list" id="timeline-list">
-        <div class="timeline-spine" aria-hidden="true">
-          <div class="timeline-spine-fill" id="timeline-spine-fill"></div>
-        </div>
-
         <div class="timeline-item reveal-on-scroll is-lit" id="milestone-gcloud">
-          <span class="timeline-node-dot" aria-hidden="true"></span>
           <div class="timeline-meta">
             <span class="timeline-year">Apr 2026 to Present</span>
             <span class="timeline-tag">
@@ -467,28 +287,21 @@
           </div>
           <div class="timeline-content">
             <h3 class="timeline-title">Customer Engineer at Google</h3>
-            <p class="timeline-desc">
-              Architecting secure cloud and agentic AI workflows on Cloud Run, the Gemini platform, and Terraform. Built the native Antigravity Agent Tracer execution visualiser and two-by-two Antigravity Harness workspace with live 200k context telemetry (awarded 1st Place at Google's AI Agent Lab Hackathon 2026). Manned the Gemini for Science showcase booth at A*STAR's Champions of AI launch demonstrating FoldRun (a conversational Google ADK and Gemini agent orchestrating AlphaFold 2/3, OpenFold 3, and Boltz-2 with an interactive 3Dmol.js protein viewer and pLDDT/PAE structural analysis), delivered no-code Gemini faculty showcases at NTU, and led AI buildathons training over 4,000 engineers and students across NTU, GovTech, DBS Bank, and A*STAR.
-            </p>
+            <ul class="timeline-bullets">
+              <li>Architect cloud and agent workflows on Cloud Run, the Gemini platform, and Terraform.</li>
+              <li>Built Antigravity Agent Tracer and a two-by-two Harness workspace with 200k token telemetry, winning 1st Place at Google's AI Agent Lab Hackathon 2026.</li>
+              <li>Demonstrated FoldRun (Google ADK and Gemini orchestrating AlphaFold 2/3, OpenFold 3, and Boltz-2 with 3Dmol.js) at A*STAR, ran NTU faculty showcases, and trained over 4,000 engineers across NTU, GovTech, DBS Bank, and A*STAR.</li>
+            </ul>
             <div class="timeline-proof-row" aria-label="Google Singapore related systems">
-              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-agent-tracer">
-                <span>Agent Tracer Sandbox &#8595;</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-algo-studio">
-                <span>Algo Studio Live PWA +</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-meeting-prep">
-                <span>Meeting Dossier Sandbox &#8595;</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#leadership-strip">
-                <span>4x Hackathon Honours &#8595;</span>
-              </button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-agent-tracer">Agent Tracer &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-algo-studio">Algo Studio +</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-meeting-prep">Meeting Dossier &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#leadership-strip">4x Hackathon honours &#8595;</button>
             </div>
           </div>
         </div>
 
         <div class="timeline-item reveal-on-scroll" id="milestone-grab">
-          <span class="timeline-node-dot" aria-hidden="true"></span>
           <div class="timeline-meta">
             <span class="timeline-year">Jan 2026 to Mar 2026</span>
             <span class="timeline-tag">
@@ -498,22 +311,19 @@
           </div>
           <div class="timeline-content">
             <h3 class="timeline-title">Trust Software Engineer at Grab</h3>
-            <p class="timeline-desc">
-              Built scalable Golang backend services for real-time fraud detection, implementing runtime control mechanisms such as feature flags and rate limiting on petabyte-scale risk infrastructure. Expanded automated unit test coverage, resolved production defects, and contributed to architecture and code reviews across Agile sprints.
-            </p>
+            <ul class="timeline-bullets">
+              <li>Built Go backend services for real-time fraud detection across petabyte-scale risk infrastructure.</li>
+              <li>Added runtime controls including feature flags and rate limiting to keep deployments reversible under live load.</li>
+              <li>Expanded unit test coverage, resolved production defects, and took part in design and code reviews.</li>
+            </ul>
             <div class="timeline-proof-row" aria-label="Grab Singapore related systems">
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-multi-cloud-serverless">
-                <span>Inspect Cloud &amp; Go Architecture +</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#projects-fullstack">
-                <span>Backend &amp; Cloud Repos &#8595;</span>
-              </button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-multi-cloud-serverless">Cloud &amp; Go architecture +</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#projects-fullstack">Backend repos &#8595;</button>
             </div>
           </div>
         </div>
 
         <div class="timeline-item reveal-on-scroll" id="milestone-astar">
-          <span class="timeline-node-dot" aria-hidden="true"></span>
           <div class="timeline-meta">
             <span class="timeline-year">Sep 2024 to May 2025</span>
             <span class="timeline-tag">
@@ -522,23 +332,20 @@
             </span>
           </div>
           <div class="timeline-content">
-            <h3 class="timeline-title">AI Research Intern at A*STAR (Agency for Science, Technology and Research)</h3>
-            <p class="timeline-desc">
-              Designed and implemented a unified uncertainty-aware deep learning framework for battery State-of-Health estimation that quantifies both model and data uncertainty alongside model-agnostic explainability (SHAP and LIME). First author of "A Unified Framework for Interpretable and Uncertainty-Aware Battery State of Health Estimation Using Deep Neural Networks" (APSIPA ASC 2025 / IEEE Xplore).
-            </p>
+            <h3 class="timeline-title">AI Research Intern at A*STAR</h3>
+            <ul class="timeline-bullets">
+              <li>Built an uncertainty-aware deep learning framework for battery state-of-health estimation, separating model and data uncertainty.</li>
+              <li>Paired Adaptive Conformal Inference (95.2% empirical coverage, 0.012 ECE) with SHAP and LIME explanations across McMaster and Oxford cells.</li>
+              <li>Published as first author at APSIPA ASC 2025 in IEEE Xplore (Doc 11249263).</li>
+            </ul>
             <div class="timeline-proof-row" aria-label="A*STAR Singapore related research">
-              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-uq-xai">
-                <span>Launch Battery Digital Twin &#8595;</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#pub-battery-xai">
-                <span>IEEE Xplore Paper (95.2% PICP) &#8595;</span>
-              </button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-uq-xai">Battery digital twin &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#pub-battery-xai">IEEE paper &#8595;</button>
             </div>
           </div>
         </div>
 
         <div class="timeline-item reveal-on-scroll" id="milestone-education">
-          <span class="timeline-node-dot" aria-hidden="true"></span>
           <div class="timeline-meta">
             <span class="timeline-year">Aug 2022 to May 2025</span>
             <span class="timeline-tag">
@@ -547,20 +354,14 @@
             </span>
           </div>
           <div class="timeline-content">
-            <h3 class="timeline-title">BSc (Hons) Computer Science (Second Upper Class), University of Glasgow &amp; SIT</h3>
+            <h3 class="timeline-title">BSc (Hons) Computer Science, University of Glasgow &amp; SIT</h3>
             <p class="timeline-desc">
-              Awarded 2nd Place Overall at NUS, Singtel, and Millennium Management LifeHack 2025 (EduVerse), Overall Best (Intermediate) and Most Impactful at the AI Singapore, SMU, and CyberYouthSG Hackathon, and Semifinalist at DSTA BrainHack 2024 TIL-AI (Autonomous Air Defence System).
+              Second Upper Class Honours. Placed at NUS LifeHack 2025 (2nd Overall), AI Singapore Hackathon (Overall Best and Most Impactful), and DSTA BrainHack 2024 (Semifinalist).
             </p>
-            <div class="timeline-proof-row" aria-label="University & Hackathon systems">
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-eduverse">
-                <span>EduVerse (2nd Place LifeHack) +</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-mindsync">
-                <span>MINDSync (Overall Best AISG) +</span>
-              </button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-operation-guardian">
-                <span>Autonomous Air Defence (DSTA) +</span>
-              </button>
+            <div class="timeline-proof-row" aria-label="University and Hackathon systems">
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-eduverse">EduVerse +</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-mindsync">MINDSync +</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-operation-guardian">Autonomous Air Defence +</button>
             </div>
           </div>
         </div>
@@ -598,43 +399,16 @@
         </div>
       </div>
 
-      <!-- Apple "By the Numbers" Spec Bento Subsection -->
+      <!-- Borderless Key Metrics Strip -->
       <div class="section-header by-numbers-header reveal-on-scroll" id="by-the-numbers">
-        <div>
-          <h2 class="section-title">By the numbers</h2>
-          <p class="section-subtitle">Select any metric to open the matching project.</p>
-        </div>
-
-        <!-- [BENTO COMPARE TOGGLE HIDDEN: UNCOMMENT THIS BLOCK TO RESTORE BEFORE VS AFTER TOGGLE]
-        <div class="bento-compare-bar" id="bento-compare-bar" role="tablist" aria-label="Compare automated AI systems vs traditional baseline">
-          <button
-            type="button"
-            class="bento-compare-btn active"
-            data-compare-mode="after"
-            role="tab"
-            aria-selected="true"
-          >
-            With Automated AI Systems
-          </button>
-          <button
-            type="button"
-            class="bento-compare-btn"
-            data-compare-mode="before"
-            role="tab"
-            aria-selected="false"
-          >
-            Traditional Baseline (Before)
-          </button>
-        </div>
-        -->
+        <h2 class="section-title">By the numbers</h2>
       </div>
 
-      <!-- Monochrome Apple Spec Bento Grid -->
       <div class="apple-bento-specs reveal-on-scroll" id="bento-specs-grid">
         <button type="button" class="bento-spec-tile" data-bento-target="#inspect-agent-tracer">
           <span class="bento-spec-eyebrow">Agent visibility</span>
           <span class="bento-spec-stat stat-blue" id="bento-stat-1">200k</span>
-          <span class="bento-spec-caption" id="bento-cap-1">Live step timeline and 200k token memory bar inside Antigravity Harness.</span>
+          <span class="bento-spec-caption" id="bento-cap-1">Token memory bar and live step timeline inside Antigravity Harness.</span>
         </button>
 
         <button type="button" class="bento-spec-tile" data-bento-target="#about-google">
@@ -645,14 +419,14 @@
 
         <button type="button" class="bento-spec-tile" data-bento-target="#projects-agentic">
           <span class="bento-spec-eyebrow">Fact verification</span>
-          <span class="bento-spec-stat stat-emerald" id="bento-stat-3">100%</span>
-          <span class="bento-spec-caption" id="bento-cap-3">36 automated checks verifying every link and speaker role before sending briefings.</span>
+          <span class="bento-spec-stat stat-emerald" id="bento-stat-3">36/36</span>
+          <span class="bento-spec-caption" id="bento-cap-3">Automated checks verifying every link and speaker role before sending briefings.</span>
         </button>
 
         <button type="button" class="bento-spec-tile" data-bento-target="#projects-ml">
           <span class="bento-spec-eyebrow">Published research</span>
           <span class="bento-spec-stat stat-amber" id="bento-stat-4">95.2%</span>
-          <span class="bento-spec-caption" id="bento-cap-4">Calibrated confidence range for battery health forecasts in IEEE Xplore.</span>
+          <span class="bento-spec-caption" id="bento-cap-4">Calibrated confidence coverage for battery health forecasts in IEEE Xplore.</span>
         </button>
       </div>
     </section>
@@ -815,7 +589,7 @@
             <article class="highlight-card" data-highlight-target="#inspect-foldrun-showcase">
               <div class="highlight-card-copy">
                 <div class="highlight-top-meta">
-                  <span class="highlight-eyebrow">GEMINI AI FOR SCIENCE</span>
+                  <span class="highlight-eyebrow">GEMINI FOR SCIENCE</span>
                   <span class="highlight-stat-pill">A*STAR Champions Showcase</span>
                 </div>
                 <div class="highlight-stat-hero-row">
@@ -1002,92 +776,78 @@
       -->
 
       <!-- Repo Showcase 01: Antigravity Agent Tracer & Harness -->
-      <section class="repo-showcase surface-white scroll-stage" id="showcase-agent-tracer">
-        <div class="hero-copy">
-          <h2 class="hero-headline stage-hero-headline">Antigravity Agent Tracer &amp; Harness</h2>
-          <p class="hero-subhead">
-            Awarded 1st Place at Google's AI Agent Lab Hackathon 2026. Watch every step an AI agent takes live, from user prompt and planning to tool calls and subagents, inside a unified workspace with a 200k token memory meter.
-          </p>
-          <div class="cta-pill-group">
-            <a
-              href="sandbox/agent-tracer/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill solid"
-              id="tracer-launch-sandbox-cta"
-            >
-              <span>Launch Live Sandbox &#8599;</span>
-            </a>
-            <button type="button" class="apple-pill outline" id="tracer-watch-film-btn">
-              <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
-              </svg>
-              <span>Watch the film</span>
-              <span class="film-btn-duration">1:11</span>
-            </button>
-            <a
-              href="https://github.com/elim316/Antigravity-Agent-Tracer-Plugin"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              <span>View Agent Tracer Repo &#8599;</span>
-            </a>
-            <a
-              href="https://github.com/elim316/Antigravity-Harness"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              <span>View Antigravity Harness Repo &#8599;</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          <div class="metallic-wordmark" aria-hidden="true">
-            TRACER
+      <section class="repo-showcase surface-white scroll-stage showcase-editorial showcase-wide" id="showcase-agent-tracer">
+        <div class="showcase-shell">
+          <div class="hero-copy showcase-copy">
+            <h2 class="hero-headline stage-hero-headline">Antigravity Agent Tracer &amp; Harness</h2>
+            <p class="hero-subhead">
+              1st Place at Google's AI Agent Lab Hackathon 2026. Streams raw agent transcripts into a live multi-agent graph with tool calls, code diffs, and a 200k token memory bar.
+            </p>
+            <div class="showcase-action-bar">
+              <a
+                href="sandbox/agent-tracer/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-pill solid"
+                id="tracer-launch-sandbox-cta"
+              >
+                <span>Launch sandbox &#8599;</span>
+              </a>
+              <button type="button" class="apple-text-link showcase-inline-btn" id="tracer-watch-film-btn">
+                <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                </svg>
+                <span>Watch film (1:11)</span>
+              </button>
+              <a
+                href="https://github.com/elim316/Antigravity-Agent-Tracer-Plugin"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >Tracer repo &#8599;</a>
+              <a
+                href="https://github.com/elim316/Antigravity-Harness"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >Harness repo &#8599;</a>
+              <button type="button" class="stage-listen-btn" data-listen-stage="1" aria-pressed="false" aria-label="Listen to Agent Tracer audio summary">
+                <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
+                <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
+                <span class="stage-listen-label">Listen</span>
+              </button>
+            </div>
           </div>
 
-          <div class="hardware-deck stage-deck" id="flagship-tracer-sandbox">
-            <div class="hardware-bezel browser-window-bezel">
-              <div class="bezel-top-bar browser-top-bar">
-                <div class="bezel-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
-                </div>
-                <div class="browser-tab-strip" role="tablist" aria-label="Agent Tracer workspace tabs">
-                  <button type="button" class="browser-tab active" data-tracer-tab="timeline" role="tab" aria-selected="true">
-                    <span>Execution Timeline</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-tracer-tab="memory" role="tab" aria-selected="false">
-                    <span>200k Memory Meter</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-tracer-tab="sandbox" role="tab" aria-selected="false">
-                    <span>Interactive Sandbox</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="browser-single-pane">
-                <!-- Standard Diagram Header (shown on Execution Timeline & 200k Memory Meter tabs) -->
-                <div class="pane-header" id="tracer-diagram-header">
-                  <span class="pane-label" id="tracer-pane-label">LIVE AGENT STEP VISUALISER (CLICK ANY STEP)</span>
-                  <div class="pane-header-right">
-                    <span class="pane-badge" id="flagship-tracer-readout">Step 02: AI Planner (640ms)</span>
-                    <button type="button" class="pane-launch-sandbox-btn" id="tracer-switch-to-sandbox-btn">
-                      <span>Try Interactive Sandbox &#8594;</span>
+          <div class="hero-visual-stage showcase-stage">
+            <div class="hardware-deck stage-deck" id="flagship-tracer-sandbox">
+              <div class="hardware-bezel browser-window-bezel">
+                <div class="bezel-top-bar browser-top-bar">
+                  <div class="browser-tab-strip" role="tablist" aria-label="Agent Tracer workspace tabs">
+                    <button type="button" class="browser-tab active" data-tracer-tab="sandbox" role="tab" aria-selected="true">
+                      <span>Interactive sandbox</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-tracer-tab="memory" role="tab" aria-selected="false">
+                      <span>200k memory meter</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-tracer-tab="timeline" role="tab" aria-selected="false">
+                      <span>Execution flow</span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Integrated Tab-Box Sandbox Console & Guide (shown when Interactive Sandbox tab is selected) -->
-                <div class="tracer-sandbox-console" id="tracer-sandbox-console" style="display: none;">
+                <div class="browser-single-pane">
+                  <div class="pane-header" id="tracer-diagram-header" style="display: none;">
+                    <span class="pane-label" id="tracer-pane-label">INTERACTIVE AGENT TRACER WORKSPACE</span>
+                    <div class="pane-header-right">
+                      <span class="pane-badge" id="flagship-tracer-readout">Client-side sandbox</span>
+                      <button type="button" class="pane-launch-sandbox-btn" id="tracer-switch-to-sandbox-btn">
+                        <span>Open sandbox &#8594;</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="tracer-sandbox-console" id="tracer-sandbox-console" style="display: flex;">
                   <div class="tracer-console-top">
                     <div class="tracer-console-scenarios" role="tablist" aria-label="Select sample agent trace">
                       <span class="tracer-console-kicker">CHOOSE EXAMPLE:</span>
@@ -1124,8 +884,8 @@
                 </div>
 
                 <div class="about-svg-stage">
-                  <!-- Tab 1: Execution Timeline (Explanation & Overview - Active by default) -->
-                  <div class="about-scene is-active" data-tracer-scene="timeline">
+                  <!-- Tab 3: Execution Flow (Secondary Overview Tab) -->
+                  <div class="about-scene" data-tracer-scene="timeline">
                     <svg class="hero-deck-svg" viewBox="0 0 380 116" aria-hidden="true">
                       <path class="trace-edge" d="M 96 58 L 136 58" />
                       <path class="trace-edge" d="M 244 46 L 274 34" />
@@ -1208,12 +968,14 @@
                     </svg>
                   </div>
 
-                  <!-- Tab 3: Interactive Sandbox (Last Tab) -->
-                  <div class="about-scene tracer-sandbox-scene" data-tracer-scene="sandbox">
+                  <!-- Tab 1: Interactive Sandbox (Active by default) -->
+                  <div class="about-scene tracer-sandbox-scene is-active" data-tracer-scene="sandbox">
                     <iframe
                       id="tracer-embedded-iframe"
                       class="tracer-sandbox-frame"
+                      loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+                      src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261130e"
                       data-src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Agent Tracer Sandbox"
                     ></iframe>
@@ -1221,85 +983,78 @@
                 </div>
 
                 <p class="about-live-story" id="tracer-live-story">
-                  Turns raw background logs into an interactive visual timeline so engineers can inspect every prompt, reasoning step, and tool call at a glance.
+                  Explore three live multi-agent execution runs inside the browser, with subagent drill-down, unified code diffs, and topology views.
                 </p>
 
                 <div class="browser-single-footer">
                   <div class="about-inline-tags">
-                    <span class="stack-tag" id="tracer-tag-1">Visual Step Flow</span>
-                    <span class="stack-tag" id="tracer-tag-2">200k Memory Bar</span>
-                    <span class="stack-tag" id="tracer-tag-3">Zero Cloud Setup</span>
+                    <span class="stack-tag" id="tracer-tag-1">Visual step flow</span>
+                    <span class="stack-tag" id="tracer-tag-2">200k memory bar</span>
+                    <span class="stack-tag" id="tracer-tag-3">Zero cloud setup</span>
                   </div>
 
                   <div class="about-pane-actions">
-                    <button type="button" class="about-next-tab-btn" id="tracer-next-tab-btn">
-                      <span id="tracer-next-tab-label">Next tab: 200k Memory Meter &#8594;</span>
+                    <button type="button" class="apple-text-link about-next-tab-btn" id="tracer-next-tab-btn">
+                      <span id="tracer-next-tab-label">Next tab: 200k memory meter &#8594;</span>
                     </button>
-                    <a href="sandbox/agent-tracer/index.html" target="_blank" rel="noopener noreferrer" class="about-scroll-pill">
-                      <span>Full Sandbox &#8599;</span>
-                    </a>
+                    <a href="sandbox/agent-tracer/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
-      <!-- Repo Showcase 02: Smart Meeting Prep & Dossier Agent -->
-      <section class="repo-showcase surface-alabaster scroll-stage" id="showcase-meeting-prep">
-        <div class="hero-copy">
-          <h2 class="hero-headline stage-hero-headline">Smart Meeting Prep &amp; Dossier Agent</h2>
-          <p class="hero-subhead">
-            Pulls together emails, chats, calendar invites, and documents into clean one-page meeting briefings, backed by 36 automated quality checks so links are never made up.
-          </p>
-          <div class="cta-pill-group">
-            <a
-              href="sandbox/meeting-prep/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill solid"
-            >
-              <span>Launch Live Sandbox &#8599;</span>
-            </a>
-            <a
-              href="https://github.com/elim316/Antigravity-Meeting-Prep-Agent"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>View Dossier Agent Repo &#8599;</span>
-            </a>
-            <a href="#project-meeting-prep-agent" class="apple-pill outline">
-              <span>Technical specs &#8595;</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          <div class="metallic-wordmark" aria-hidden="true">
-            DOSSIER
+      <!-- Repo Showcase 02: Smart Meeting Prep & Dossier Agent (Asymmetric Split: Copy Left, Sandbox Right) -->
+      <section class="repo-showcase surface-alabaster scroll-stage showcase-editorial showcase-split" id="showcase-meeting-prep">
+        <div class="showcase-shell">
+          <div class="hero-copy showcase-copy">
+            <h2 class="hero-headline stage-hero-headline">Smart Meeting Prep &amp; Dossier Agent</h2>
+            <p class="hero-subhead">
+              Pulls emails, chats, calendar invites, and docs into one-page briefings before external calls, checked by 36 automated rules so links are never invented.
+            </p>
+            <div class="showcase-action-bar">
+              <a
+                href="sandbox/meeting-prep/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-pill solid"
+              >
+                <span>Launch sandbox &#8599;</span>
+              </a>
+              <a
+                href="https://github.com/elim316/Antigravity-Meeting-Prep-Agent"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >Repository &#8599;</a>
+              <a href="#project-meeting-prep-agent" class="apple-text-link">Specs &#8595;</a>
+              <button type="button" class="stage-listen-btn" data-listen-stage="2" aria-pressed="false" aria-label="Listen to Meeting Prep audio summary">
+                <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
+                <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
+                <span class="stage-listen-label">Listen</span>
+              </button>
+            </div>
           </div>
 
-          <div class="hardware-deck stage-deck" id="flagship-prep-sandbox">
-            <div class="hardware-bezel browser-window-bezel">
-              <div class="bezel-top-bar browser-top-bar">
-                <div class="bezel-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
+          <div class="hero-visual-stage showcase-stage">
+            <div class="hardware-deck stage-deck" id="flagship-prep-sandbox">
+              <div class="hardware-bezel browser-window-bezel">
+                <div class="bezel-top-bar browser-top-bar">
+                  <div class="browser-tab-strip" role="tablist" aria-label="Meeting Dossier workflow tabs">
+                    <button type="button" class="browser-tab active" data-prep-tab="sandbox" role="tab" aria-selected="true">
+                      <span>Week calendar</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-prep-tab="linter" role="tab" aria-selected="false">
+                      <span>36-check linter</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-prep-tab="pipeline" role="tab" aria-selected="false">
+                      <span>Pipeline</span>
+                    </button>
+                  </div>
                 </div>
-                <div class="browser-tab-strip" role="tablist" aria-label="Meeting Dossier workflow tabs">
-                  <button type="button" class="browser-tab active" data-prep-tab="sandbox" role="tab" aria-selected="true">
-                    <span>Week Calendar</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-prep-tab="linter" role="tab" aria-selected="false">
-                    <span>36-Check Fact Linter</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-prep-tab="pipeline" role="tab" aria-selected="false">
-                    <span>Pipeline Overview</span>
-                  </button>
-                </div>
-              </div>
 
               <div class="browser-single-pane">
                 <div class="pane-header" id="prep-diagram-header" style="display: none;">
@@ -1340,8 +1095,8 @@
                       id="prep-embedded-iframe"
                       class="tracer-sandbox-frame"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261130e"
-                      data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261130e"
+                      src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
+                      data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
                       title="Interactive Meeting Prep Week Calendar"
                     ></iframe>
                   </div>
@@ -1439,80 +1194,72 @@
                   </div>
 
                   <div class="about-pane-actions">
-                    <button type="button" class="about-next-tab-btn" id="prep-next-tab-btn">
-                      <span id="prep-next-tab-label">Next tab: 36-Check Fact Linter &#8594;</span>
+                    <button type="button" class="apple-text-link about-next-tab-btn" id="prep-next-tab-btn">
+                      <span id="prep-next-tab-label">Next tab: 36-check linter &#8594;</span>
                     </button>
-                    <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="about-scroll-pill">
-                      <span>Full Sandbox &#8599;</span>
-                    </a>
+                    <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
-      <!-- Repo Showcase 03: UQ & Explainable AI for Battery Analytics -->
-      <section class="repo-showcase surface-white scroll-stage" id="showcase-uq-xai">
-        <div class="hero-copy">
-          <h2 class="hero-headline stage-hero-headline">Uncertainty &amp; Explainable AI for Battery Health</h2>
-          <p class="hero-subhead">
-            First-author IEEE Xplore paper (APSIPA ASC 2025). Deep learning framework that predicts battery health inside a calibrated 95.2% confidence range and explains which sensor signals drove each forecast.
-          </p>
-          <div class="cta-pill-group">
-            <a
-              href="sandbox/uq-battery/index.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill solid"
-            >
-              <span>Launch Live Sandbox &#8599;</span>
-            </a>
-            <a
-              href="https://github.com/elim316/UQ-XAI-battery-analytics"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.05 11.05 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>View Repository &#8599;</span>
-            </a>
-            <a
-              href="https://ieeexplore.ieee.org/document/11249263"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 2zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
-              <span>Read IEEE Paper &#8599;</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="hero-visual-stage">
-          <div class="metallic-wordmark" aria-hidden="true">
-            RESEARCH
+      <!-- Repo Showcase 03: Battery Health UQ & XAI (Asymmetric Split: Sandbox Left, Copy Right) -->
+      <section class="repo-showcase surface-white scroll-stage showcase-editorial showcase-split showcase-split-reverse" id="showcase-uq-xai">
+        <div class="showcase-shell">
+          <div class="hero-copy showcase-copy">
+            <h2 class="hero-headline stage-hero-headline">Battery health forecasting with uncertainty and XAI</h2>
+            <p class="hero-subhead">
+              First-author IEEE Xplore paper (APSIPA ASC 2025). Wraps battery state-of-health forecasts in a calibrated 95.2% confidence band and traces which sensor signals drove each drop.
+            </p>
+            <div class="showcase-action-bar">
+              <a
+                href="sandbox/uq-battery/index.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-pill solid"
+              >
+                <span>Launch sandbox &#8599;</span>
+              </a>
+              <a
+                href="https://github.com/elim316/UQ-XAI-battery-analytics"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >Repository &#8599;</a>
+              <a
+                href="https://ieeexplore.ieee.org/document/11249263"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >IEEE paper &#8599;</a>
+              <button type="button" class="stage-listen-btn" data-listen-stage="3" aria-pressed="false" aria-label="Listen to battery research audio summary">
+                <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
+                <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
+                <span class="stage-listen-label">Listen</span>
+              </button>
+            </div>
           </div>
 
-          <div class="hardware-deck stage-deck" id="flagship-uq-sandbox">
-            <div class="hardware-bezel browser-window-bezel">
-              <div class="bezel-top-bar browser-top-bar">
-                <div class="bezel-dots" aria-hidden="true">
-                  <span></span><span></span><span></span>
+          <div class="hero-visual-stage showcase-stage">
+            <div class="hardware-deck stage-deck" id="flagship-uq-sandbox">
+              <div class="hardware-bezel browser-window-bezel">
+                <div class="bezel-top-bar browser-top-bar">
+                  <div class="browser-tab-strip" role="tablist" aria-label="Battery confidence level tabs">
+                    <button type="button" class="browser-tab active" data-uq-tab="sandbox" role="tab" aria-selected="true">
+                      <span>Interactive lab</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-uq-tab="aci" role="tab" aria-selected="false">
+                      <span>Conformal calibration</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-uq-tab="overview" role="tab" aria-selected="false">
+                      <span>Pipeline</span>
+                    </button>
+                  </div>
                 </div>
-                <div class="browser-tab-strip" role="tablist" aria-label="Battery confidence level tabs">
-                  <button type="button" class="browser-tab active" data-uq-tab="sandbox" role="tab" aria-selected="true">
-                    <span>Interactive UQ &amp; XAI Lab</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-uq-tab="aci" role="tab" aria-selected="false">
-                    <span>Conformal Calibration (ACI)</span>
-                  </button>
-                  <button type="button" class="browser-tab" data-uq-tab="overview" role="tab" aria-selected="false">
-                    <span>Pipeline Overview</span>
-                  </button>
-                </div>
-              </div>
 
               <div class="browser-single-pane">
                 <div class="pane-header" id="uq-diagram-header" style="display: none;">
@@ -1641,16 +1388,15 @@
                   </div>
 
                   <div class="about-pane-actions">
-                    <button type="button" class="about-next-tab-btn" id="uq-next-tab-btn">
-                      <span id="uq-next-tab-label">Next tab: Conformal Calibration (ACI) &#8594;</span>
+                    <button type="button" class="apple-text-link about-next-tab-btn" id="uq-next-tab-btn">
+                      <span id="uq-next-tab-label">Next tab: Conformal calibration &#8594;</span>
                     </button>
-                    <a href="sandbox/uq-battery/index.html" target="_blank" rel="noopener noreferrer" class="about-scroll-pill">
-                      <span>Full Sandbox &#8599;</span>
-                    </a>
+                    <a href="sandbox/uq-battery/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
                   </div>
                 </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -1663,35 +1409,28 @@
       <div class="closing-cta-card closing-cta-with-phone reveal-on-scroll" id="closing-cta">
         <div class="closing-cta-left">
           <div class="closing-cta-copy">
-            <span class="section-eyebrow">LET'S CONNECT</span>
-            <h3 class="closing-cta-title">Building secure cloud platforms and reliable AI tools.</h3>
+            <h2 class="closing-cta-title">Get in touch</h2>
             <p class="closing-cta-sub">
-              Always happy to chat with engineering leaders, hiring teams, and builders about cloud architecture, backend systems, or applied AI.
+              Happy to talk through cloud architecture, agent tooling, or applied ML with engineering teams and builders.
             </p>
           </div>
-          <div class="cta-pill-group closing-cta-actions">
+          <div class="showcase-action-bar closing-cta-actions">
             <a
               href="https://linkedin.com/in/eliaslim"
               target="_blank"
               rel="noopener noreferrer"
               class="apple-pill solid"
             >
-              <svg class="brand-icon icon-linkedin" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
               <span>Connect on LinkedIn &#8599;</span>
             </a>
             <a
               href="https://github.com/elim316"
               target="_blank"
               rel="noopener noreferrer"
-              class="apple-pill outline"
-            >
-              <svg class="brand-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
-              </svg>
-              <span>View GitHub &#8599;</span>
-            </a>
+              class="apple-text-link"
+            >View GitHub &#8599;</a>
           </div>
-          <p class="iphone-pocket-hint">Drag the 3D pocket card to rotate, or tap any app to jump straight back.</p>
+          <p class="iphone-pocket-hint">Drag the 3D pocket card to rotate, or tap any app to jump back.</p>
         </div>
 
         <!-- Interactive 3D Titanium Pocket Card -->
@@ -1826,12 +1565,7 @@
          ====================================================================== -->
     <section id="projects" class="section container" data-section-target="projects">
       <div class="section-header projects-section-header reveal-on-scroll">
-        <div>
-          <h2 class="section-title">All projects</h2>
-          <p class="section-subtitle">
-            Filter by domain, switch layouts, or open any project for architecture details.
-          </p>
-        </div>
+        <h2 class="section-title">All projects</h2>
       </div>
 
       <div class="projects-controls-row reveal-on-scroll">
@@ -1857,10 +1591,10 @@
           <span class="view-pill-bg" id="view-pill-bg" aria-hidden="true"></span>
           <button
             type="button"
-            class="view-switch-btn active"
+            class="view-switch-btn"
             data-view-mode="showcase"
             id="view-btn-showcase"
-            aria-pressed="true"
+            aria-pressed="false"
             title="Showcase view"
           >
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
@@ -1890,10 +1624,10 @@
           </button>
           <button
             type="button"
-            class="view-switch-btn"
+            class="view-switch-btn active"
             data-view-mode="list"
             id="view-btn-list"
-            aria-pressed="false"
+            aria-pressed="true"
             title="List view"
           >
             <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -1906,7 +1640,7 @@
         </div>
       </div>
 
-      <div id="projects-grid" class="promo-grid" data-view="showcase"></div>
+      <div id="projects-grid" class="promo-grid" data-view="list"></div>
 
       <!-- [COMPARE SYSTEMS HIDDEN: UNCOMMENT THIS BLOCK TO RESTORE SIDE-BY-SIDE ARCHITECTURE COMPARISON]
       <div class="compare-systems-box reveal-on-scroll" id="compare-systems-box" aria-label="Compare two engineering systems side by side">
@@ -1940,7 +1674,7 @@
       <div class="section-header reveal-on-scroll">
         <div>
           <h2 class="section-title">Research</h2>
-          <p class="section-subtitle">Peer-reviewed papers in IEEE Xplore, with one-click BibTeX.</p>
+          <p class="section-subtitle">Peer-reviewed papers in IEEE Xplore.</p>
         </div>
       </div>
 
@@ -1966,7 +1700,7 @@
                 data-pub-drawer="pub-drawer-11249263"
                 aria-expanded="false"
               >
-                <span class="pub-abstract-label">Read Abstract &amp; Results</span>
+                <span class="pub-abstract-label">Read abstract</span>
                 <span class="pub-abstract-chevron" aria-hidden="true">+</span>
               </button>
               <button
@@ -1974,7 +1708,7 @@
                 class="tactile-btn small"
                 data-bento-target="#showcase-uq-xai"
               >
-                <span>Launch Digital Twin</span>
+                <span>Digital twin</span>
                 <span class="arrow-glyph" aria-hidden="true">&#8593;</span>
               </button>
               <a
@@ -1984,7 +1718,7 @@
                 class="tactile-btn small"
                 id="pub-link-11249263"
               >
-                <span>IEEE Paper</span>
+                <span>IEEE paper</span>
                 <span class="arrow-glyph" aria-hidden="true">&#8599;</span>
               </a>
               <a
@@ -2062,7 +1796,7 @@
                 data-pub-drawer="pub-drawer-10892827"
                 aria-expanded="false"
               >
-                <span class="pub-abstract-label">Read Abstract &amp; Results</span>
+                <span class="pub-abstract-label">Read abstract</span>
                 <span class="pub-abstract-chevron" aria-hidden="true">+</span>
               </button>
               <a
@@ -2072,7 +1806,7 @@
                 class="tactile-btn small"
                 id="pub-link-10892827"
               >
-                <span>IEEE Paper</span>
+                <span>IEEE paper</span>
                 <span class="arrow-glyph" aria-hidden="true">&#8599;</span>
               </a>
               <button
@@ -2126,10 +1860,7 @@
          ====================================================================== -->
     <section id="stack" class="section container" data-section-target="stack">
       <div class="section-header reveal-on-scroll">
-        <div>
-          <h2 class="section-title">Technical toolkit</h2>
-          <p class="section-subtitle">Core languages, cloud platforms, and AI frameworks.</p>
-        </div>
+        <h2 class="section-title">Technical toolkit</h2>
       </div>
 
       <div class="tech-quick-filters reveal-on-scroll" aria-label="Quick filter projects by core technology">
@@ -2494,7 +2225,7 @@
       <div class="footer-left">
         <span>Elias Lim</span>
         <span class="footer-sep" aria-hidden="true">/</span>
-        <span class="footer-clock" id="local-time-display">Singapore (GMT+8)</span>
+        <span class="footer-clock" id="local-time-display">Singapore</span>
       </div>
       <div class="footer-links">
         <a href="https://github.com/elim316" target="_blank" rel="noopener noreferrer">
@@ -2513,6 +2244,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261213a"></script>
+  <script src="app.js?v=20261213c"></script>
 </body>
 </html>
