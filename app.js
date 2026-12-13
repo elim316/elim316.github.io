@@ -2831,6 +2831,78 @@
     renderProjects(true);
   }
 
+  function setProjectsView(mode, animate) {
+    const validModes = ["showcase", "grid", "list"];
+    const nextMode = validModes.includes(mode) ? mode : "showcase";
+    const grid = document.getElementById("projects-grid");
+    const switcher = document.getElementById("projects-view-switcher");
+    const pill = document.getElementById("view-pill-bg");
+    const buttons = document.querySelectorAll("#projects-view-switcher .view-switch-btn");
+
+    if (grid) {
+      const prevMode = grid.getAttribute("data-view");
+      grid.setAttribute("data-view", nextMode);
+      if (animate && prevMode && prevMode !== nextMode) {
+        grid.classList.remove("is-view-switching");
+        void grid.offsetWidth;
+        grid.classList.add("is-view-switching");
+      }
+    }
+
+    buttons.forEach((btn) => {
+      const isMatch = btn.getAttribute("data-view-mode") === nextMode;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-pressed", isMatch ? "true" : "false");
+    });
+
+    const activeBtn = document.querySelector("#projects-view-switcher .view-switch-btn.active");
+    syncSlidingPill(switcher, pill, activeBtn);
+
+    try {
+      localStorage.setItem("eliaslim_projects_view_pref", nextMode);
+    } catch (_) {}
+  }
+
+  function initProjectsViewSwitcher() {
+    const switcher = document.getElementById("projects-view-switcher");
+    const pill = document.getElementById("view-pill-bg");
+    const grid = document.getElementById("projects-grid");
+    const buttons = document.querySelectorAll("#projects-view-switcher .view-switch-btn");
+    if (!switcher || !grid || buttons.length === 0) return;
+
+    let savedView = "showcase";
+    try {
+      const stored = localStorage.getItem("eliaslim_projects_view_pref");
+      if (stored === "showcase" || stored === "grid" || stored === "list") {
+        savedView = stored;
+      }
+    } catch (_) {}
+
+    function updateActiveViewPill() {
+      const activeBtn = switcher.querySelector(".view-switch-btn.active");
+      syncSlidingPill(switcher, pill, activeBtn);
+    }
+
+    grid.addEventListener("animationend", (ev) => {
+      if (ev.target === grid && ev.animationName === "projectViewSettle") {
+        grid.classList.remove("is-view-switching");
+      }
+    });
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setProjectsView(btn.getAttribute("data-view-mode") || "showcase", true);
+      });
+    });
+
+    setProjectsView(savedView, false);
+    window.addEventListener("resize", updateActiveViewPill, { passive: true });
+    requestAnimationFrame(updateActiveViewPill);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(updateActiveViewPill);
+    }
+  }
+
   function initFilters() {
     const bar = document.getElementById("filter-bar");
     const pill = document.getElementById("filter-pill-bg");
@@ -6362,9 +6434,9 @@
         durationLabel: "1:23",
         durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261212f",
-        poster: "video/portfolio-film-poster.jpg?v=20261212f",
-        vtt: "video/portfolio-film.vtt?v=20261212f",
+        src: "video/portfolio-film.mp4?v=20261213a",
+        poster: "video/portfolio-film-poster.jpg?v=20261213a",
+        vtt: "video/portfolio-film.vtt?v=20261213a",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
@@ -6965,6 +7037,7 @@
     initFlagshipSandboxes();
     initHeroScrollPhysics();
     initFilters();
+    initProjectsViewSwitcher();
     initNavHighlight();
     initScrollReveal();
     initBibtexButtons();
