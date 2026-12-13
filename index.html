@@ -67,8 +67,8 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207e" />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261212f" />
-  <link rel="stylesheet" href="styles.css?v=20261212f" />
+  <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261213a" />
+  <link rel="stylesheet" href="styles.css?v=20261213a" />
 </head>
 <body>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
@@ -160,10 +160,10 @@
           loop
           playsinline
           preload="auto"
-          poster="video/hero-ambient-poster.jpg?v=20261212f"
+          poster="video/hero-ambient-poster.jpg?v=20261213a"
           aria-hidden="true"
         >
-          <source src="video/hero-ambient.mp4?v=20261212f" type="video/mp4" />
+          <source src="video/hero-ambient.mp4?v=20261213a" type="video/mp4" />
         </video>
         <div class="hero-reel-scrim"></div>
       </div>
@@ -1825,14 +1825,16 @@
          3. Apple 2-Column Product Promo Grid for All Curated Repositories
          ====================================================================== -->
     <section id="projects" class="section container" data-section-target="projects">
-      <div class="section-header reveal-on-scroll">
+      <div class="section-header projects-section-header reveal-on-scroll">
         <div>
           <h2 class="section-title">All projects</h2>
           <p class="section-subtitle">
-            Filter by domain or open any card for full architecture details.
+            Filter by domain, switch layouts, or open any project for architecture details.
           </p>
         </div>
+      </div>
 
+      <div class="projects-controls-row reveal-on-scroll">
         <!-- Segmented Filter Bar with Sliding Indicator -->
         <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by domain">
           <span class="filter-pill-bg" id="filter-pill-bg" aria-hidden="true"></span>
@@ -1849,9 +1851,62 @@
             ML &amp; Research <span class="filter-count" id="count-ml"></span>
           </button>
         </div>
+
+        <!-- Segmented Layout View Switcher (Showcase, Grid, List) -->
+        <div class="view-switcher" id="projects-view-switcher" role="group" aria-label="Change projects layout view">
+          <span class="view-pill-bg" id="view-pill-bg" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="view-switch-btn active"
+            data-view-mode="showcase"
+            id="view-btn-showcase"
+            aria-pressed="true"
+            title="Showcase view"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1.5" y="2" width="13" height="5" rx="1"></rect>
+              <rect x="1.5" y="9" width="5.5" height="5" rx="1"></rect>
+              <rect x="9" y="9" width="5.5" height="5" rx="1"></rect>
+            </svg>
+            <span>Showcase</span>
+          </button>
+          <button
+            type="button"
+            class="view-switch-btn"
+            data-view-mode="grid"
+            id="view-btn-grid"
+            aria-pressed="false"
+            title="3-column grid view"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+              <rect x="1.5" y="2" width="3.5" height="5" rx="0.8"></rect>
+              <rect x="6.25" y="2" width="3.5" height="5" rx="0.8"></rect>
+              <rect x="11" y="2" width="3.5" height="5" rx="0.8"></rect>
+              <rect x="1.5" y="9" width="3.5" height="5" rx="0.8"></rect>
+              <rect x="6.25" y="9" width="3.5" height="5" rx="0.8"></rect>
+              <rect x="11" y="9" width="3.5" height="5" rx="0.8"></rect>
+            </svg>
+            <span>Grid</span>
+          </button>
+          <button
+            type="button"
+            class="view-switch-btn"
+            data-view-mode="list"
+            id="view-btn-list"
+            aria-pressed="false"
+            title="List view"
+          >
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+              <line x1="2" y1="4" x2="14" y2="4"></line>
+              <line x1="2" y1="8" x2="14" y2="8"></line>
+              <line x1="2" y1="12" x2="14" y2="12"></line>
+            </svg>
+            <span>List</span>
+          </button>
+        </div>
       </div>
 
-      <div id="projects-grid" class="promo-grid"></div>
+      <div id="projects-grid" class="promo-grid" data-view="showcase"></div>
 
       <!-- [COMPARE SYSTEMS HIDDEN: UNCOMMENT THIS BLOCK TO RESTORE SIDE-BY-SIDE ARCHITECTURE COMPARISON]
       <div class="compare-systems-box reveal-on-scroll" id="compare-systems-box" aria-label="Compare two engineering systems side by side">
@@ -2374,12 +2429,12 @@
           controls
           playsinline
           preload="none"
-          poster="video/portfolio-film-poster.jpg?v=20261212f"
+          poster="video/portfolio-film-poster.jpg?v=20261213a"
         >
-          <source src="video/portfolio-film.mp4?v=20261212f" type="video/mp4" />
+          <source src="video/portfolio-film.mp4?v=20261213a" type="video/mp4" />
           <track
             kind="captions"
-            src="video/portfolio-film.vtt?v=20261212f"
+            src="video/portfolio-film.vtt?v=20261213a"
             srclang="en"
             label="English"
           />
@@ -2458,6 +2513,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261212f"></script>
+  <script src="app.js?v=20261213a"></script>
 </body>
 </html>
