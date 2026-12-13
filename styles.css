@@ -9362,7 +9362,12 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   font-weight: 500;
 }
 
-/* 6. Borderless hairline Research publications (#publications) */
+/* 6. Aligned 3-column hairline Research publications (#publications) */
+#projects.section,
+#publications.section {
+  border-bottom: none;
+}
+
 .pub-list {
   gap: 0;
   border-top: 1px solid var(--border-strong);
@@ -9370,7 +9375,7 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 
 .pub-card,
 [data-theme="dark"] .pub-card {
-  padding: 26px 0;
+  padding: 28px 0;
   border-radius: 0;
   border: none;
   border-bottom: 1px solid var(--border-subtle);
@@ -9378,8 +9383,28 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   box-shadow: none;
 }
 
+.pub-card:hover {
+  border-bottom-color: var(--border-subtle);
+}
+
 .pub-card::before {
   display: none;
+}
+
+.pub-card-top-row {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr) auto;
+  gap: 28px;
+  align-items: start;
+}
+
+.pub-meta-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 0;
+  padding-top: 2px;
 }
 
 .pub-venue,
@@ -9388,44 +9413,158 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   border: none;
   border-radius: 0;
   background: transparent;
+  font-family: var(--font-sans);
   color: var(--apple-link);
   font-size: 0.82rem;
   font-weight: 500;
+  line-height: 1.35;
 }
 
-.pub-card-top-row {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
+.pub-year {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
-.pub-actions {
-  gap: 8px 20px;
+.pub-doc-id {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.pub-actions .tactile-btn.small,
-[data-theme="dark"] .pub-actions .tactile-btn.small {
+.pub-info {
+  max-width: none;
+  min-width: 0;
+}
+
+.pub-title {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -0.018em;
+  line-height: 1.3;
+  margin: 0 0 8px;
+  max-width: 56ch;
+}
+
+.pub-desc {
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+  max-width: 64ch;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+}
+
+.pub-links .tactile-btn.small,
+[data-theme="dark"] .pub-links .tactile-btn.small {
   padding: 0;
   border: none;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  color: var(--text-secondary);
-  font-size: 0.84rem;
+  color: var(--apple-link);
+  font-size: 0.83rem;
   font-weight: 500;
 }
 
-.pub-actions .pub-abstract-btn {
-  color: var(--apple-link) !important;
+.pub-links .bibtex-btn.copied,
+[data-theme="dark"] .pub-links .bibtex-btn.copied {
+  border: none;
+  background: transparent;
+  color: var(--apple-link);
+}
+
+.pub-actions {
+  justify-self: end;
+  padding-top: 2px;
+  gap: 0;
+}
+
+.pub-actions .pub-abstract-btn,
+[data-theme="dark"] .pub-actions .pub-abstract-btn {
+  padding: 6px 12px;
+  min-width: 136px;
+  justify-content: center;
+  border-radius: 7px;
+  border: 1px solid var(--border-subtle);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.pub-actions .pub-abstract-btn .pub-abstract-chevron {
+  color: var(--text-muted);
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.pub-actions .pub-abstract-btn.is-active,
+[data-theme="dark"] .pub-actions .pub-abstract-btn.is-active {
+  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  color: var(--text-primary);
+}
+
+.pub-actions .pub-abstract-btn.is-active .pub-abstract-chevron {
+  color: var(--text-primary);
+}
+
+.pub-abstract-drawer {
+  margin-left: 243px;
+}
+
+.pub-abstract-inner {
+  padding-top: 18px;
+}
+
+.pub-metric-cell,
+[data-theme="dark"] .pub-metric-cell {
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.pub-abstract-text {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  max-width: 72ch;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .pub-actions .tactile-btn.small:hover {
-    color: var(--text-primary);
+  .pub-links .tactile-btn.small:hover {
+    color: var(--apple-link);
     background: transparent;
+    border-color: transparent;
     transform: none;
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .pub-actions .pub-abstract-btn:hover {
+    border-color: var(--border-strong);
+    background: color-mix(in srgb, var(--text-primary) 4%, transparent);
+    color: var(--text-primary);
+    transform: none;
+    text-decoration: none;
+  }
+
+  .pub-actions .pub-abstract-btn:hover .pub-abstract-chevron {
+    color: var(--text-primary);
   }
 }
 
@@ -9494,6 +9633,8 @@ html[data-style="studio"] .nav-icon-btn,
 html[data-style="studio"] .studio-toggle-btn,
 html[data-style="studio"] .stage-listen-btn,
 html[data-style="studio"] .closer-look-trigger-btn,
+html[data-style="studio"] .pub-actions .pub-abstract-btn,
+html[data-style="studio"] .pub-metric-cell,
 html[data-style="studio"] .closing-cta-card,
 html[data-style="studio"] .showcase-editorial .hardware-bezel.browser-window-bezel,
 html[data-style="studio"] .showcase-editorial .browser-window-bezel .browser-top-bar,
@@ -9540,6 +9681,24 @@ html[data-style="studio"] .bento-spec-tile {
 
   .promo-grid[data-view="list"] .project-meta-line {
     justify-content: flex-start;
+  }
+
+  .pub-card-top-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pub-actions {
+    justify-self: start;
+    padding-top: 4px;
+  }
+
+  .pub-abstract-drawer {
+    margin-left: 0;
+  }
+
+  .pub-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .about-editorial-bar {
