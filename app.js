@@ -2682,20 +2682,20 @@
   function initHeroScrollPhysics() {
     const allStages = Array.from(
       document.querySelectorAll(".hero-stage, .repo-showcase.scroll-stage")
-    );
-    if (!allStages.length) return;
-    const cachedStageNodes = allStages.map((stage) => ({
-      stage,
-      deck: stage.querySelector(".hardware-deck"),
-      wordmark: stage.querySelector(".metallic-wordmark"),
-    }));
+    ).filter((stage) => !stage.classList.contains("showcase-editorial"));
+    const cachedStageNodes = allStages
+      .map((stage) => ({
+        stage,
+        deck: stage.querySelector(".hardware-deck"),
+        wordmark: stage.querySelector(".metallic-wordmark"),
+      }))
+      .filter(({ deck, wordmark }) => Boolean(deck && wordmark));
 
     function updateScrollPhysics() {
       const scrollY = window.scrollY || window.pageYOffset;
       const vh = Math.max(window.innerHeight || 800, 500);
 
       cachedStageNodes.forEach(({ stage, deck, wordmark }, idx) => {
-        if (!deck || !wordmark) return;
         const stageRect = stage.getBoundingClientRect();
         if (stageRect.bottom < -160 || stageRect.top > vh + 160) return;
 
@@ -2724,8 +2724,10 @@
       });
     }
 
-    onViewportScroll(updateScrollPhysics);
-    updateScrollPhysics();
+    if (cachedStageNodes.length) {
+      onViewportScroll(updateScrollPhysics);
+      updateScrollPhysics();
+    }
 
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
       anchor.addEventListener("click", (e) => {
@@ -2738,7 +2740,11 @@
         }
         if (targetEl) {
           e.preventDefault();
-          targetEl.scrollIntoView({ behavior: "smooth" });
+          const isSkip = anchor.classList.contains("skip-link");
+          targetEl.scrollIntoView({ behavior: isSkip ? "auto" : "smooth" });
+          if (isSkip && typeof targetEl.focus === "function") {
+            targetEl.focus({ preventScroll: true });
+          }
         }
       });
     });
@@ -3131,6 +3137,11 @@
     const cleanTheme = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", cleanTheme);
 
+    const themeMeta = document.getElementById("meta-theme-color");
+    if (themeMeta) {
+      themeMeta.setAttribute("content", cleanTheme === "dark" ? "#0b0d11" : "#ffffff");
+    }
+
     try {
       localStorage.setItem("eliaslim_theme_pref", cleanTheme);
     } catch (_) {}
@@ -3326,6 +3337,117 @@
     };
   }
 
+  const MODAL_ORDER = ["cmd-backdrop", "film-modal-backdrop", "closer-look-backdrop"];
+  const FOCUSABLE_SELECTOR =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), video[controls]';
+
+  function getTopOpenModal() {
+    for (let i = 0; i < MODAL_ORDER.length; i += 1) {
+      const el = document.getElementById(MODAL_ORDER[i]);
+      if (el && el.classList.contains("is-open")) return el;
+    }
+    return null;
+  }
+
+  function syncModalA11y() {
+    const topModal = getTopOpenModal();
+    const bgTargets = [
+      document.getElementById("site-header"),
+      document.getElementById("top"),
+      document.getElementById("apple-stage-dock"),
+      document.querySelector(".site-footer"),
+    ];
+    bgTargets.forEach((node) => {
+      if (!node) return;
+      if ("inert" in node) node.inert = Boolean(topModal);
+      if (topModal) {
+        node.setAttribute("aria-hidden", "true");
+      } else {
+        node.removeAttribute("aria-hidden");
+      }
+    });
+    MODAL_ORDER.forEach((id) => {
+      const modal = document.getElementById(id);
+      if (!modal) return;
+      const shouldInert = Boolean(topModal && modal !== topModal);
+      if ("inert" in modal) modal.inert = shouldInert;
+    });
+  }
+
+  function initModalFocusTrap() {
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const topModal = getTopOpenModal();
+      if (!topModal) return;
+      const focusables = Array.from(topModal.querySelectorAll(FOCUSABLE_SELECTOR)).filter(
+        (el) => el.offsetParent !== null || el === document.activeElement
+      );
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey) {
+        if (document.activeElement === first || !topModal.contains(document.activeElement)) {
+          e.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !topModal.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+  }
+
+  function initPortraitAndMobilePolish() {
+    const portrait = document.getElementById("about-portrait-img");
+    if (portrait) {
+      const hideBrokenPortrait = () => {
+        portrait.style.display = "none";
+        portrait.closest(".about-editorial-grid")?.classList.add("no-portrait");
+      };
+      portrait.addEventListener("error", hideBrokenPortrait, { once: true });
+      if (portrait.complete && portrait.naturalWidth === 0) {
+        hideBrokenPortrait();
+      }
+    }
+
+    const isApple = /Mac|iPhone|iPad|iPod/i.test(
+      (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || ""
+    );
+    const cmdLabel = document.getElementById("cmd-trigger-label");
+    const cmdTrigger = document.getElementById("cmd-palette-trigger");
+    if (!isApple) {
+      if (cmdLabel) cmdLabel.textContent = "Ctrl K";
+      if (cmdTrigger) cmdTrigger.setAttribute("aria-label", "Open menu and search (Ctrl+K)");
+    }
+
+    document.querySelectorAll(".mobile-sandbox-expand-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const scene = btn.closest(".tracer-sandbox-scene");
+        if (!scene) return;
+        scene.classList.add("is-mobile-expanded");
+        const activeTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+        syncSandboxIframesTheme(activeTheme);
+      });
+    });
+
+    const strips = Array.from(document.querySelectorAll(".showcase-editorial .browser-window-bezel .browser-tab-strip"));
+    strips.forEach((strip) => {
+      const lastTab = strip.lastElementChild;
+      if (!lastTab || typeof IntersectionObserver !== "function") {
+        strip.classList.add("is-at-end");
+        return;
+      }
+      const io = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[entries.length - 1];
+          strip.classList.toggle("is-at-end", Boolean(entry && entry.intersectionRatio >= 0.98));
+        },
+        { root: strip, threshold: [0, 0.98, 1] }
+      );
+      io.observe(lastTab);
+    });
+  }
+
   function initTheme() {
     studioCanvasController = initStudioBackdropCanvas();
 
@@ -3393,16 +3515,41 @@
         },
       },
       {
-        title: "Jump to About & Background",
-        sub: "Google Cloud & AI Engineer, Grab, A*STAR Research, Glasgow & SIT",
-        badge: "About",
+        title: "Jump to Profile & Background",
+        sub: "Google Cloud, Grab, A*STAR Research, Glasgow & SIT",
+        badge: "Section",
         action: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }),
       },
       {
-        title: "Jump to Featured Repositories",
+        title: "Jump to Experience, Hackathons & Education",
+        sub: "Google, Grab, A*STAR, 4x Hackathon Honours & 4,000+ Trained",
+        badge: "Section",
+        action: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }),
+      },
+      {
+        title: "Jump to Featured Demos",
         sub: "Antigravity Agent Tracer, Meeting Prep Agent, and Battery Conformal Prediction",
-        badge: "Featured",
+        badge: "Section",
         action: () => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
+      },
+      {
+        title: "Jump to All Projects",
+        sub: "Browse and filter repositories in Showcase, Grid, or List view",
+        badge: "Section",
+        action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }),
+      },
+      {
+        title: "Jump to Peer-Reviewed Research",
+        sub: "IEEE Xplore papers and BibTeX citations",
+        badge: "Section",
+        action: () =>
+          document.getElementById("publications")?.scrollIntoView({ behavior: "smooth" }),
+      },
+      {
+        title: "Jump to Technical Toolkit",
+        sub: "Filter projects by language, framework, or cloud stack",
+        badge: "Section",
+        action: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }),
       },
       {
         title: "Toggle Light / Dark Theme",
@@ -3442,19 +3589,6 @@
           setFilterCategory("ml");
           document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
         },
-      },
-      {
-        title: "Jump to Experience, Hackathons & Education",
-        sub: "Google, Grab, A*STAR, 4x Hackathon Honours & 4,000+ Trained",
-        badge: "Section",
-        action: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }),
-      },
-      {
-        title: "Jump to Peer-Reviewed Research",
-        sub: "IEEE Xplore papers and BibTeX citations",
-        badge: "Section",
-        action: () =>
-          document.getElementById("publications")?.scrollIntoView({ behavior: "smooth" }),
       },
       {
         title: "Copy BibTeX: UQ & Explainable AI for Battery Analytics",
@@ -3808,9 +3942,16 @@
       });
     }
 
+    let lastPaletteTriggerEl = null;
+
     function openPalette() {
+      lastPaletteTriggerEl =
+        document.activeElement instanceof HTMLElement && document.activeElement !== document.body
+          ? document.activeElement
+          : triggerBtn;
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
+      syncModalA11y();
       input.value = "";
       selectedIdx = 0;
       renderResults();
@@ -3820,6 +3961,10 @@
     function closePalette() {
       backdrop.classList.remove("is-open");
       backdrop.setAttribute("aria-hidden", "true");
+      syncModalA11y();
+      if (lastPaletteTriggerEl && lastPaletteTriggerEl.isConnected && typeof lastPaletteTriggerEl.focus === "function" && !getTopOpenModal()) {
+        lastPaletteTriggerEl.focus();
+      }
     }
 
     if (triggerBtn) triggerBtn.addEventListener("click", openPalette);
@@ -4053,6 +4198,11 @@
 
     backdrop.classList.add("is-open");
     backdrop.setAttribute("aria-hidden", "false");
+    syncModalA11y();
+    if (!wasAlreadyOpen) {
+      const closeBtnEl = document.getElementById("closer-close-btn");
+      if (closeBtnEl) requestAnimationFrame(() => closeBtnEl.focus({ preventScroll: true }));
+    }
     try {
       history.replaceState(null, "", `#inspect-${p.id}`);
     } catch (_) {}
@@ -4193,6 +4343,10 @@
           backdrop.setAttribute("aria-hidden", "true");
           sheet.classList.remove("is-morphing");
           clearInspectHash();
+          syncModalA11y();
+          if (returnEl && returnEl.isConnected && typeof returnEl.focus === "function" && !getTopOpenModal()) {
+            returnEl.focus({ preventScroll: true });
+          }
           anim.onfinish = null;
           anim.oncancel = null;
           anim.cancel();
@@ -4208,6 +4362,10 @@
     backdrop.setAttribute("aria-hidden", "true");
     if (sheet) sheet.classList.remove("is-morphing");
     clearInspectHash();
+    syncModalA11y();
+    if (returnEl && returnEl.isConnected && typeof returnEl.focus === "function" && !getTopOpenModal()) {
+      returnEl.focus({ preventScroll: true });
+    }
   }
 
   function initCloserLookModal() {
@@ -6421,7 +6579,7 @@
         durationLabel: "1:23",
         durationSec: 83.2,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261213a",
+        src: "video/portfolio-film.mp4?v=20261214a",
         poster: "video/portfolio-film-poster.jpg?v=20261213a",
         vtt: "video/portfolio-film.vtt?v=20261213a",
         resumeKey: "elias_portfolio_film_resume_s",
@@ -6754,6 +6912,7 @@
       backdrop.classList.add("is-open");
       backdrop.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      syncModalA11y();
 
       const targetTime = readResumeTime(film);
       applyChapterState(getChapterForTime(targetTime));
@@ -6804,6 +6963,7 @@
       backdrop.classList.remove("is-open");
       backdrop.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
+      syncModalA11y();
       if (lastTriggerEl && typeof lastTriggerEl.focus === "function" && lastTriggerEl.isConnected) {
         lastTriggerEl.focus();
       }
@@ -6943,7 +7103,9 @@
         ? window.matchMedia("(prefers-reduced-motion: reduce)")
         : null;
 
-    let userPaused = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g"));
+    let userPaused = Boolean((reducedMotionQuery && reducedMotionQuery.matches) || saveData);
     let inViewport = true;
 
     function updateToggleUi(isPaused) {
@@ -7015,6 +7177,8 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    initModalFocusTrap();
+    initPortraitAndMobilePolish();
     initHeroAmbientVideo();
     updateFilterCounts();
     renderProjects();
