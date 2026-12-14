@@ -407,7 +407,7 @@ html[data-theme="dark"] .hero-reel-stage {
 
 html[data-theme="dark"] .hero-ambient-video {
   background: #0b0d11;
-  filter: brightness(0.84) contrast(1.06);
+  filter: none;
 }
 
 .hero-reel-scrim {
@@ -430,12 +430,12 @@ html[data-theme="dark"] .hero-ambient-video {
 html[data-theme="dark"] .hero-reel-scrim {
   background: linear-gradient(
     180deg,
-    rgba(11, 13, 17, 0.94) 0%,
-    rgba(11, 13, 17, 0.76) 32%,
-    rgba(11, 13, 17, 0.2) 48%,
-    rgba(11, 13, 17, 0.08) 76%,
-    rgba(11, 13, 17, 0.38) 86%,
-    rgba(11, 13, 17, 0.78) 94%,
+    rgba(11, 13, 17, 0.96) 0%,
+    rgba(11, 13, 17, 0.72) 26%,
+    rgba(11, 13, 17, 0) 44%,
+    rgba(11, 13, 17, 0) 88%,
+    rgba(11, 13, 17, 0.42) 94%,
+    rgba(11, 13, 17, 0.84) 98%,
     rgba(11, 13, 17, 1) 100%
   );
 }
@@ -637,10 +637,10 @@ html[data-theme="dark"] .hero-stage.profile-stage {
   html[data-theme="dark"] .hero-reel-scrim {
     background: linear-gradient(
       180deg,
-      rgba(11, 13, 17, 0.92) 0%,
-      rgba(11, 13, 17, 0.14) 22%,
-      rgba(11, 13, 17, 0.1) 76%,
-      rgba(11, 13, 17, 0.58) 89%,
+      rgba(11, 13, 17, 0.94) 0%,
+      rgba(11, 13, 17, 0) 20%,
+      rgba(11, 13, 17, 0) 85%,
+      rgba(11, 13, 17, 0.48) 93%,
       rgba(11, 13, 17, 1) 100%
     );
   }
@@ -3539,6 +3539,27 @@ html[data-theme="dark"] .hero-stage.profile-stage {
   border: 1px solid var(--border-subtle);
   padding: 18px 20px;
   margin-bottom: 20px;
+}
+
+.closer-look-stage.has-demo-video {
+  padding: 8px;
+}
+
+.closer-look-demo-video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  max-height: 380px;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  display: block;
+  background: var(--bg-elevated);
+}
+
+html[data-style="studio"] .closer-look-demo-video {
+  border-radius: 0;
 }
 
 .closer-look-stage .visual-svg {
@@ -8745,7 +8766,8 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
 }
 
 [data-theme="dark"] .about-portrait {
-  filter: brightness(0.92) contrast(1.03);
+  background: radial-gradient(circle at 50% 34%, #2a3142 0%, #161a24 100%);
+  filter: brightness(0.97);
   border-color: var(--border-strong);
 }
 
@@ -9858,6 +9880,23 @@ main#top:focus {
     background: var(--bg-canvas);
     border-bottom: 1px solid var(--border-subtle);
     text-align: left;
+  }
+
+  .mobile-sandbox-thumb {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 10px;
+    border: 1px solid var(--border-subtle);
+    display: block;
+    margin-bottom: 4px;
+    background: var(--bg-elevated);
+  }
+
+  html[data-style="studio"] .mobile-sandbox-thumb {
+    border-radius: 0;
   }
 
   .mobile-sandbox-title {
