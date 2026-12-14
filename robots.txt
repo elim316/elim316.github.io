@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://elim316.github.io/sitemap.xml
