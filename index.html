@@ -8,6 +8,7 @@
     content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: https://elim316.github.io; media-src 'self'; connect-src 'self' https://api.github.com; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';"
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#ffffff" id="meta-theme-color" />
   <title>Elias Lim | Cloud &amp; AI Engineer</title>
   <meta
     name="description"
@@ -29,6 +30,7 @@
   <meta property="og:image" content="https://elim316.github.io/og-image.png?v=20261023-62" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Elias Lim portfolio preview card showing the EL monogram and Cloud &amp; AI Engineer subtitle" />
 
   <!-- Twitter / X Card Metadata -->
   <meta name="twitter:card" content="summary_large_image" />
@@ -38,6 +40,7 @@
     content="Engineering portfolio of Elias Lim. Agentic AI systems, cloud architecture, and machine learning research."
   />
   <meta name="twitter:image" content="https://elim316.github.io/og-image.png?v=20261023-62" />
+  <meta name="twitter:image:alt" content="Elias Lim portfolio preview card showing the EL monogram and Cloud &amp; AI Engineer subtitle" />
 
   <!-- JSON-LD Structured Data (no email address) -->
   <script type="application/ld+json">
@@ -46,7 +49,7 @@
     "@type": "Person",
     "name": "Elias Lim",
     "url": "https://elim316.github.io/",
-    "jobTitle": "Software, Cloud & Machine Learning Engineer",
+    "jobTitle": "Cloud and AI Engineer",
     "sameAs": [
       "https://github.com/elim316",
       "https://linkedin.com/in/eliaslim",
@@ -65,12 +68,15 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=20261207e" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261214a" />
+  <link rel="preload" href="fonts/SFProDisplay-Bold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261213a" />
-  <link rel="stylesheet" href="styles.css?v=20261213g" />
+  <link rel="stylesheet" href="styles.css?v=20261214a" />
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to content</a>
   <canvas class="studio-backdrop-canvas" id="studio-backdrop-canvas" aria-hidden="true"></canvas>
   <!-- Frosted Global Navigation Bar -->
   <header class="global-nav" id="site-header">
@@ -83,8 +89,8 @@
       <nav class="nav-links" id="nav-dock" aria-label="Primary Navigation">
         <a href="#about" class="nav-link active" data-section="top" id="nav-overview">Profile</a>
         <a href="#journey" class="nav-link" data-section="journey" id="nav-journey">Experience</a>
-        <a href="#featured" class="nav-link" data-section="featured" id="nav-featured">Featured Repos</a>
-        <a href="#projects" class="nav-link" data-section="projects" id="nav-projects">All Projects</a>
+        <a href="#featured" class="nav-link" data-section="featured" id="nav-featured">Featured repos</a>
+        <a href="#projects" class="nav-link" data-section="projects" id="nav-projects">All projects</a>
         <a href="#publications" class="nav-link" data-section="publications" id="nav-publications">Research</a>
         <a href="#stack" class="nav-link" data-section="stack" id="nav-stack">Toolkit</a>
       </nav>
@@ -94,13 +100,14 @@
           type="button"
           class="nav-icon-btn"
           id="cmd-palette-trigger"
-          aria-label="Search repositories and actions (Command+K)"
+          aria-label="Open menu and search (Command+K)"
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
-          <span class="nav-action-label">&#8984;K</span>
+          <span class="nav-action-label nav-cmd-label" id="cmd-trigger-label">&#8984;K</span>
+          <span class="nav-action-label nav-cmd-mobile-label" aria-hidden="true">Menu</span>
         </button>
 
         <button
@@ -145,7 +152,7 @@
     <div class="nav-scroll-progress" id="nav-scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- ======================================================================
          0. Full-Bleed Apple Hero Background Video Stage
             (Silent 12s Seamless Product Showcase Loop + Corner Pause Control)
@@ -159,7 +166,7 @@
           muted
           loop
           playsinline
-          preload="auto"
+          preload="metadata"
           poster="video/hero-ambient-poster.jpg?v=20261213a"
           aria-hidden="true"
         >
@@ -237,6 +244,16 @@
         </div>
 
         <div class="about-editorial-grid">
+          <!-- Hosted directly at elim316/elim316.github.io/portrait.jpg (intentionally not stored under Jetski) -->
+          <img
+            src="portrait.jpg?v=20261214a"
+            alt="Elias Lim"
+            class="about-portrait"
+            id="about-portrait-img"
+            width="140"
+            height="168"
+            loading="eager"
+          />
           <div class="about-editorial-copy">
             <p class="about-editorial-meta">
               <span id="about-pane-badge">Google Singapore</span>
@@ -256,8 +273,6 @@
           </div>
 
           <aside class="about-editorial-aside" aria-label="Selected highlights">
-            <!-- Optional portrait slot: save portrait.jpg in the repo root and uncomment below -->
-            <!-- <img src="portrait.jpg" alt="Elias Lim" class="about-portrait" width="180" height="180" loading="eager" /> -->
             <ul class="about-facts-list" id="about-inline-tags">
               <li id="about-tag-1">1st Place, Google AI Agent Lab Hackathon</li>
               <li id="about-tag-2">FoldRun showcase (AlphaFold and Gemini)</li>
@@ -1092,10 +1107,21 @@
 
                 <div class="about-svg-stage">
                   <!-- Tab 1: Clean Full-Width Multi-Day Week Calendar View (Active by default) -->
-                  <div class="about-scene tracer-sandbox-scene is-active" data-prep-scene="sandbox">
+                  <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-prep-scene="sandbox">
+                    <div class="mobile-sandbox-card">
+                      <p class="mobile-sandbox-title">Interactive week calendar and briefing workspace</p>
+                      <p class="mobile-sandbox-desc">Opens smoothly in a dedicated tab on phones, or switch to the 36-check linter and pipeline tabs above.</p>
+                      <div class="mobile-sandbox-actions">
+                        <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="apple-pill solid mobile-sandbox-open-btn">
+                          <span>Open full sandbox &#8599;</span>
+                        </a>
+                        <button type="button" class="mobile-sandbox-expand-btn">Load preview here</button>
+                      </div>
+                    </div>
                     <iframe
                       id="prep-embedded-iframe"
                       class="tracer-sandbox-frame"
+                      loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                       src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
                       data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
@@ -1190,7 +1216,7 @@
 
                 <div class="browser-single-footer">
                   <div class="about-inline-tags">
-                    <span class="stack-tag" id="prep-tag-1">100% Verified Links</span>
+                    <span class="stack-tag" id="prep-tag-1">36/36 Verified Checks</span>
                     <span class="stack-tag" id="prep-tag-2">Calendar, Gmail &amp; Docs</span>
                     <span class="stack-tag" id="prep-tag-3">Zero Duplicate Alerts</span>
                   </div>
@@ -1277,10 +1303,21 @@
 
                 <div class="about-svg-stage">
                   <!-- Tab 1: Interactive Digital Twin Curve & 4-Method XAI Attribution Lab (Active by Default) -->
-                  <div class="about-scene tracer-sandbox-scene is-active" data-uq-scene="sandbox">
+                  <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-uq-scene="sandbox">
+                    <div class="mobile-sandbox-card">
+                      <p class="mobile-sandbox-title">Interactive battery health digital twin and XAI lab</p>
+                      <p class="mobile-sandbox-desc">Best explored full screen on narrow displays, or browse conformal calibration and the pipeline tabs above.</p>
+                      <div class="mobile-sandbox-actions">
+                        <a href="sandbox/uq-battery/index.html" target="_blank" rel="noopener noreferrer" class="apple-pill solid mobile-sandbox-open-btn">
+                          <span>Open full sandbox &#8599;</span>
+                        </a>
+                        <button type="button" class="mobile-sandbox-expand-btn">Load preview here</button>
+                      </div>
+                    </div>
                     <iframe
                       id="uq-embedded-iframe"
                       class="tracer-sandbox-frame"
+                      loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                       src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
                       data-src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
@@ -2172,7 +2209,7 @@
           preload="none"
           poster="video/portfolio-film-poster.jpg?v=20261213a"
         >
-          <source src="video/portfolio-film.mp4?v=20261213a" type="video/mp4" />
+          <source src="video/portfolio-film.mp4?v=20261214a" type="video/mp4" />
           <track
             kind="captions"
             src="video/portfolio-film.vtt?v=20261213a"
@@ -2254,6 +2291,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261213e"></script>
+  <script src="app.js?v=20261214a"></script>
 </body>
 </html>
