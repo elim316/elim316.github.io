@@ -3156,6 +3156,9 @@
     }
 
     syncSandboxIframesTheme(cleanTheme);
+    if (typeof syncHeroAmbientTheme === "function") {
+      syncHeroAmbientTheme(cleanTheme);
+    }
     if (typeof activeFoldRunRedraw === "function") {
       activeFoldRunRedraw();
     }
@@ -4039,6 +4042,8 @@
     "antigravity-harness",
     "meeting-prep-agent",
     "uq-xai-battery",
+    "algo-studio",
+    "foldrun-showcase",
   ]);
 
   function isElementInViewport(el) {
@@ -4131,7 +4136,19 @@
     if (titleEl) titleEl.textContent = p.title;
     if (summaryEl) summaryEl.textContent = p.summary;
     if (visualEl) {
-      visualEl.innerHTML = getProjectVisual(p);
+      const prevVideo = visualEl.querySelector("video");
+      if (prevVideo) prevVideo.pause();
+      if (p.id === "algo-studio") {
+        const prefersReduced =
+          window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        visualEl.classList.add("has-demo-video");
+        visualEl.innerHTML = `<video class="closer-look-demo-video"${prefersReduced ? "" : " autoplay"} muted loop playsinline preload="metadata" poster="thumb-algo-studio.jpg?v=20261214b" aria-label="Algo Studio workspace walkthrough preview"><source src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" /></video>`;
+        const demoVideo = visualEl.querySelector("video");
+        if (demoVideo && prefersReduced) demoVideo.pause();
+      } else {
+        visualEl.classList.remove("has-demo-video");
+        visualEl.innerHTML = getProjectVisual(p);
+      }
       attachSandboxControls();
       if (p.id === "foldrun-showcase") {
         pendingFoldRunInitRaf = requestAnimationFrame(() => {
@@ -4266,6 +4283,8 @@
     if (!backdrop || !backdrop.classList.contains("is-open") || isClosingCloserLook) return;
 
     stopFoldRunViewer();
+    const activeModalVideo = document.querySelector("#closer-look-visual video");
+    if (activeModalVideo) activeModalVideo.pause();
 
     if (typeof stopSharedNarrationFn === "function") {
       stopSharedNarrationFn();
@@ -4469,10 +4488,10 @@
         id: "about",
         label: "Profile",
         projectId: "agent-tracer",
-        audioSrc: "audio/stage-profile-google.mp3?v=20261011-50",
-        durationSec: 29.08,
+        audioSrc: "audio/stage-profile-google.mp3?v=20261214b",
+        durationSec: 25.06,
         speechText:
-          "About Elias Lim, Chapter 1: Google Cloud and AI. At Google in Singapore, I architect secure AI systems on Cloud Run and the Gemini platform, built the native Antigravity Agent Tracer visualiser and 200k context harness, and led technical enablement buildathons training over 4,000 engineers and students across NTU, GovTech, DBS, and A-STAR.",
+          "About Elias Lim, Chapter 1: Google Cloud and AI. At Google in Singapore, I architect secure AI systems on Cloud Run and the Gemini platform. I built the Antigravity Agent Tracer visualiser, winning first place at Google's AI Agent Lab Hackathon 2026, showcased FoldRun for protein structure prediction at A-STAR, and trained over 4,000 engineers and students across NTU, GovTech, DBS, and A-STAR.",
       },
       /* [BUILDER STAGE HIDDEN: UNCOMMENT THIS ENTRY AND RE-INDEX TO RESTORE SEPARATE BUILDER STAGE]
       {
@@ -4489,35 +4508,35 @@
         id: "showcase-agent-tracer",
         label: "Tracer",
         projectId: "agent-tracer",
-        audioSrc: "audio/stage-tracer.mp3?v=20261023-62",
-        durationSec: 22.8,
+        audioSrc: "audio/stage-tracer.mp3?v=20261214b",
+        durationSec: 24.75,
         speechText:
-          "Stage 2: Antigravity Agent Tracer and Harness. Visualise every step an AI agent takes in real time, from user prompt and LLM planning to Model Context Protocol tool execution and subagent delegation, paired with a two-by-two workspace that monitors 200,000-token context window saturation and automatic compaction.",
+          "Antigravity Agent Tracer and Harness, winner of first place at Google's AI Agent Lab Hackathon 2026. Visualise every step an AI agent takes in real time, from user prompt and planning to Model Context Protocol tool calls and subagent delegation, paired with a two-by-two workspace tracking 200,000-token context usage and compaction.",
       },
       {
         id: "showcase-meeting-prep",
         label: "Dossier",
         projectId: "meeting-prep-agent",
-        audioSrc: "audio/stage-dossier.mp3?v=20261023-62",
-        durationSec: 23.32,
+        audioSrc: "audio/stage-dossier.mp3?v=20261214b",
+        durationSec: 21.13,
         speechText:
-          "Stage 3: Smart Meeting Prep and Dossier Agent. A two-stage scheduled agent that synthesises Calendar, Gmail, Chat, Drive, and People Directory context into cited one-page briefings at 6 PM the day before and one hour prior to every meeting, verified by a five-scenario, 36-check hallucination linter with zero fabricated links.",
+          "Smart Meeting Prep and Dossier Agent. A two-stage scheduled agent that pulls Calendar, Gmail, Chat, Drive, and People Directory context into cited one-page briefings at 5 PM the day before and one hour prior to every meeting, checked by a five-scenario, 36-check linter with zero fabricated links.",
       },
       {
         id: "showcase-uq-xai",
         label: "Research",
         projectId: "uq-xai-battery",
-        audioSrc: "audio/stage-research.mp3?v=20261023-62",
-        durationSec: 30.52,
+        audioSrc: "audio/stage-research.mp3?v=20261214b",
+        durationSec: 25.26,
         speechText:
-          "Stage 4: Uncertainty and Explainable AI for Battery Analytics. Published as a first-author paper in IEEE Xplore, this unified deep learning framework quantifies both model and data uncertainty via Adaptive Conformal Inference, achieving 95.2 percent empirical prediction interval coverage and 0.012 expected calibration error across McMaster and Oxford degradation datasets, paired with SHAP and LIME feature attributions.",
+          "Uncertainty and Explainable AI for Battery Analytics. Published as a first-author paper in IEEE Xplore at APSIPA ASC 2025, this unified deep learning framework quantifies both model and data uncertainty using Adaptive Conformal Inference, reaching 95.2 percent empirical coverage and 0.012 expected calibration error across McMaster and Oxford datasets, paired with SHAP, LIME, Integrated Gradients, and counterfactual explanations.",
       },
     ];
 
     const aboutChapterAudio = {
       google: {
-        audioSrc: "audio/stage-profile-google.mp3?v=20261011-50",
-        durationSec: 29.08,
+        audioSrc: "audio/stage-profile-google.mp3?v=20261214b",
+        durationSec: 25.06,
         speechText: stageConfigs[0].speechText,
       },
       grab: {
@@ -4533,10 +4552,10 @@
           "About Elias Lim, Chapter 3: AI Research at A-STAR. As an AI Research Intern at A-STAR in Singapore, I designed a unified deep learning framework that quantifies both data and model uncertainty alongside SHAP and LIME attributions for battery State-of-Health estimation, published as a first-author paper at APSIPA ASC 2025 in IEEE Xplore.",
       },
       beyond: {
-        audioSrc: "audio/stage-profile-beyond.mp3?v=20261007-24",
-        durationSec: 29.4,
+        audioSrc: "audio/stage-profile-beyond.mp3?v=20261214b",
+        durationSec: 29.37,
         speechText:
-          "About Elias Lim, Chapter 4: Glasgow, SIT, and Life Outside Code. I graduated with a Bachelor of Science with Honours in Computer Science, Second Upper Class, from the University of Glasgow and Singapore Institute of Technology, winning awards at NUS LifeHack, AI Singapore, and DSTA BrainHack. Away from the terminal, you will find me playing basketball, on the pickleball court, or thrifting for vintage pieces.",
+          "About Elias Lim, Chapter 4: Glasgow, SIT, and life outside code. I graduated with a Bachelor of Science with Honours in Computer Science, Second Upper Class, from the University of Glasgow and Singapore Institute of Technology, with hackathon awards across Google AI Agent Lab, NUS LifeHack, AI Singapore, and DSTA BrainHack. Away from the terminal, you will find me playing basketball, on the pickleball court, or thrifting for vintage pieces.",
       },
     };
 
@@ -4561,13 +4580,25 @@
         durationSec: stageConfigs[3].durationSec,
         speechText: stageConfigs[3].speechText,
       },
+      "algo-studio": {
+        audioSrc: "audio/project-algo-studio.mp3?v=20261214b",
+        durationSec: 21.03,
+        speechText:
+          "Algo Studio. An interactive 120-day software engineering interview coach shipped as an offline progressive web app and developer sidecar. It runs Python locally in the browser through Pyodide WebAssembly, pairing 286 runnable problems and 596 hidden edge cases with a live heap and AST step visualiser, empirical Big-O plotting, and a Think-Aloud grader.",
+      },
+      "foldrun-showcase": {
+        audioSrc: "audio/project-foldrun.mp3?v=20261214b",
+        durationSec: 25.76,
+        speechText:
+          "FoldRun: conversational 3D protein structure prediction, showcased at the A-STAR Champions of AI booth for over 100 scientists and researchers. Built with Gemini and Google ADK, it runs AlphaFold 2, AlphaFold 3, OpenFold 3, and Boltz-2 on Google Cloud Batch and GKE, streaming interactive 3D structures directly to the browser with automated pLDDT, PAE, and ipTM analysis.",
+      },
     };
 
     let activeStageIdx = 0;
     let isNarrating = false;
     let hasActiveTrack = false;
     let currentTrackKey = "";
-    let currentTrackDurationHint = 29.08;
+    let currentTrackDurationHint = 25.06;
     let lastTabInteractionTs = 0;
     let isAudioAutoAdvancing = false;
     let autoScrollLockTimer = null;
@@ -6647,7 +6678,7 @@
         durationSec: 71.2,
         title: "Antigravity Agent Tracer",
         src: "video/agent-tracer-film.mp4?v=20261212a",
-        poster: "video/agent-tracer-film-poster.jpg?v=20261212a",
+        poster: "video/agent-tracer-film-poster.jpg?v=20261214b",
         vtt: "video/agent-tracer-film.vtt?v=20261212a",
         resumeKey: "elias_tracer_film_resume_s",
         chapters: [
@@ -7091,12 +7122,27 @@
 
   let pauseHeroAmbientReel = () => {};
   let syncHeroAmbientReel = () => {};
+  let syncHeroAmbientTheme = () => {};
 
   function initHeroAmbientVideo() {
     const stageEl = document.getElementById("hero-reel-stage");
     const videoEl = document.getElementById("hero-ambient-video");
     const toggleBtn = document.getElementById("hero-reel-toggle-btn");
     if (!stageEl || !videoEl) return;
+
+    const HERO_MEDIA = {
+      light: {
+        src: "video/hero-ambient.mp4?v=20261213a",
+        poster: "video/hero-ambient-poster.jpg?v=20261214b",
+      },
+      dark: {
+        src: "video/hero-ambient-dark.mp4?v=20261214b",
+        poster: "video/hero-ambient-dark-poster.jpg?v=20261214b",
+      },
+    };
+    const sourceEl = videoEl.querySelector("source");
+    let activeHeroTheme = "light";
+    let pendingMetaHandler = null;
 
     const reducedMotionQuery =
       typeof window.matchMedia === "function"
@@ -7143,6 +7189,35 @@
     };
     syncHeroAmbientReel = syncPlayback;
 
+    function applyHeroTheme(theme) {
+      const nextTheme = theme === "dark" ? "dark" : "light";
+      if (nextTheme === activeHeroTheme) return;
+      activeHeroTheme = nextTheme;
+      const media = HERO_MEDIA[nextTheme];
+      const resumeAt = Number.isFinite(videoEl.currentTime) ? videoEl.currentTime : 0;
+      if (pendingMetaHandler) {
+        videoEl.removeEventListener("loadedmetadata", pendingMetaHandler);
+        pendingMetaHandler = null;
+      }
+      videoEl.setAttribute("poster", media.poster);
+      if (sourceEl) {
+        sourceEl.setAttribute("src", media.src);
+      } else {
+        videoEl.setAttribute("src", media.src);
+      }
+      pendingMetaHandler = () => {
+        pendingMetaHandler = null;
+        if (activeHeroTheme !== nextTheme) return;
+        if (resumeAt > 0.1 && Number.isFinite(videoEl.duration) && resumeAt < videoEl.duration) {
+          videoEl.currentTime = resumeAt;
+        }
+        syncPlayback();
+      };
+      videoEl.addEventListener("loadedmetadata", pendingMetaHandler, { once: true });
+      videoEl.load();
+    }
+    syncHeroAmbientTheme = applyHeroTheme;
+
     if (toggleBtn) {
       toggleBtn.addEventListener("click", () => {
         userPaused = !userPaused;
@@ -7172,7 +7247,11 @@
       });
     }
 
-    syncPlayback();
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+      applyHeroTheme("dark");
+    } else {
+      syncPlayback();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
