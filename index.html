@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261215c" />
+  <link rel="stylesheet" href="styles.css?v=20261215e" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -320,8 +320,9 @@
             </ul>
             <div class="timeline-proof-row" aria-label="Google Singapore related systems">
               <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-agent-tracer">Agent Tracer &#8595;</button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-algo-studio">Algo Studio +</button>
-              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-meeting-prep">Meeting Dossier &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-jumpgate">Jumpgate &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#showcase-algo-studio">Algo Studio &#8595;</button>
+              <button type="button" class="timeline-proof-pill" data-bento-target="#inspect-meeting-prep-agent">Meeting Prep +</button>
               <button type="button" class="timeline-proof-pill" data-bento-target="#leadership-strip">4x Hackathon honours &#8595;</button>
             </div>
           </div>
@@ -1098,31 +1099,25 @@
         </div>
       </section>
 
-      <!-- Repo Showcase 02: Smart Meeting Prep & Dossier Agent (Asymmetric Split: Copy Left, Sandbox Right) -->
-      <section class="repo-showcase surface-alabaster scroll-stage showcase-editorial showcase-split" id="showcase-meeting-prep">
+      <!-- Repo Showcase 02: Jumpgate Zero-Trust Landing Zone (Asymmetric Split: Copy Left, Topology Right) -->
+      <section class="repo-showcase surface-alabaster scroll-stage showcase-editorial showcase-split" id="showcase-jumpgate">
         <div class="showcase-shell">
           <div class="hero-copy showcase-copy">
-            <h2 class="hero-headline stage-hero-headline">Smart Meeting Prep &amp; Dossier Agent</h2>
+            <h2 class="hero-headline stage-hero-headline">Jumpgate zero-trust landing zone</h2>
             <p class="hero-subhead">
-              Pulls emails, chats, calendar invites, and docs into one-page briefings before external calls, checked by 36 automated rules so links are never invented.
+              Co-built dual-VPC Terraform landing zone linking Cloud Run privately to the Gemini platform. Cuts secure environment setup from 4 to 6 weeks to under 3 minutes, passes 36/36 network posture and egress checks, and supported $3.5M in deals ($2.0M ARR).
             </p>
             <div class="showcase-action-bar">
               <a
-                href="sandbox/meeting-prep/index.html"
+                href="https://github.com/elim316/jumpgate-architecture-overview"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="apple-pill solid"
               >
-                <span>Launch sandbox &#8599;</span>
+                <span>Architecture overview &#8599;</span>
               </a>
-              <a
-                href="https://github.com/elim316/Antigravity-Meeting-Prep-Agent"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="apple-text-link"
-              >Repository &#8599;</a>
-              <a href="#project-meeting-prep-agent" class="apple-text-link">Specs &#8595;</a>
-              <button type="button" class="stage-listen-btn" data-listen-stage="2" aria-pressed="false" aria-label="Listen to Meeting Prep audio summary">
+              <a href="#project-jumpgate-agentic-lz" class="apple-text-link">Specs &#8595;</a>
+              <button type="button" class="stage-listen-btn" data-listen-stage="2" aria-pressed="false" aria-label="Listen to Jumpgate audio summary">
                 <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
                 <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
                 <span class="stage-listen-label">Listen</span>
@@ -1131,188 +1126,412 @@
           </div>
 
           <div class="hero-visual-stage showcase-stage showcase-with-wordmark">
-            <div class="metallic-wordmark showcase-card-wordmark" aria-hidden="true">DOSSIER</div>
-            <div class="hardware-deck stage-deck" id="flagship-prep-sandbox">
+            <div class="metallic-wordmark showcase-card-wordmark" aria-hidden="true">JUMPGATE</div>
+            <div class="hardware-deck stage-deck" id="flagship-jumpgate-sandbox">
               <div class="hardware-bezel browser-window-bezel">
                 <div class="bezel-top-bar browser-top-bar">
-                  <div class="browser-tab-strip" role="tablist" aria-label="Meeting Dossier workflow tabs">
-                    <button type="button" class="browser-tab active" data-prep-tab="sandbox" role="tab" aria-selected="true">
-                      <span>Week calendar</span>
+                  <div class="browser-tab-strip" role="tablist" aria-label="Jumpgate architecture tabs">
+                    <button type="button" class="browser-tab active" data-jg-tab="topology" role="tab" aria-selected="true">
+                      <span>Dual-VPC topology</span>
                     </button>
-                    <button type="button" class="browser-tab" data-prep-tab="linter" role="tab" aria-selected="false">
-                      <span>36-check linter</span>
+                    <button type="button" class="browser-tab" data-jg-tab="checks" role="tab" aria-selected="false">
+                      <span>36/36 checks</span>
                     </button>
-                    <button type="button" class="browser-tab" data-prep-tab="pipeline" role="tab" aria-selected="false">
-                      <span>Pipeline</span>
-                    </button>
-                  </div>
-                </div>
-
-              <div class="browser-single-pane">
-                <div class="pane-header" id="prep-diagram-header" style="display: none;">
-                  <span class="pane-label" id="prep-pane-label">DAY CALENDAR BRIEFING VIEW (CLICK ANY CALENDAR SLOT)</span>
-                  <div class="pane-header-right">
-                    <span class="pane-badge" id="flagship-prep-readout">2 Briefings Ready, 4 Filtered Out</span>
-                    <button type="button" class="pane-launch-sandbox-btn" id="prep-switch-to-sandbox-btn">
-                      <span>Open Week Calendar &#8594;</span>
+                    <button type="button" class="browser-tab" data-jg-tab="iam" role="tab" aria-selected="false">
+                      <span>Zero-trust IAM</span>
                     </button>
                   </div>
                 </div>
 
-                <!-- Minimal Single-Row Bar Above Week Calendar (Hidden: All Controls Native Inside Calendar Header + Popover) -->
-                <div class="tracer-sandbox-console" id="prep-sandbox-console" style="display: none;">
-                  <div class="tracer-console-top">
-                    <div class="tracer-console-scenarios" role="tablist" aria-label="Select sample calendar scenario">
-                      <span class="tracer-console-kicker">VIEW:</span>
-                      <button type="button" class="tracer-sc-pill active" data-prep-sc="next_day_mixed">
-                        01: Full Week Schedule
-                      </button>
-                      <button type="button" class="tracer-sc-pill" data-prep-sc="next_day_cold_lead">
-                        02: Brand-New Contact
-                      </button>
-                      <button type="button" class="tracer-sc-pill" data-prep-sc="t1h_window">
-                        03: 1-Hour Pre-Call Window
-                      </button>
-                    </div>
-                    <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="tracer-fullscreen-pill">
-                      <span>Open Full Screen &#8599;</span>
-                    </a>
-                  </div>
-                </div>
-
-                <div class="about-svg-stage">
-                  <!-- Tab 1: Clean Full-Width Multi-Day Week Calendar View (Active by default) -->
-                  <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-prep-scene="sandbox">
-                    <div class="mobile-sandbox-card">
-                      <img src="thumb-meeting-prep.jpg?v=20261214b" alt="Preview of Meeting Prep week calendar" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" decoding="async" draggable="false" />
-                      <p class="mobile-sandbox-title">Interactive week calendar and briefing workspace</p>
-                      <p class="mobile-sandbox-desc">Opens smoothly in a dedicated tab on phones, or switch to the 36-check linter and pipeline tabs above.</p>
-                      <div class="mobile-sandbox-actions">
-                        <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="apple-pill solid mobile-sandbox-open-btn">
-                          <span>Open full sandbox &#8599;</span>
-                        </a>
-                        <button type="button" class="mobile-sandbox-expand-btn">Load preview here</button>
-                      </div>
-                    </div>
-                    <iframe
-                      id="prep-embedded-iframe"
-                      class="tracer-sandbox-frame"
-                      loading="lazy"
-                      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
-                      data-src="sandbox/meeting-prep/index.html?embed=1&amp;v=20261213c"
-                      title="Interactive Meeting Prep Week Calendar"
-                    ></iframe>
-                  </div>
-
-                  <!-- Tab 2: 36-Check Fact Linter Breakdown -->
-                  <div class="about-scene" data-prep-scene="linter">
-                    <svg class="hero-deck-svg" viewBox="0 0 380 116" aria-hidden="true">
-                      <path class="trace-edge" d="M 176 22 L 204 22" />
-                      <path class="trace-edge" d="M 176 48 L 204 48" />
-                      <path class="trace-packet hero-stream" d="M 176 22 L 204 22" />
-                      <path class="trace-packet hero-stream" d="M 176 48 L 204 48" />
-                      <rect class="deck-node active-ring" x="18" y="10" width="158" height="22" rx="5" />
-                      <text x="97" y="24" text-anchor="middle" class="visual-badge">CALENDAR + PEOPLE</text>
-                      <rect class="deck-node" x="204" y="10" width="158" height="22" rx="5" />
-                      <text x="283" y="24" text-anchor="middle" class="visual-label">GMAIL + CHAT THREADS</text>
-                      <rect class="deck-node active-ring" x="18" y="36" width="158" height="22" rx="5" />
-                      <text x="97" y="50" text-anchor="middle" class="visual-badge">SHARED DRIVE DOCS</text>
-                      <rect class="deck-node" x="204" y="36" width="158" height="22" rx="5" />
-                      <text x="283" y="50" text-anchor="middle" class="visual-label">SILENCE DISCIPLINE</text>
-
-                      <rect class="deck-node" x="18" y="64" width="344" height="38" rx="7" />
-                      <text x="30" y="79" class="visual-label">QUALITY GATE: 36 / 36 CHECKS PASSED (0 INVENTED URLS)</text>
-                      <rect x="30" y="86" width="320" height="7" rx="3.5" fill="var(--bg-subtle)" />
-                      <rect class="token-fill-bar" x="30" y="86" width="320" height="7" rx="3.5" fill="var(--accent)" />
-                    </svg>
-                  </div>
-
-                  <!-- Tab 3: Pipeline Diagram Overview -->
-                  <div class="about-scene" data-prep-scene="pipeline">
-                    <svg class="hero-deck-svg" viewBox="0 0 420 132" aria-hidden="true">
-                      <line x1="40" y1="24" x2="408" y2="24" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
-                      <line x1="40" y1="66" x2="408" y2="66" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
-                      <line x1="40" y1="108" x2="408" y2="108" stroke="var(--border-strong)" stroke-width="1" stroke-dasharray="3 3" />
-                      <text x="34" y="28" text-anchor="end" class="visual-label">09:00</text>
-                      <text x="34" y="70" text-anchor="end" class="visual-label">11:00</text>
-                      <text x="34" y="112" text-anchor="end" class="visual-label">14:00</text>
-                      <g class="clickable-node is-selected" data-fprep="nbd">
-                        <rect class="trace-node node-accent" x="46" y="12" width="112" height="106" rx="8" />
-                        <text x="102" y="31" text-anchor="middle" class="visual-badge">THU 09:00 SCAN</text>
-                        <rect x="54" y="40" width="96" height="28" rx="5" style="fill: var(--bg-subtle); stroke: var(--border-strong); stroke-dasharray: 2.5 2;" />
-                        <text x="102" y="57" text-anchor="middle" class="visual-label">09:00 Standup (Skip)</text>
-                        <rect x="54" y="76" width="96" height="32" rx="5" style="fill: rgba(0, 102, 204, 0.1); stroke: var(--accent);" />
-                        <text x="102" y="96" text-anchor="middle" class="visual-badge">10:00 Meridian</text>
-                      </g>
-                      <g class="clickable-node" data-fprep="linter">
-                        <rect class="trace-node" x="168" y="8" width="118" height="114" rx="8" />
-                        <text x="227" y="29" text-anchor="middle" class="visual-label">&#10003; 1-PAGE DOSSIER</text>
-                        <rect x="177" y="38" width="100" height="34" rx="5" style="fill: rgba(0, 102, 204, 0.1); stroke: var(--accent);" />
-                        <text x="227" y="53" text-anchor="middle" class="visual-badge">36 / 36 Checked</text>
-                        <text x="227" y="66" text-anchor="middle" class="visual-label">0 Invented URLs</text>
-                        <text x="227" y="92" text-anchor="middle" class="visual-label">People + Gmail</text>
-                        <text x="227" y="107" text-anchor="middle" class="visual-label">+ Shared Docs</text>
-                      </g>
-                      <g class="clickable-node" data-fprep="t1h">
-                        <rect class="trace-node" x="296" y="12" width="112" height="106" rx="8" />
-                        <text x="352" y="31" text-anchor="middle" class="visual-label">14:00 1H WINDOW</text>
-                        <line x1="302" y1="44" x2="402" y2="44" stroke="#ef4444" stroke-width="1.5" />
-                        <circle cx="305" cy="44" r="3" fill="#ef4444" />
-                        <rect x="304" y="54" width="96" height="52" rx="5" style="fill: rgba(0, 102, 204, 0.08); stroke: var(--accent); stroke-dasharray: 3 2;" />
-                        <text x="352" y="76" text-anchor="middle" class="visual-badge">14:10 Kestrel</text>
-                        <text x="352" y="93" text-anchor="middle" class="visual-label">Reminded Once</text>
-                      </g>
-                    </svg>
-
-                    <div class="tracer-step-bubble" id="prep-overview-bubble" style="--step-arrow-x: 16%;" aria-live="polite">
-                      <div class="tracer-bubble-top">
-                        <span class="tracer-bubble-kicker" id="prep-bubble-kicker">STEP 1 OF 3: 5 PM EVENING RUN</span>
-                        <div class="tracer-bubble-top-right">
-                          <span class="tracer-bubble-hint">Click any column above to inspect</span>
-                          <button type="button" class="tracer-bubble-close-btn" id="prep-bubble-close-btn" title="Close bubble" aria-label="Close bubble">&#215;</button>
+                <div class="browser-single-pane">
+                  <div class="about-svg-stage">
+                    <!-- Tab 1: Interactive Dual-VPC Topology -->
+                    <div class="about-scene is-active" data-jg-scene="topology">
+                      <div class="jg-panel-wrap">
+                        <div class="jg-probe-bar">
+                          <div class="jg-probe-pills" role="tablist" aria-label="Select egress verification probe">
+                            <button type="button" class="tracer-sc-pill active" data-jg-probe="psc" role="tab" aria-selected="true">Private Gemini (PSC)</button>
+                            <button type="button" class="tracer-sc-pill" data-jg-probe="swp" role="tab" aria-selected="false">Allowlisted host (SWP)</button>
+                            <button type="button" class="tracer-sc-pill" data-jg-probe="block" role="tab" aria-selected="false">Blocked / bypass</button>
+                          </div>
+                          <span class="jg-probe-status is-pass" id="jg-probe-status" aria-live="polite">HTTP 200 (zero public egress)</span>
                         </div>
-                      </div>
-                      <div class="tracer-bubble-main">
-                        <div class="tracer-bubble-text">
-                          <div class="tracer-bubble-title" id="prep-bubble-title">Spots real external &amp; cross-team calls automatically</div>
-                          <div class="tracer-bubble-desc" id="prep-bubble-desc">Every weekday at 5 PM, the assistant looks ahead at tomorrow's calendar, skips team stand-ups, focus blocks, and declined invites, and researches only the meetings that need preparation.</div>
+
+                        <div class="jg-topo-svg-wrap">
+                          <svg id="jg-topo-svg" class="jg-topo-svg" viewBox="0 0 760 286" data-probe="psc" role="img" aria-label="Jumpgate dual-VPC ingress and egress network topology">
+                            <rect class="jg-zone" x="156" y="14" width="416" height="106" rx="10"></rect>
+                            <text class="jg-zone-title" x="170" y="32">INGRESS VPC (PRIVATE API PATH)</text>
+
+                            <rect class="jg-zone" x="156" y="138" width="416" height="134" rx="10"></rect>
+                            <text class="jg-zone-title" x="170" y="156">ISOLATED EGRESS VPC (NON-BYPASSABLE FILTERING)</text>
+
+                            <!-- Ingress PSC flow edges -->
+                            <path class="jg-edge jg-flow-item is-active" data-jg-flow="psc" d="M 126 74 H 170 M 164 69 L 171 74 L 164 79"></path>
+                            <text class="jg-edge-label jg-flow-item is-active" data-jg-flow="psc" x="140" y="65" text-anchor="middle">443</text>
+
+                            <path class="jg-edge jg-flow-item is-active" data-jg-flow="psc" d="M 290 74 H 314 M 308 69 L 315 74 L 308 79"></path>
+                            <text class="jg-edge-label jg-flow-item is-active" data-jg-flow="psc" x="303" y="65" text-anchor="middle">NEG</text>
+
+                            <path class="jg-edge jg-flow-item is-active" data-jg-flow="psc" d="M 426 74 H 450 M 444 69 L 451 74 L 444 79"></path>
+                            <text class="jg-edge-label jg-flow-item is-active" data-jg-flow="psc" x="439" y="65" text-anchor="middle">VPC</text>
+
+                            <path class="jg-edge jg-flow-item is-active" data-jg-flow="psc" d="M 556 74 H 600 M 594 69 L 601 74 L 594 79"></path>
+                            <text class="jg-edge-label jg-flow-item is-active" data-jg-flow="psc" x="588" y="65" text-anchor="middle">Private</text>
+
+                            <!-- Egress SWP & blocked flow edges -->
+                            <path class="jg-edge jg-flow-item" data-jg-flow="swp block" d="M 126 212 H 170 M 164 207 L 171 212 L 164 217"></path>
+                            <text class="jg-edge-label jg-flow-item" data-jg-flow="swp block" x="140" y="203" text-anchor="middle">Boot</text>
+
+                            <path class="jg-edge jg-flow-item" data-jg-flow="swp block" d="M 290 198 H 304 V 190 H 314 M 308 185 L 315 190 L 308 195"></path>
+                            <path class="jg-edge jg-flow-item" data-jg-flow="swp" d="M 436 190 H 454 M 448 185 L 455 190 L 448 195"></path>
+                            <path class="jg-edge jg-flow-item" data-jg-flow="swp" d="M 556 186 H 600 M 594 181 L 601 186 L 594 191"></path>
+                            <text class="jg-edge-label jg-flow-item" data-jg-flow="swp" x="588" y="177" text-anchor="middle">302</text>
+
+                            <!-- Direct bypass & 403 deny edges -->
+                            <path class="jg-edge jg-edge-dashed jg-flow-item is-danger" data-jg-flow="block" d="M 290 226 H 304 V 243 H 314 M 308 238 L 315 243 L 308 248"></path>
+                            <path class="jg-edge jg-edge-dashed jg-flow-item is-danger" data-jg-flow="block" d="M 377 213 V 222 M 372 217 L 377 223 L 382 217"></path>
+                            <text class="jg-edge-label jg-flow-item is-danger" data-jg-flow="block" x="392" y="222">403</text>
+                            <path class="jg-edge jg-edge-dashed jg-flow-item is-danger" data-jg-flow="block" d="M 556 243 H 600 M 594 238 L 601 243 L 594 248"></path>
+                            <text class="jg-edge-label jg-flow-item is-danger" data-jg-flow="block" x="588" y="234" text-anchor="middle">Drop</text>
+
+                            <!-- Row 1 nodes -->
+                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                              <rect class="jg-node-box" x="14" y="46" width="112" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="70" y="70" text-anchor="middle">External HTTPS</text>
+                              <text class="jg-node-sub" x="70" y="86" text-anchor="middle">Port 443 only</text>
+                            </g>
+                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                              <rect class="jg-node-box" x="174" y="46" width="116" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="232" y="70" text-anchor="middle">External ALB</text>
+                              <text class="jg-node-sub" x="232" y="86" text-anchor="middle">TLS + Cloud Armor</text>
+                            </g>
+                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                              <rect class="jg-node-box" x="318" y="46" width="108" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="372" y="70" text-anchor="middle">Cloud Run</text>
+                              <text class="jg-node-sub" x="372" y="86" text-anchor="middle">Non-root, pinned</text>
+                            </g>
+                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                              <rect class="jg-node-box" x="454" y="46" width="102" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="505" y="70" text-anchor="middle">PSC endpoint</text>
+                              <text class="jg-node-sub" x="505" y="86" text-anchor="middle">Private DNS</text>
+                            </g>
+                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                              <rect class="jg-node-box" x="604" y="46" width="142" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="675" y="70" text-anchor="middle">Gemini platform</text>
+                              <text class="jg-node-sub" x="675" y="86" text-anchor="middle">Singapore region</text>
+                            </g>
+
+                            <!-- Row 2 nodes -->
+                            <g class="jg-flow-item" data-jg-flow="swp block">
+                              <rect class="jg-node-box" x="14" y="186" width="112" height="52" rx="8"></rect>
+                              <text class="jg-node-title" x="70" y="208" text-anchor="middle">Self-test job</text>
+                              <text class="jg-node-sub" x="70" y="224" text-anchor="middle">Every revision</text>
+                            </g>
+                            <g class="jg-flow-item" data-jg-flow="swp block">
+                              <rect class="jg-node-box" x="174" y="184" width="116" height="56" rx="8"></rect>
+                              <text class="jg-node-title" x="232" y="208" text-anchor="middle">Egress workload</text>
+                              <text class="jg-node-sub" x="232" y="224" text-anchor="middle">ingress=internal</text>
+                            </g>
+                            <g class="jg-flow-item" data-jg-flow="swp block">
+                              <rect class="jg-node-box" x="318" y="167" width="118" height="46" rx="8"></rect>
+                              <text class="jg-node-title" x="377" y="187" text-anchor="middle">Secure Web Proxy</text>
+                              <text class="jg-node-sub" x="377" y="202" text-anchor="middle">Allowlist + audit logs</text>
+                            </g>
+                            <g class="jg-flow-item" data-jg-flow="swp">
+                              <rect class="jg-node-box" x="458" y="167" width="98" height="46" rx="8"></rect>
+                              <text class="jg-node-title" x="507" y="187" text-anchor="middle">Cloud NAT</text>
+                              <text class="jg-node-sub" x="507" y="202" text-anchor="middle">Proxy subnets only</text>
+                            </g>
+                            <g class="jg-flow-item is-danger" data-jg-flow="block">
+                              <rect class="jg-node-box" x="318" y="226" width="238" height="34" rx="8"></rect>
+                              <text class="jg-node-title" x="437" y="247" text-anchor="middle">Default-deny / no workload NAT</text>
+                            </g>
+                            <g class="jg-flow-item" data-jg-flow="swp">
+                              <rect class="jg-node-box" x="604" y="163" width="142" height="46" rx="8"></rect>
+                              <text class="jg-node-title" x="675" y="183" text-anchor="middle">Approved hosts</text>
+                              <text class="jg-node-sub" x="675" y="198" text-anchor="middle">Allowlisted domains</text>
+                            </g>
+                            <g class="jg-flow-item is-danger" data-jg-flow="block">
+                              <rect class="jg-node-box" x="604" y="221" width="142" height="44" rx="8"></rect>
+                              <text class="jg-node-title" x="675" y="240" text-anchor="middle">Blocked egress</text>
+                              <text class="jg-node-sub" x="675" y="255" text-anchor="middle">HTTP 403 / timeout</text>
+                            </g>
+                          </svg>
                         </div>
-                        <button type="button" class="tracer-bubble-next-btn" id="prep-bubble-next-btn">
-                          <span id="prep-bubble-next-label">Next bubble: Fact Check &#8594;</span>
-                        </button>
+
+                        <p class="jg-probe-note" id="jg-probe-note">
+                          External HTTPS arrives over port 443 through Cloud Armor WAF and managed TLS, reaches Cloud Run via Serverless NEG, and calls the Gemini platform in Singapore privately over Private Service Connect.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Tab 2: Filterable 36/36 Verification Checks -->
+                    <div class="about-scene" data-jg-scene="checks">
+                      <div class="jg-panel-wrap">
+                        <div class="jg-probe-bar">
+                          <div class="jg-probe-pills" role="group" aria-label="Filter verification checks">
+                            <button type="button" class="tracer-sc-pill active" data-jg-check-filter="all" aria-pressed="true">All</button>
+                            <button type="button" class="tracer-sc-pill" data-jg-check-filter="static" aria-pressed="false">Static</button>
+                            <button type="button" class="tracer-sc-pill" data-jg-check-filter="runtime" aria-pressed="false">Runtime</button>
+                          </div>
+                          <span class="jg-probe-status is-pass">36 passed, 0 failed, 0 warnings</span>
+                        </div>
+
+                        <ul class="jg-check-list">
+                          <li class="jg-check-row" data-jg-check-type="static">
+                            <span class="jg-check-name">Ingress &amp; WAF posture</span>
+                            <span class="jg-check-desc">HTTPS-only Regional External ALB (port 80 closed), managed TLS, Cloud Armor OWASP SQLi/XSS deny rules, and canonical Host enforcement.</span>
+                            <span class="jg-check-status">Static, Pass</span>
+                          </li>
+                          <li class="jg-check-row" data-jg-check-type="static">
+                            <span class="jg-check-name">Dual-VPC &amp; firewall policy</span>
+                            <span class="jg-check-desc">Segmented ingress and egress VPCs, explicit default-deny egress rules, and Terraform-managed VPC Flow Logs with zero console drift.</span>
+                            <span class="jg-check-status">Static, Pass</span>
+                          </li>
+                          <li class="jg-check-row" data-jg-check-type="static">
+                            <span class="jg-check-name">Containers &amp; IAM bindings</span>
+                            <span class="jg-check-desc">Multi-stage non-root containers (UID 10001) pinned by SHA-256 digest, internal-only egress service, and explicit roles/run.invoker bindings.</span>
+                            <span class="jg-check-status">Static, Pass</span>
+                          </li>
+                          <li class="jg-check-row" data-jg-check-type="runtime">
+                            <span class="jg-check-name">Allowlisted egress probe</span>
+                            <span class="jg-check-desc">Outbound request from the internal egress workload to an approved domain routed through Secure Web Proxy with gateway audit logs.</span>
+                            <span class="jg-check-status">Runtime, HTTP 302</span>
+                          </li>
+                          <li class="jg-check-row" data-jg-check-type="runtime">
+                            <span class="jg-check-name">Non-allowlisted egress probe</span>
+                            <span class="jg-check-desc">Outbound request to an unapproved domain intercepted and rejected by Secure Web Proxy policy and recorded in gateway audit logs.</span>
+                            <span class="jg-check-status">Runtime, HTTP 403</span>
+                          </li>
+                          <li class="jg-check-row" data-jg-check-type="runtime">
+                            <span class="jg-check-name">Proxy-bypass negative control</span>
+                            <span class="jg-check-desc">Direct outbound request with proxy environment variables disabled (trust_env=False) blocked because the workload subnet has no Cloud NAT.</span>
+                            <span class="jg-check-status">Runtime, Timeout</span>
+                          </li>
+                        </ul>
+
+                        <p class="jg-scope-note">
+                          Scope: covers network ingress, egress, and container posture controls only. Not a blanket compliance claim for any full regulatory standard.
+                        </p>
+                      </div>
+                    </div>
+
+                    <!-- Tab 3: Zero-Trust IAM & Networking Edge Cases -->
+                    <div class="about-scene" data-jg-scene="iam">
+                      <div class="jg-panel-wrap">
+                        <ul class="jg-iam-list">
+                          <li class="jg-iam-row">
+                            <span class="jg-iam-title">Custom audience behind ALB</span>
+                            <p class="jg-iam-desc">Cloud Run behind a Serverless NEG evaluates incoming custom hostnames against its expected audience list. Configuring custom audiences on the service resolved HTTP 401 rejections on valid identity tokens.</p>
+                          </li>
+                          <li class="jg-iam-row">
+                            <span class="jg-iam-title">Token issuer &amp; least privilege</span>
+                            <p class="jg-iam-desc">Impersonated service-account identity tokens carry a different iss claim from user-signed tokens. Explicit roles/run.invoker bindings and dedicated per-agent service accounts kept zero-trust invocation intact across Track 1 and Track 3.</p>
+                          </li>
+                          <li class="jg-iam-row">
+                            <span class="jg-iam-title">Async TLS &amp; /26 egress sizing</span>
+                            <p class="jg-iam-desc">Managed TLS certificates finish provisioning asynchronously after terraform apply, and Direct VPC egress requires a /26 subnet or larger with headroom for overlapping revisions. Live handshake checks verified readiness before handover.</p>
+                          </li>
+                        </ul>
+
+                        <p class="jg-scope-note">
+                          Co-built across Tracks 1, 2, and 3 in a five-week Google Cloud Singapore trainee capstone. My direct focus centred on Track 1 Terraform dual-VPC networking, egress enforcement, and Track 3 integration.
+                        </p>
                       </div>
                     </div>
                   </div>
-                </div>
 
-                <p class="about-live-story" id="prep-live-story">
-                  Explore three real calendar schedules right inside the browser, inspect generated one-page briefings, and test the live fake-link blocker.
-                </p>
+                  <p class="about-live-story" id="jg-live-story">
+                    Switch between the three live verification probes to see how private Gemini calls traverse PSC while direct bypass attempts time out with no Cloud NAT route.
+                  </p>
 
-                <div class="browser-single-footer">
-                  <div class="about-inline-tags">
-                    <span class="stack-tag" id="prep-tag-1">36/36 Verified Checks</span>
-                    <span class="stack-tag" id="prep-tag-2">Calendar, Gmail &amp; Docs</span>
-                    <span class="stack-tag" id="prep-tag-3">Zero Duplicate Alerts</span>
-                  </div>
+                  <div class="browser-single-footer">
+                    <div class="about-inline-tags">
+                      <span class="stack-tag">$3.5M in deals ($2.0M ARR)</span>
+                      <span class="stack-tag">Under 3 min setup</span>
+                      <span class="stack-tag">Co-built (Track 1)</span>
+                    </div>
 
-                  <div class="about-pane-actions">
-                    <button type="button" class="apple-text-link about-next-tab-btn" id="prep-next-tab-btn">
-                      <span id="prep-next-tab-label">Next tab: 36-check linter &#8594;</span>
-                    </button>
-                    <a href="sandbox/meeting-prep/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
+                    <div class="about-pane-actions">
+                      <button type="button" class="apple-text-link about-next-tab-btn" id="jg-next-tab-btn">
+                        <span id="jg-next-tab-label">Next tab: 36/36 checks &#8594;</span>
+                      </button>
+                      <a href="https://github.com/elim316/jumpgate-architecture-overview" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Overview repo &#8599;</a>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <!-- Repo Showcase 03: Algo Studio (Asymmetric Split: Preview Left, Copy Right) -->
+      <section class="repo-showcase surface-white scroll-stage showcase-editorial showcase-split showcase-split-reverse" id="showcase-algo-studio">
+        <div class="showcase-shell">
+          <div class="hero-copy showcase-copy">
+            <h2 class="hero-headline stage-hero-headline">Algo Studio</h2>
+            <p class="hero-subhead">
+              Interactive 120-day software engineering interview coach shipped as an offline progressive web app and developer sidecar. Runs Python 3 and SQLite 3 directly in browser WebAssembly across 286 problems and 596 hidden edge cases.
+            </p>
+            <div class="showcase-action-bar">
+              <a
+                href="https://elim316.github.io/algo-studio/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-pill solid"
+              >
+                <span>Launch app &#8599;</span>
+              </a>
+              <a
+                href="https://github.com/elim316/algo-studio"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="apple-text-link"
+              >Repository &#8599;</a>
+              <a href="#project-algo-studio" class="apple-text-link">Specs &#8595;</a>
+              <button type="button" class="stage-listen-btn" data-listen-stage="3" aria-pressed="false" aria-label="Listen to Algo Studio audio summary">
+                <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
+                <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
+                <span class="stage-listen-label">Listen</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual-stage showcase-stage showcase-with-wordmark">
+            <div class="metallic-wordmark showcase-card-wordmark" aria-hidden="true">ALGO</div>
+            <div class="hardware-deck stage-deck" id="flagship-algo-sandbox">
+              <div class="hardware-bezel browser-window-bezel">
+                <div class="bezel-top-bar browser-top-bar">
+                  <div class="browser-tab-strip" role="tablist" aria-label="Algo Studio workspace tabs">
+                    <button type="button" class="browser-tab active" data-algo-tab="demo" role="tab" aria-selected="true">
+                      <span>Walkthrough</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-algo-tab="runtime" role="tab" aria-selected="false">
+                      <span>AST &amp; runtime</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-algo-tab="metrics" role="tab" aria-selected="false">
+                      <span>Curriculum &amp; tests</span>
+                    </button>
+                  </div>
+                  <div class="tracer-film-bar-actions" id="algo-demo-bar-actions">
+                    <button type="button" class="tracer-film-bar-btn" id="algo-demo-toggle-btn" aria-pressed="false" aria-label="Pause Algo Studio preview loop">
+                      <span id="algo-demo-toggle-label">Pause</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="browser-single-pane">
+                  <div class="about-svg-stage">
+                    <!-- Tab 1: Silent Seamless Walkthrough Loop -->
+                    <div class="about-scene is-active" data-algo-scene="demo">
+                      <div class="algo-panel-wrap">
+                        <div class="algo-demo-stage">
+                          <video
+                            id="algo-showcase-video"
+                            class="algo-demo-video"
+                            muted
+                            loop
+                            playsinline
+                            webkit-playsinline
+                            controlslist="nodownload noremoteplayback"
+                            disablepictureinpicture
+                            disableremoteplayback
+                            preload="none"
+                            poster="thumb-algo-studio.jpg?v=20261214b"
+                            aria-label="Algo Studio 14.5-second workspace preview"
+                          >
+                            <source data-src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" />
+                          </video>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 2: 4-Step AST & WebAssembly Runtime -->
+                    <div class="about-scene" data-algo-scene="runtime">
+                      <div class="algo-panel-wrap">
+                        <div class="algo-runtime-grid" role="group" aria-label="Algo Studio runtime pipeline stages">
+                          <button type="button" class="algo-step-btn is-active" data-algo-step="editor" aria-pressed="true">
+                            <span class="algo-step-kicker">Step 01</span>
+                            <span class="algo-step-title">Local editor</span>
+                            <span class="algo-step-sub">286 problems, 120-day track</span>
+                          </button>
+                          <button type="button" class="algo-step-btn" data-algo-step="wasm" aria-pressed="false">
+                            <span class="algo-step-kicker">Step 02</span>
+                            <span class="algo-step-title">Pyodide WASM</span>
+                            <span class="algo-step-sub">Python 3 and SQLite 3 offline</span>
+                          </button>
+                          <button type="button" class="algo-step-btn" data-algo-step="ast" aria-pressed="false">
+                            <span class="algo-step-kicker">Step 03</span>
+                            <span class="algo-step-title">AST &amp; Big-O</span>
+                            <span class="algo-step-sub">Call stacks, heap, and curves</span>
+                          </button>
+                          <button type="button" class="algo-step-btn" data-algo-step="sync" aria-pressed="false">
+                            <span class="algo-step-kicker">Step 04</span>
+                            <span class="algo-step-title">Offline sync</span>
+                            <span class="algo-step-sub">Atomic writes and private Gist</span>
+                          </button>
+                        </div>
+
+                        <div class="algo-runtime-detail" aria-live="polite">
+                          <h4 id="algo-runtime-title">1. Local editor and prompt suite</h4>
+                          <p id="algo-runtime-desc">286 Python and SQLite problems grouped into a 120-day track, paired with starter signatures, constraints, and instant keyboard run shortcuts.</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 3: Curriculum & Tests Breakdown -->
+                    <div class="about-scene" data-algo-scene="metrics">
+                      <div class="algo-panel-wrap">
+                        <ul class="algo-spec-list">
+                          <li class="algo-spec-row">
+                            <span class="algo-spec-val">286 problems</span>
+                            <p class="algo-spec-desc">Covers a 120-day progression alongside LeetCode Top 150, Grind 75, NeetCode 150, and live SQLite 3 exercises across 6 selectable course lists.</p>
+                          </li>
+                          <li class="algo-spec-row">
+                            <span class="algo-spec-val">596 hidden edge cases</span>
+                            <p class="algo-spec-desc">Categorised boundary and adversarial tests integrated directly into the 120-day plan, with revealable failing traces and a 20-criterion rubric grader.</p>
+                          </li>
+                          <li class="algo-spec-row">
+                            <span class="algo-spec-val">Zero-backend execution</span>
+                            <p class="algo-spec-desc">Compiles Python 3 and SQLite 3 inside browser WebAssembly (Pyodide), removing remote code-execution servers, cold starts, and sandbox exposure.</p>
+                          </li>
+                          <li class="algo-spec-row">
+                            <span class="algo-spec-val">60/60 tests verified</span>
+                            <p class="algo-spec-desc">Automated verification suite kept aligned across the standalone offline GitHub Pages PWA and the local Python 3 sidecar build, with optional private Gist sync.</p>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="about-live-story" id="algo-live-story">
+                    Silent 14.5-second preview of the live progressive web app. Launch the full workspace to run Python 3 and SQLite 3 offline with zero backend cold starts.
+                  </p>
+
+                  <div class="browser-single-footer">
+                    <div class="about-inline-tags">
+                      <span class="stack-tag">286 runnable problems</span>
+                      <span class="stack-tag">Pyodide WebAssembly</span>
+                      <span class="stack-tag">Offline PWA</span>
+                    </div>
+
+                    <div class="about-pane-actions">
+                      <button type="button" class="apple-text-link about-next-tab-btn" id="algo-next-tab-btn">
+                        <span id="algo-next-tab-label">Next tab: AST &amp; runtime &#8594;</span>
+                      </button>
+                      <a href="https://elim316.github.io/algo-studio/" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Open live app &#8599;</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Repo Showcase 03: Battery Health UQ & XAI (Asymmetric Split: Sandbox Left, Copy Right) -->
-      <section class="repo-showcase surface-white scroll-stage showcase-editorial showcase-split showcase-split-reverse" id="showcase-uq-xai">
+      <!-- Repo Showcase 04: Battery Health UQ & XAI (Asymmetric Split: Copy Left, Sandbox Right) -->
+      <section class="repo-showcase surface-alabaster scroll-stage showcase-editorial showcase-split" id="showcase-uq-xai">
         <div class="showcase-shell">
           <div class="hero-copy showcase-copy">
             <h2 class="hero-headline stage-hero-headline">Battery health forecasting with uncertainty and XAI</h2>
@@ -1340,7 +1559,7 @@
                 rel="noopener noreferrer"
                 class="apple-text-link"
               >IEEE paper &#8599;</a>
-              <button type="button" class="stage-listen-btn" data-listen-stage="3" aria-pressed="false" aria-label="Listen to battery research audio summary">
+              <button type="button" class="stage-listen-btn" data-listen-stage="4" aria-pressed="false" aria-label="Listen to battery research audio summary">
                 <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
                 <svg class="listen-icon-pause" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.5" width="3" height="11" rx="0.8"></rect><rect x="9.5" y="2.5" width="3" height="11" rx="0.8"></rect></svg>
                 <span class="stage-listen-label">Listen</span>
@@ -1644,7 +1863,7 @@
                         </span>
                         <span class="iphone-app-label">Tracer</span>
                       </button>
-                      <button type="button" class="iphone-app-tile" data-phone-target="#inspect-algo-studio">
+                      <button type="button" class="iphone-app-tile" data-phone-target="#showcase-algo-studio">
                         <span class="iphone-app-icon icon-teal" aria-hidden="true">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <polyline points="8 6 2 12 8 18"></polyline>
@@ -2097,10 +2316,13 @@
         <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="1" aria-label="Stage 2: Agent Tracer &amp; Harness">
           <span class="stage-dot-fill"></span>
         </button>
-        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="2" aria-label="Stage 3: Meeting Prep Dossier Agent">
+        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="2" aria-label="Stage 3: Jumpgate Zero-Trust Landing Zone">
           <span class="stage-dot-fill"></span>
         </button>
-        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="3" aria-label="Stage 4: Battery UQ &amp; XAI Research">
+        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="3" aria-label="Stage 4: Algo Studio">
+          <span class="stage-dot-fill"></span>
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="stage-dock-dot" data-dock-idx="4" aria-label="Stage 5: Battery UQ &amp; XAI Research">
           <span class="stage-dot-fill"></span>
         </button>
       </div>
@@ -2372,6 +2594,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215d"></script>
+  <script src="app.js?v=20261215e"></script>
 </body>
 </html>
