@@ -37,6 +37,45 @@
       "tradeoff": "Chose passive local JSONL log tailing over runtime monkey-patching so teams can inspect any multi-agent run with zero SDK lock-in, zero latency overhead on agent execution, and clean separation between host tooling and user code."
     },
     {
+      "id": "meeting-prep-agent",
+      "title": "Enterprise Meeting Briefing and Scribe Agent",
+      "category": "agentic",
+      "categoryLabel": "Agentic & DevTools",
+      "year": "2026",
+      "summary": "Scheduled workspace briefing agent and Manifest V3 Chrome extension (Meeting Scribe) that capture Calendar, Gmail, Chat, Drive, and stereo WebAudio streams into grounded briefings and structured minutes.",
+      "architecture": "Pairs a 5-scenario, 36-check deterministic citation grader (zero fabricated names, IDs, or URLs) with organiser-free stereo tab audio capture across Zoom, Teams, Webex, and Google Meet, automatic 3-level Drive filing, os.execv zero-downtime hot reload, and 14 concurrency and integration tests.",
+      "stack": [
+        "Python",
+        "TypeScript",
+        "Chrome MV3",
+        "36 Eval Checks"
+      ],
+      "repoUrl": "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
+      "repoLabel": "Repository",
+      "secondaryRepoUrl": "https://elim316.github.io/sandbox/meeting-prep/",
+      "secondaryRepoLabel": "Live Sandbox",
+      "tradeoff": "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, blocking fabricated URLs and speaker titles before delivery."
+    },
+    {
+      "id": "jumpgate-agentic-lz",
+      "title": "Jumpgate: Zero-Trust Dual-VPC Landing Zone",
+      "category": "fullstack",
+      "categoryLabel": "Cloud & Security",
+      "year": "2026",
+      "summary": "Co-built dual-VPC Terraform landing zone linking Cloud Run workloads privately to the Gemini platform. Cuts environment setup from 4 to 6 weeks to under 3 minutes, passes 36/36 network posture and egress checks, and supported $3.5M in deals ($2.0M ARR).",
+      "architecture": "Layered Terraform (10-platform and 20-workload) with HTTPS-only Regional External ALB, managed TLS, Cloud Armor WAF, Private Service Connect, non-root SHA-256 digest-pinned containers, and a non-bypassable Secure Web Proxy enforced by excluding the workload subnet from Cloud NAT.",
+      "stack": [
+        "Terraform",
+        "Google Cloud",
+        "Cloud Armor",
+        "Private Service Connect",
+        "Secure Web Proxy"
+      ],
+      "repoUrl": "https://github.com/elim316/jumpgate-architecture-overview",
+      "repoLabel": "Overview",
+      "tradeoff": "Scoped Cloud NAT exclusively to the proxy subnets rather than relying on advisory proxy environment variables, guaranteeing direct outbound bypass attempts time out while keeping Google API traffic inside Private Service Connect."
+    },
+    {
       "id": "antigravity-harness",
       "title": "Antigravity Harness",
       "category": "agentic",
@@ -52,23 +91,6 @@
       ],
       "repoUrl": "https://github.com/elim316/Antigravity-Harness",
       "tradeoff": "Built on direct Connect-RPC token telemetry and CSS Grid panes instead of heavy Electron wrappers so engineers can monitor 200k-token context pressure across four live sessions with minimal memory footprint."
-    },
-    {
-      "id": "meeting-prep-agent",
-      "title": "Smart Meeting Prep and Dossier Agent",
-      "category": "agentic",
-      "categoryLabel": "Agentic & DevTools",
-      "year": "2026",
-      "summary": "Two-stage scheduled agent that pulls context across Calendar, Gmail, Chat, Drive, and People Directory to deliver verified one-page meeting briefings.",
-      "architecture": "Pairs an evening preview briefing with a one-hour pre-call reminder. Backed by a 5-scenario, 36-check automated test suite that catches invented speaker titles, broken links, and duplicate alerts before anything is sent.",
-      "stack": [
-        "Python",
-        "Workspace APIs",
-        "36 Quality Checks",
-        "Scheduler"
-      ],
-      "repoUrl": "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
-      "tradeoff": "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, guaranteeing zero fabricated URLs or speaker titles before delivery."
     },
     {
       "id": "algo-studio",
