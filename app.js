@@ -1617,6 +1617,7 @@
       let tTabIdx = 0;
 
       const tFilmBarActions = document.getElementById("tracer-film-bar-actions");
+      const tFilmStage = document.getElementById("tracer-film-stage");
       const tInlineVideo = document.getElementById("tracer-inline-video");
       const tInlinePlayBtn = document.getElementById("tracer-inline-play-btn");
       const tInlineMuteBtn = document.getElementById("tracer-inline-mute-btn");
@@ -1625,9 +1626,10 @@
       const tHandoffFill = document.getElementById("tracer-handoff-progress-fill");
       const tHandoffTryBtn = document.getElementById("tracer-handoff-try-btn");
       const tHandoffReplayBtn = document.getElementById("tracer-handoff-replay-btn");
-      const tracerReducedMotion =
+      const isTracerReducedMotion = () =>
         typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const tracerReducedMotion = isTracerReducedMotion();
       const tracerConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
       const tracerSaveData = Boolean(
         tracerConn &&
@@ -1637,19 +1639,37 @@
       let inlineUserPaused = false;
       let inlineFinishedOrSkipped = false;
       let inlineHandoffOpen = false;
-      let inlineProgrammaticPause = false;
+      let inlineIgnoreNextPause = false;
+      let inlinePendingCanPlay = false;
       let inlineHandoffTimer = 0;
       let inlineExitTimer = 0;
       let inlineInView = false;
 
+      if (tInlineVideo) {
+        tInlineVideo.defaultMuted = true;
+        tInlineVideo.muted = true;
+        tInlineVideo.playsInline = true;
+        tInlineVideo.disablePictureInPicture = true;
+        if (tInlineVideo.controlsList && typeof tInlineVideo.controlsList.add === "function") {
+          tInlineVideo.controlsList.add("nodownload", "noremoteplayback");
+        }
+      }
+
       function ensureInlineFilmLoaded() {
         if (!tInlineVideo || inlineSrcLoaded) return;
         const srcEl = tInlineVideo.querySelector("source[data-src]");
-        if (srcEl) {
-          srcEl.setAttribute("src", srcEl.getAttribute("data-src"));
-          tInlineVideo.load();
-        }
+        const targetSrc = srcEl ? srcEl.getAttribute("data-src") : tInlineVideo.getAttribute("data-src");
+        if (!targetSrc) return;
         inlineSrcLoaded = true;
+        tInlineVideo.defaultMuted = true;
+        tInlineVideo.preload = "auto";
+        if (srcEl) {
+          srcEl.setAttribute("src", targetSrc);
+        } else {
+          tInlineVideo.setAttribute("src", targetSrc);
+        }
+        if (!tInlineVideo.paused) inlineIgnoreNextPause = true;
+        tInlineVideo.load();
       }
 
       function hideInlineCaptionsByDefault() {
@@ -1696,9 +1716,11 @@
 
       function pauseInlineFilmInternal(markUserPaused = false) {
         if (!tInlineVideo) return;
-        if (!markUserPaused) inlineProgrammaticPause = true;
-        if (!tInlineVideo.paused) tInlineVideo.pause();
-        inlineProgrammaticPause = false;
+        inlinePendingCanPlay = false;
+        if (!tInlineVideo.paused) {
+          if (!markUserPaused) inlineIgnoreNextPause = true;
+          tInlineVideo.pause();
+        }
         if (markUserPaused) inlineUserPaused = true;
         updateInlineFilmUi();
       }
@@ -1707,7 +1729,7 @@
         pauseInlineFilmInternal(true);
       };
 
-      function startInlineFilm({ withSound = false, fromStart = false } = {}) {
+      function startInlineFilm({ withSound = false, fromStart = false, isAutoplay = false } = {}) {
         if (!tInlineVideo) return;
         clearInlineHandoff();
         ensureInlineFilmLoaded();
@@ -1717,14 +1739,50 @@
             tInlineVideo.currentTime = 0;
           } catch (_) {}
         }
+        tInlineVideo.playsInline = true;
+        tInlineVideo.defaultMuted = true;
         tInlineVideo.muted = !withSound;
-        if (withSound && typeof stopSharedNarrationFn === "function") {
-          stopSharedNarrationFn();
+        if (!withSound) {
+          tInlineVideo.setAttribute("muted", "");
+        } else {
+          tInlineVideo.removeAttribute("muted");
+          if (typeof stopSharedNarrationFn === "function") {
+            stopSharedNarrationFn();
+          }
         }
+        inlinePendingCanPlay = false;
         tInlineVideo.controls = true;
         const p = tInlineVideo.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            inlinePendingCanPlay = false;
+            updateInlineFilmUi();
+          }).catch((err) => {
+            const errName = err && err.name ? err.name : "";
+            if (
+              errName === "AbortError" &&
+              isAutoplay &&
+              inlineInView &&
+              !inlineUserPaused &&
+              tTabOrder[tTabIdx] === "film" &&
+              !document.hidden
+            ) {
+              inlinePendingCanPlay = true;
+              return;
+            }
+            if (errName === "NotAllowedError" && withSound) {
+              tInlineVideo.muted = true;
+              tInlineVideo.setAttribute("muted", "");
+              const retry = tInlineVideo.play();
+              if (retry && typeof retry.catch === "function") {
+                retry.catch(() => {
+                  if (tInlineVideo.currentTime <= 0.25) tInlineVideo.controls = false;
+                  updateInlineFilmUi();
+                });
+              }
+              updateInlineFilmUi();
+              return;
+            }
             if (tInlineVideo.currentTime <= 0.25) {
               tInlineVideo.controls = false;
             }
@@ -1876,6 +1934,8 @@
               tInlineVideo.currentTime = 0;
             } catch (_) {}
             tInlineVideo.controls = false;
+          } else if (inlineInView && !inlineUserPaused) {
+            tryAutoplayInline();
           }
           updateInlineFilmUi();
         }
@@ -1946,9 +2006,19 @@
           startInlineFilm({ withSound: !tInlineVideo.muted, fromStart: true });
         });
       }
+      let tryAutoplayInline = () => {};
       if (tInlineVideo) {
         tInlineVideo.addEventListener("loadedmetadata", hideInlineCaptionsByDefault);
+        const retryPendingInlinePlay = () => {
+          if (!inlinePendingCanPlay) return;
+          inlinePendingCanPlay = false;
+          tryAutoplayInline();
+        };
+        tInlineVideo.addEventListener("canplay", retryPendingInlinePlay);
+        tInlineVideo.addEventListener("loadeddata", retryPendingInlinePlay);
         tInlineVideo.addEventListener("play", () => {
+          inlineIgnoreNextPause = false;
+          inlinePendingCanPlay = false;
           inlineUserPaused = false;
           tInlineVideo.controls = true;
           if (!tInlineVideo.muted && typeof stopSharedNarrationFn === "function") {
@@ -1957,7 +2027,12 @@
           updateInlineFilmUi();
         });
         tInlineVideo.addEventListener("pause", () => {
-          if (!inlineProgrammaticPause && !tInlineVideo.ended) {
+          if (inlineIgnoreNextPause) {
+            inlineIgnoreNextPause = false;
+            updateInlineFilmUi();
+            return;
+          }
+          if (!tInlineVideo.ended && inlineInView && tTabOrder[tTabIdx] === "film" && !document.hidden) {
             inlineUserPaused = true;
           }
           updateInlineFilmUi();
@@ -1973,18 +2048,19 @@
           showInlineHandoff();
         });
 
-        const tryAutoplayInline = () => {
+        tryAutoplayInline = () => {
           if (!inlineInView || tTabOrder[tTabIdx] !== "film") return;
           if (inlineUserPaused || inlineFinishedOrSkipped || inlineHandoffOpen) return;
-          if (tracerReducedMotion || tracerSaveData || document.hidden) return;
+          if (isTracerReducedMotion() || tracerSaveData || document.hidden) return;
           const modalOpen = Boolean(document.getElementById("film-modal-backdrop")?.classList.contains("is-open"));
-          const narrating = Boolean(document.getElementById("apple-stage-dock")?.classList.contains("is-speaking"));
+          const narrating = Boolean(document.querySelector("#apple-stage-dock .is-speaking"));
           if (modalOpen || narrating) return;
           if (tInlineVideo.paused) {
-            startInlineFilm({ withSound: false, fromStart: false });
+            startInlineFilm({ withSound: false, fromStart: false, isAutoplay: true });
           }
         };
 
+        const observeTarget = tFilmStage || fTracer;
         if (typeof IntersectionObserver === "function") {
           const preloadObs = new IntersectionObserver(
             (entries) => {
@@ -1993,25 +2069,26 @@
                 preloadObs.disconnect();
               }
             },
-            { rootMargin: "400px 0px" }
+            { rootMargin: "900px 0px" }
           );
-          preloadObs.observe(fTracer);
+          preloadObs.observe(observeTarget);
 
           const playObs = new IntersectionObserver(
             (entries) => {
-              entries.forEach((entry) => {
-                inlineInView = entry.isIntersecting;
-                if (inlineInView) {
-                  tryAutoplayInline();
-                } else if (!tInlineVideo.paused) {
-                  const wasUnmuted = !tInlineVideo.muted;
-                  pauseInlineFilmInternal(wasUnmuted);
-                }
-              });
+              const entry = entries[entries.length - 1];
+              if (!entry) return;
+              const minRatio = inlineInView ? 0.05 : 0.15;
+              inlineInView = entry.isIntersecting && entry.intersectionRatio >= minRatio;
+              if (inlineInView) {
+                tryAutoplayInline();
+              } else if (!tInlineVideo.paused) {
+                const wasUnmuted = !tInlineVideo.muted;
+                pauseInlineFilmInternal(wasUnmuted);
+              }
             },
-            { threshold: 0.45 }
+            { threshold: [0, 0.05, 0.15, 0.25] }
           );
-          playObs.observe(fTracer);
+          playObs.observe(observeTarget);
         }
 
         document.addEventListener("visibilitychange", () => {
@@ -3690,11 +3767,17 @@
     const portrait = document.getElementById("about-portrait-img");
     const portraitFrame = document.getElementById("about-portrait-frame");
     const portraitTarget = portraitFrame || portrait;
+    const protectedMediaSelector =
+      "img, video, audio, .about-portrait-frame, .tracer-film-stage, .film-video-frame, .closer-look-demo-video";
+    const blockProtectedMediaAction = (ev) => {
+      if (ev.target && typeof ev.target.closest === "function" && ev.target.closest(protectedMediaSelector)) {
+        ev.preventDefault();
+      }
+    };
+    document.addEventListener("contextmenu", blockProtectedMediaAction);
+    document.addEventListener("dragstart", blockProtectedMediaAction);
     if (portraitTarget) {
-      const blockPortraitAction = (ev) => ev.preventDefault();
-      portraitTarget.addEventListener("contextmenu", blockPortraitAction);
-      portraitTarget.addEventListener("dragstart", blockPortraitAction);
-      portraitTarget.addEventListener("selectstart", blockPortraitAction);
+      portraitTarget.addEventListener("selectstart", (ev) => ev.preventDefault());
     }
     if (portrait) {
       const hideBrokenPortrait = () => {
@@ -4437,9 +4520,25 @@
         const prefersReduced =
           window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         visualEl.classList.add("has-demo-video");
-        visualEl.innerHTML = `<video class="closer-look-demo-video"${prefersReduced ? "" : " autoplay"} muted loop playsinline preload="metadata" poster="thumb-algo-studio.jpg?v=20261214b" aria-label="Algo Studio workspace walkthrough preview"><source src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" /></video>`;
+        visualEl.innerHTML = `<video class="closer-look-demo-video"${prefersReduced ? "" : " autoplay"} muted loop playsinline webkit-playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback preload="metadata" poster="thumb-algo-studio.jpg?v=20261214b" aria-label="Algo Studio workspace walkthrough preview"><source src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" /></video>`;
         const demoVideo = visualEl.querySelector("video");
-        if (demoVideo && prefersReduced) demoVideo.pause();
+        if (demoVideo) {
+          demoVideo.defaultMuted = true;
+          demoVideo.muted = true;
+          demoVideo.playsInline = true;
+          demoVideo.disablePictureInPicture = true;
+          if (demoVideo.controlsList && typeof demoVideo.controlsList.add === "function") {
+            demoVideo.controlsList.add("nodownload", "noremoteplayback");
+          }
+          if (prefersReduced) {
+            demoVideo.pause();
+          } else {
+            const p = demoVideo.play();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {});
+            }
+          }
+        }
       } else {
         visualEl.classList.remove("has-demo-video");
         visualEl.innerHTML = getProjectVisual(p);
@@ -6901,6 +7000,13 @@
     const durationEl = document.getElementById("film-modal-duration");
     const titleEl = document.getElementById("film-modal-title");
     const videoEl = document.getElementById("portfolio-film-video");
+    if (videoEl) {
+      videoEl.playsInline = true;
+      videoEl.disablePictureInPicture = true;
+      if (videoEl.controlsList && typeof videoEl.controlsList.add === "function") {
+        videoEl.controlsList.add("nodownload", "noremoteplayback");
+      }
+    }
     const chapterBar = document.getElementById("film-chapter-bar");
     const liveCta = document.getElementById("film-live-cta");
     if (!backdrop || !videoEl) return;
@@ -7435,6 +7541,14 @@
     const toggleBtn = document.getElementById("hero-reel-toggle-btn");
     if (!stageEl || !videoEl) return;
 
+    videoEl.defaultMuted = true;
+    videoEl.muted = true;
+    videoEl.playsInline = true;
+    videoEl.disablePictureInPicture = true;
+    if (videoEl.controlsList && typeof videoEl.controlsList.add === "function") {
+      videoEl.controlsList.add("nodownload", "noremoteplayback");
+    }
+
     const HERO_MEDIA = {
       light: {
         src: "video/hero-ambient.mp4?v=20261213a",
@@ -7475,10 +7589,16 @@
       );
       const shouldPlay = !userPaused && inViewport && !document.hidden && !modalOpen;
       if (shouldPlay) {
+        videoEl.defaultMuted = true;
         videoEl.muted = true;
+        videoEl.playsInline = true;
         const p = videoEl.play();
         if (p && typeof p.catch === "function") {
-          p.catch(() => {
+          p.catch((err) => {
+            if (err && err.name === "AbortError" && !userPaused && inViewport && !document.hidden) {
+              videoEl.addEventListener("canplay", syncPlayback, { once: true });
+              return;
+            }
             updateToggleUi(true);
           });
         }
