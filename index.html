@@ -15,6 +15,8 @@
     content="Engineering portfolio of Elias Lim. Agentic AI systems, cloud architecture, and machine learning research."
   />
   <meta name="author" content="Elias Lim" />
+  <meta name="robots" content="index, follow, noarchive, noai, noimageai" />
+  <meta name="tdm-reservation" content="1" />
   <link rel="canonical" href="https://elim316.github.io/" />
 
   <!-- OpenGraph / LinkedIn / Social Sharing Metadata -->
@@ -73,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261215b" />
+  <link rel="stylesheet" href="styles.css?v=20261215c" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -166,6 +168,10 @@
           muted
           loop
           playsinline
+          webkit-playsinline
+          controlslist="nodownload noremoteplayback"
+          disablepictureinpicture
+          disableremoteplayback
           preload="metadata"
           poster="video/hero-ambient-poster.jpg?v=20261214b"
           aria-hidden="true"
@@ -347,7 +353,7 @@
           <div class="timeline-meta">
             <span class="timeline-year">Sep 2024 to May 2025</span>
             <span class="timeline-tag">
-              <img class="brand-icon brand-icon-img" src="astar-logo.png" alt="" aria-hidden="true" />
+              <img class="brand-icon brand-icon-img" src="astar-logo.png" alt="" aria-hidden="true" draggable="false" />
               <span>A*STAR Singapore</span>
             </span>
           </div>
@@ -929,6 +935,10 @@
                         class="tracer-film-video"
                         muted
                         playsinline
+                        webkit-playsinline
+                        controlslist="nodownload noremoteplayback"
+                        disablepictureinpicture
+                        disableremoteplayback
                         preload="none"
                         poster="video/agent-tracer-film-poster.jpg?v=20261214b"
                         aria-label="Antigravity Agent Tracer 71-second product walkthrough film"
@@ -1175,7 +1185,7 @@
                   <!-- Tab 1: Clean Full-Width Multi-Day Week Calendar View (Active by default) -->
                   <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-prep-scene="sandbox">
                     <div class="mobile-sandbox-card">
-                      <img src="thumb-meeting-prep.jpg?v=20261214b" alt="Preview of Meeting Prep week calendar" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" />
+                      <img src="thumb-meeting-prep.jpg?v=20261214b" alt="Preview of Meeting Prep week calendar" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" decoding="async" draggable="false" />
                       <p class="mobile-sandbox-title">Interactive week calendar and briefing workspace</p>
                       <p class="mobile-sandbox-desc">Opens smoothly in a dedicated tab on phones, or switch to the 36-check linter and pipeline tabs above.</p>
                       <div class="mobile-sandbox-actions">
@@ -1372,7 +1382,7 @@
                   <!-- Tab 1: Interactive Digital Twin Curve & 4-Method XAI Attribution Lab (Active by Default) -->
                   <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-uq-scene="sandbox">
                     <div class="mobile-sandbox-card">
-                      <img src="thumb-battery-uq.jpg?v=20261214b" alt="Preview of Battery Health degradation and uncertainty chart" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" />
+                      <img src="thumb-battery-uq.jpg?v=20261214b" alt="Preview of Battery Health degradation and uncertainty chart" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" decoding="async" draggable="false" />
                       <p class="mobile-sandbox-title">Interactive battery health digital twin and XAI lab</p>
                       <p class="mobile-sandbox-desc">Best explored full screen on narrow displays, or browse conformal calibration and the pipeline tabs above.</p>
                       <div class="mobile-sandbox-actions">
@@ -2274,6 +2284,10 @@
           class="film-video-el"
           controls
           playsinline
+          webkit-playsinline
+          controlslist="nodownload noremoteplayback"
+          disablepictureinpicture
+          disableremoteplayback
           preload="none"
           poster="video/portfolio-film-poster.jpg?v=20261213a"
         >
@@ -2359,6 +2373,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215b"></script>
+  <script src="app.js?v=20261215c"></script>
 </body>
 </html>
