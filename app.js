@@ -16,6 +16,36 @@
       repoUrl: "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
     },
     {
+      id: "meeting-prep-agent",
+      title: "Enterprise Meeting Briefing and Scribe Agent",
+      category: "agentic",
+      categoryLabel: "Agentic & DevTools",
+      year: "2026",
+      summary:
+        "Scheduled workspace briefing agent and Manifest V3 Chrome extension (Meeting Scribe) that capture Calendar, Gmail, Chat, Drive, and stereo WebAudio streams into grounded briefings and structured minutes.",
+      architecture:
+        "Pairs a 5-scenario, 36-check deterministic citation grader (zero fabricated names, IDs, or URLs) with organiser-free stereo tab audio capture across Zoom, Teams, Webex, and Google Meet, automatic 3-level Drive filing, os.execv zero-downtime hot reload, and 14 concurrency and integration tests.",
+      stack: ["Python", "TypeScript", "Chrome MV3", "36 Eval Checks"],
+      repoUrl: "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
+      repoLabel: "Repository",
+      secondaryRepoUrl: "https://elim316.github.io/sandbox/meeting-prep/",
+      secondaryRepoLabel: "Live Sandbox",
+    },
+    {
+      id: "jumpgate-agentic-lz",
+      title: "Jumpgate: Zero-Trust Dual-VPC Landing Zone",
+      category: "fullstack",
+      categoryLabel: "Cloud & Security",
+      year: "2026",
+      summary:
+        "Co-built dual-VPC Terraform landing zone linking Cloud Run workloads privately to the Gemini platform. Cuts environment setup from 4 to 6 weeks to under 3 minutes, passes 36/36 network posture and egress checks, and supported $3.5M in deals ($2.0M ARR).",
+      architecture:
+        "Layered Terraform (10-platform and 20-workload) with HTTPS-only Regional External ALB, managed TLS, Cloud Armor WAF, Private Service Connect, non-root SHA-256 digest-pinned containers, and a non-bypassable Secure Web Proxy enforced by excluding the workload subnet from Cloud NAT.",
+      stack: ["Terraform", "Google Cloud", "Cloud Armor", "Private Service Connect", "Secure Web Proxy"],
+      repoUrl: "https://github.com/elim316/jumpgate-architecture-overview",
+      repoLabel: "Overview",
+    },
+    {
       id: "antigravity-harness",
       title: "Antigravity Harness",
       category: "agentic",
@@ -27,19 +57,6 @@
         "Streams per-turn prompt, cached-memory, and output token counts from the local language service, tracks memory usage against the 200k token limit, and lets engineers prompt multiple agents side by side.",
       stack: ["Python", "Connect-RPC", "JavaScript", "CSS Grid"],
       repoUrl: "https://github.com/elim316/Antigravity-Harness",
-    },
-    {
-      id: "meeting-prep-agent",
-      title: "Smart Meeting Prep and Dossier Agent",
-      category: "agentic",
-      categoryLabel: "Agentic & DevTools",
-      year: "2026",
-      summary:
-        "Two-stage scheduled agent that pulls context across Calendar, Gmail, Chat, Drive, and People Directory to deliver verified one-page meeting briefings.",
-      architecture:
-        "Pairs an evening preview briefing with a one-hour pre-call reminder. Backed by a 5-scenario, 36-check automated test suite that catches invented speaker titles, broken links, and duplicate alerts before anything is sent.",
-      stack: ["Python", "Workspace APIs", "36 Quality Checks", "Scheduler"],
-      repoUrl: "https://github.com/elim316/Antigravity-Meeting-Prep-Agent",
     },
     {
       id: "algo-studio",
@@ -212,7 +229,9 @@
     "antigravity-harness":
       "Built on direct Connect-RPC token telemetry and CSS Grid panes instead of heavy Electron wrappers so engineers can monitor 200k-token context pressure across four live sessions with minimal memory footprint.",
     "meeting-prep-agent":
-      "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, guaranteeing zero fabricated URLs or speaker titles before delivery.",
+      "Separated deterministic post-generation citation linting (36 automated checks) from LLM synthesis instead of relying on prompt instructions alone, blocking fabricated URLs and speaker titles before delivery.",
+    "jumpgate-agentic-lz":
+      "Scoped Cloud NAT exclusively to the proxy subnets rather than relying on advisory proxy environment variables, guaranteeing direct outbound bypass attempts time out while keeping Google API traffic inside Private Service Connect.",
     "algo-studio":
       "Compiled Python 3 and SQLite 3 directly in browser WebAssembly (Pyodide) rather than hosting a remote code-execution backend, eliminating server cost, cold starts, and sandbox security surface while enabling full offline PWA support.",
     eduverse:
@@ -786,6 +805,29 @@
               <button type="button" class="sandbox-pill" data-turn-btn="turn14">Turn 14</button>
             </div>
           </div>
+        `;
+      case "jumpgate-agentic-lz":
+        return `
+          <svg class="visual-svg" viewBox="0 0 320 96" aria-hidden="true">
+            <path class="trace-edge" d="M 78 48 L 106 48" />
+            <path class="trace-edge" d="M 196 32 L 228 28" />
+            <path class="trace-edge" d="M 196 64 L 228 68" />
+            <path class="trace-packet" d="M 78 48 L 106 48" />
+            <path class="trace-packet" d="M 196 32 L 228 28" />
+            <rect class="trace-node" x="10" y="24" width="68" height="48" rx="8" />
+            <text x="44" y="45" text-anchor="middle" class="visual-badge">ALB + WAF</text>
+            <text x="44" y="59" text-anchor="middle" class="visual-label">TLS 443</text>
+            <rect class="trace-node" x="106" y="14" width="90" height="68" rx="8" />
+            <text x="151" y="38" text-anchor="middle" class="visual-badge">DUAL VPC</text>
+            <text x="151" y="52" text-anchor="middle" class="visual-label">Cloud Run</text>
+            <text x="151" y="65" text-anchor="middle" class="visual-label">Direct Egress</text>
+            <rect class="trace-node node-accent" x="228" y="10" width="82" height="34" rx="7" />
+            <text x="269" y="25" text-anchor="middle" class="visual-badge">PSC</text>
+            <text x="269" y="37" text-anchor="middle" class="visual-label">Gemini APIs</text>
+            <rect class="trace-node" x="228" y="52" width="82" height="34" rx="7" />
+            <text x="269" y="67" text-anchor="middle" class="visual-badge">SWP + NAT</text>
+            <text x="269" y="79" text-anchor="middle" class="visual-label">36/36 Checks</text>
+          </svg>
         `;
       case "meeting-prep-agent":
         return `
@@ -2508,6 +2550,279 @@
       selectUqLevel("90");
       selectUqTab("sandbox");
     }
+
+    const fJumpgate = document.getElementById("flagship-jumpgate-sandbox");
+    if (fJumpgate) {
+      const jgTabs = Array.from(fJumpgate.querySelectorAll("[data-jg-tab]"));
+      const jgScenes = Array.from(fJumpgate.querySelectorAll("[data-jg-scene]"));
+      const jgTabOrder = ["topology", "checks", "iam"];
+      const jgStory = document.getElementById("jg-live-story");
+      const jgNextBtn = document.getElementById("jg-next-tab-btn");
+      const jgNextLabel = document.getElementById("jg-next-tab-label");
+      const jgMeta = {
+        topology: {
+          story: "Switch between the three live verification probes to see how private Gemini calls traverse PSC while direct bypass attempts time out with no Cloud NAT route.",
+          nextLabel: "Next tab: 36/36 checks \u2192",
+        },
+        checks: {
+          story: "Every check group runs across layered Terraform (10-platform and 20-workload) and the internal egress verification job before an environment is handed over.",
+          nextLabel: "Next tab: Zero-trust IAM \u2192",
+        },
+        iam: {
+          story: "Real authentication and networking edge cases resolved during Track 1 and Track 3 integration behind the Regional External Application Load Balancer.",
+          nextLabel: "Next tab: Dual-VPC topology \u2192",
+        },
+      };
+      let jgIdx = 0;
+
+      const selectJgTab = (key) => {
+        if (!jgMeta[key]) return;
+        jgIdx = Math.max(0, jgTabOrder.indexOf(key));
+        jgTabs.forEach((b) => {
+          const active = b.getAttribute("data-jg-tab") === key;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        jgScenes.forEach((s) => {
+          s.classList.toggle("is-active", s.getAttribute("data-jg-scene") === key);
+        });
+        if (jgStory) jgStory.textContent = jgMeta[key].story;
+        if (jgNextLabel) jgNextLabel.textContent = jgMeta[key].nextLabel;
+      };
+
+      jgTabs.forEach((b) => b.addEventListener("click", () => selectJgTab(b.getAttribute("data-jg-tab"))));
+      if (jgNextBtn) {
+        jgNextBtn.addEventListener("click", () => selectJgTab(jgTabOrder[(jgIdx + 1) % jgTabOrder.length]));
+      }
+
+      const jgSvg = document.getElementById("jg-topo-svg");
+      const jgStatus = document.getElementById("jg-probe-status");
+      const jgNote = document.getElementById("jg-probe-note");
+      const jgProbeBtns = Array.from(fJumpgate.querySelectorAll("[data-jg-probe]"));
+      const jgFlowItems = jgSvg ? Array.from(jgSvg.querySelectorAll("[data-jg-flow]")) : [];
+      const jgProbes = {
+        psc: {
+          status: "HTTP 200 (zero public egress)",
+          cls: "is-pass",
+          note: "External HTTPS arrives over port 443 through Cloud Armor WAF and managed TLS, reaches Cloud Run via Serverless NEG, and calls the Gemini platform in Singapore privately over Private Service Connect.",
+        },
+        swp: {
+          status: "HTTP 302 via SWP (audit logged)",
+          cls: "is-pass",
+          note: "Approved external requests from the internal egress workload pass through the regional Secure Web Proxy and Cloud NAT scoped strictly to the proxy subnets, recording gateway audit logs.",
+        },
+        block: {
+          status: "403 denied / bypass timeout",
+          cls: "is-block",
+          note: "Unapproved domains receive HTTP 403 from Secure Web Proxy. Disabling proxy environment variables (trust_env=False) fails with a connection timeout because the workload subnet has no Cloud NAT route.",
+        },
+      };
+
+      const selectJgProbe = (probe) => {
+        const cfg = jgProbes[probe];
+        if (!cfg || !jgSvg) return;
+        jgSvg.setAttribute("data-probe", probe);
+        jgProbeBtns.forEach((b) => {
+          const on = b.getAttribute("data-jg-probe") === probe;
+          b.classList.toggle("active", on);
+          b.setAttribute("aria-selected", on ? "true" : "false");
+        });
+        jgFlowItems.forEach((el) => {
+          const flows = (el.getAttribute("data-jg-flow") || "").split(/\s+/);
+          el.classList.toggle("is-active", flows.includes(probe));
+        });
+        if (jgStatus) {
+          jgStatus.textContent = cfg.status;
+          jgStatus.classList.remove("is-pass", "is-block");
+          jgStatus.classList.add(cfg.cls);
+        }
+        if (jgNote) jgNote.textContent = cfg.note;
+      };
+
+      jgProbeBtns.forEach((b) => b.addEventListener("click", () => selectJgProbe(b.getAttribute("data-jg-probe"))));
+      selectJgProbe("psc");
+
+      const jgFilterBtns = Array.from(fJumpgate.querySelectorAll("[data-jg-check-filter]"));
+      const jgCheckRows = Array.from(fJumpgate.querySelectorAll("[data-jg-check-type]"));
+      jgFilterBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          const kind = b.getAttribute("data-jg-check-filter") || "all";
+          jgFilterBtns.forEach((x) => {
+            const on = x === b;
+            x.classList.toggle("active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          jgCheckRows.forEach((row) => {
+            row.hidden = kind !== "all" && row.getAttribute("data-jg-check-type") !== kind;
+          });
+        });
+      });
+      selectJgTab("topology");
+    }
+
+    const fAlgo = document.getElementById("flagship-algo-sandbox");
+    if (fAlgo) {
+      const aTabs = Array.from(fAlgo.querySelectorAll("[data-algo-tab]"));
+      const aScenes = Array.from(fAlgo.querySelectorAll("[data-algo-scene]"));
+      const aTabOrder = ["demo", "runtime", "metrics"];
+      const aStory = document.getElementById("algo-live-story");
+      const aNextBtn = document.getElementById("algo-next-tab-btn");
+      const aNextLabel = document.getElementById("algo-next-tab-label");
+      const aVideo = document.getElementById("algo-showcase-video");
+      const aToggleBtn = document.getElementById("algo-demo-toggle-btn");
+      const aToggleLabel = document.getElementById("algo-demo-toggle-label");
+      const aBarActions = document.getElementById("algo-demo-bar-actions");
+      const aReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let aLoaded = false;
+      let aUserPaused = aReduced;
+      let aInView = false;
+      let aIdx = 0;
+      const aMeta = {
+        demo: {
+          story: "Silent 14.5-second preview of the live progressive web app. Launch the full workspace to run Python 3 and SQLite 3 offline with zero backend cold starts.",
+          nextLabel: "Next tab: AST & runtime \u2192",
+        },
+        runtime: {
+          story: "Select any stage above to inspect how Algo Studio keeps code execution, step tracing, and persistence strictly inside the browser.",
+          nextLabel: "Next tab: Curriculum & tests \u2192",
+        },
+        metrics: {
+          story: "Verified across both the standalone GitHub Pages PWA and the local Python 3 sidecar build, kept in sync via one shared test suite.",
+          nextLabel: "Next tab: Walkthrough \u2192",
+        },
+      };
+
+      if (aVideo) {
+        aVideo.defaultMuted = true;
+        aVideo.muted = true;
+        aVideo.playsInline = true;
+        aVideo.disablePictureInPicture = true;
+        if (aVideo.controlsList && typeof aVideo.controlsList.add === "function") {
+          aVideo.controlsList.add("nodownload", "noremoteplayback");
+        }
+      }
+
+      const syncAlgoToggleUi = (isPaused) => {
+        if (!aToggleBtn) return;
+        aToggleBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
+        aToggleBtn.setAttribute("aria-label", isPaused ? "Play Algo Studio preview loop" : "Pause Algo Studio preview loop");
+        if (aToggleLabel) aToggleLabel.textContent = isPaused ? "Play" : "Pause";
+      };
+
+      const ensureAlgoVideoLoaded = () => {
+        if (!aVideo || aLoaded) return;
+        const srcEl = aVideo.querySelector("source[data-src]");
+        if (srcEl) {
+          srcEl.setAttribute("src", srcEl.getAttribute("data-src"));
+          aVideo.preload = "auto";
+          aVideo.load();
+          aLoaded = true;
+        }
+      };
+
+      const syncAlgoVideo = () => {
+        if (!aVideo) return;
+        const onDemo = aTabOrder[aIdx] === "demo";
+        const shouldPlay = onDemo && aInView && !aUserPaused && !document.hidden;
+        if (shouldPlay) {
+          ensureAlgoVideoLoaded();
+          aVideo.defaultMuted = true;
+          aVideo.muted = true;
+          const p = aVideo.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(() => syncAlgoToggleUi(true));
+          }
+          syncAlgoToggleUi(false);
+        } else {
+          if (!aVideo.paused) aVideo.pause();
+          syncAlgoToggleUi(true);
+        }
+      };
+
+      if (aToggleBtn) {
+        aToggleBtn.addEventListener("click", () => {
+          aUserPaused = !aUserPaused;
+          if (!aUserPaused) aInView = true;
+          syncAlgoVideo();
+        });
+      }
+
+      const selectAlgoTab = (key) => {
+        if (!aMeta[key]) return;
+        aIdx = Math.max(0, aTabOrder.indexOf(key));
+        aTabs.forEach((b) => {
+          const active = b.getAttribute("data-algo-tab") === key;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        aScenes.forEach((s) => {
+          s.classList.toggle("is-active", s.getAttribute("data-algo-scene") === key);
+        });
+        if (aBarActions) aBarActions.hidden = key !== "demo";
+        if (aStory) aStory.textContent = aMeta[key].story;
+        if (aNextLabel) aNextLabel.textContent = aMeta[key].nextLabel;
+        syncAlgoVideo();
+      };
+
+      aTabs.forEach((b) => b.addEventListener("click", () => selectAlgoTab(b.getAttribute("data-algo-tab"))));
+      if (aNextBtn) {
+        aNextBtn.addEventListener("click", () => selectAlgoTab(aTabOrder[(aIdx + 1) % aTabOrder.length]));
+      }
+
+      if (aVideo && typeof IntersectionObserver === "function") {
+        const aObs = new IntersectionObserver(
+          (entries) => {
+            const entry = entries[entries.length - 1];
+            if (!entry) return;
+            aInView = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+            syncAlgoVideo();
+          },
+          { threshold: [0, 0.15] }
+        );
+        aObs.observe(aVideo);
+      }
+      document.addEventListener("visibilitychange", syncAlgoVideo);
+
+      const aStepBtns = Array.from(fAlgo.querySelectorAll("[data-algo-step]"));
+      const aStepTitle = document.getElementById("algo-runtime-title");
+      const aStepDesc = document.getElementById("algo-runtime-desc");
+      const aSteps = {
+        editor: {
+          title: "1. Local editor and prompt suite",
+          desc: "286 Python and SQLite problems grouped into a 120-day track, paired with starter signatures, constraints, and instant keyboard run shortcuts.",
+        },
+        wasm: {
+          title: "2. Sandboxed Pyodide WebAssembly runtime",
+          desc: "Compiles Python 3 and SQLite 3 directly in the browser instead of a remote code-execution server, eliminating backend cost, cold starts, and remote sandbox exposure.",
+        },
+        ast: {
+          title: "3. Custom AST step tracer and Big-O fitter",
+          desc: "Steps through execution frame by frame to draw call stacks, heap graphs, and object pointers alongside empirical runtime curves fitted across scaled inputs.",
+        },
+        sync: {
+          title: "4. Offline PWA storage and private Gist sync",
+          desc: "Persists progress offline with atomic 0o600 writes in the local sidecar build and optional private GitHub Gist synchronisation across browsers.",
+        },
+      };
+      aStepBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          const k = b.getAttribute("data-algo-step");
+          if (!aSteps[k]) return;
+          aStepBtns.forEach((x) => {
+            const on = x === b;
+            x.classList.toggle("is-active", on);
+            x.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+          if (aStepTitle) aStepTitle.textContent = aSteps[k].title;
+          if (aStepDesc) aStepDesc.textContent = aSteps[k].desc;
+        });
+      });
+
+      syncAlgoToggleUi(aUserPaused);
+      selectAlgoTab("demo");
+    }
   }
 
   let sandboxDelegationReady = false;
@@ -3705,7 +4020,7 @@
     const portraitFrame = document.getElementById("about-portrait-frame");
     const portraitTarget = portraitFrame || portrait;
     const protectedMediaSelector =
-      "img, video, audio, .about-portrait-frame, .tracer-film-stage, .film-video-frame, .closer-look-demo-video";
+      "img, video, audio, .about-portrait-frame, .tracer-film-stage, .film-video-frame, .closer-look-demo-video, .algo-demo-stage";
     const blockProtectedMediaAction = (ev) => {
       if (ev.target && typeof ev.target.closest === "function" && ev.target.closest(protectedMediaSelector)) {
         ev.preventDefault();
@@ -3846,7 +4161,7 @@
       },
       {
         title: "Jump to Featured Demos",
-        sub: "Antigravity Agent Tracer, Meeting Prep Agent, and Battery Conformal Prediction",
+        sub: "Agent Tracer, Jumpgate, Algo Studio, and Battery Conformal Prediction",
         badge: "Section",
         action: () => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
       },
@@ -4016,12 +4331,22 @@
         ],
       },
       {
+        topic: "Jumpgate Zero-Trust Landing Zone",
+        keywords: ["jumpgate", "vpc", "dual-vpc", "terraform", "armor", "psc", "swp", "proxy", "arr", "landing", "zone", "security"],
+        answer:
+          "Jumpgate is a co-built dual-VPC Terraform landing zone linking Cloud Run workloads privately to the Gemini platform, cutting setup from 4 to 6 weeks to under 3 minutes, passing 36/36 network posture and egress checks, and supporting $3.5M in deals ($2.0M ARR).",
+        actions: [
+          { label: "Open Jumpgate Showcase", run: () => document.getElementById("showcase-jumpgate")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Read Overview Repo", run: () => window.open("https://github.com/elim316/jumpgate-architecture-overview", "_blank", "noopener,noreferrer") },
+        ],
+      },
+      {
         topic: "Algo Studio Offline PWA",
         keywords: ["algo", "leetcode", "interview", "pwa", "pyodide", "wasm", "ast", "heap", "big-o"],
         answer:
           "Algo Studio is Elias's open-source 120-day coding interview coach running Python 3 and SQLite 3 offline in browser WebAssembly (Pyodide), featuring 286 problems, 596 hidden edge cases, an AST heap visualiser, and 60/60 verified tests.",
         actions: [
-          { label: "Inspect Algo Studio", run: () => openCloserLookModal("algo-studio") },
+          { label: "Open Algo Studio Showcase", run: () => document.getElementById("showcase-algo-studio")?.scrollIntoView({ behavior: "smooth" }) },
           { label: "Open Live App", run: () => window.open("https://elim316.github.io/algo-studio/", "_blank", "noopener,noreferrer") },
         ],
       },
@@ -4073,12 +4398,13 @@
         ],
       },
       {
-        topic: "Smart Meeting Prep & Fact Verification",
-        keywords: ["meeting", "dossier", "briefing", "linter", "hallucination", "calendar", "gmail", "36"],
+        topic: "Enterprise Meeting Briefing & Scribe Agent",
+        keywords: ["meeting", "dossier", "scribe", "briefing", "linter", "hallucination", "calendar", "gmail", "36"],
         answer:
-          "Elias built a two-stage scheduled meeting prep agent across Calendar, Gmail, Chat, Drive, and People Directory, verified by a 5-scenario, 36-check deterministic citation linter with zero fabricated links.",
+          "Elias built a scheduled meeting briefing agent paired with a Manifest V3 Chrome extension (Meeting Scribe) across Calendar, Gmail, Chat, Drive, and stereo WebAudio, verified by a 5-scenario, 36-check deterministic citation linter.",
         actions: [
-          { label: "Open Dossier Sandbox", run: () => document.getElementById("showcase-meeting-prep")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open Live Sandbox", run: () => window.open("sandbox/meeting-prep/index.html", "_blank", "noopener,noreferrer") },
+          { label: "Inspect Architecture", run: () => openCloserLookModal("meeting-prep-agent") },
         ],
       },
       {
@@ -4355,6 +4681,7 @@
   const HUMAN_AUDIO_PROJECT_IDS = new Set([
     "agent-tracer",
     "antigravity-harness",
+    "jumpgate-agentic-lz",
     "meeting-prep-agent",
     "uq-xai-battery",
     "algo-studio",
@@ -4845,13 +5172,22 @@
           "Antigravity Agent Tracer and Harness, winner of first place at Google's AI Agent Lab Hackathon 2026. Visualise every step an AI agent takes in real time, from user prompt and planning to Model Context Protocol tool calls and subagent delegation, paired with a two-by-two workspace tracking 200,000-token context usage and compaction.",
       },
       {
-        id: "showcase-meeting-prep",
-        label: "Dossier",
-        projectId: "meeting-prep-agent",
-        audioSrc: "audio/stage-dossier.mp3?v=20261214b",
-        durationSec: 21.13,
+        id: "showcase-jumpgate",
+        label: "Jumpgate",
+        projectId: "jumpgate-agentic-lz",
+        audioSrc: "audio/stage-jumpgate.mp3?v=20261215e",
+        durationSec: 25.62,
         speechText:
-          "Smart Meeting Prep and Dossier Agent. A two-stage scheduled agent that pulls Calendar, Gmail, Chat, Drive, and People Directory context into cited one-page briefings at 5 PM the day before and one hour prior to every meeting, checked by a five-scenario, 36-check linter with zero fabricated links.",
+          "Project Jumpgate. A co-built dual-VPC Terraform landing zone on Google Cloud that cuts secure proof-of-concept setup from six weeks to under three minutes, supporting $3.5M in deals and $2.0M in annual recurring revenue. Cloud Armor, Private Service Connect, and a non-bypassable Secure Web Proxy connect workloads privately to the Gemini platform and pass 36 out of 36 network posture and live egress checks.",
+      },
+      {
+        id: "showcase-algo-studio",
+        label: "Algo Studio",
+        projectId: "algo-studio",
+        audioSrc: "audio/project-algo-studio.mp3?v=20261214b",
+        durationSec: 21.03,
+        speechText:
+          "Algo Studio. An interactive 120-day software engineering interview coach shipped as an offline progressive web app and developer sidecar. It runs Python locally in the browser through Pyodide WebAssembly, pairing 286 runnable problems and 596 hidden edge cases with a live heap and AST step visualiser, empirical Big-O plotting, and a Think-Aloud grader.",
       },
       {
         id: "showcase-uq-xai",
@@ -4901,15 +5237,21 @@
         durationSec: stageConfigs[1].durationSec,
         speechText: stageConfigs[1].speechText,
       },
-      "meeting-prep-agent": {
+      "jumpgate-agentic-lz": {
         audioSrc: stageConfigs[2].audioSrc,
         durationSec: stageConfigs[2].durationSec,
         speechText: stageConfigs[2].speechText,
       },
+      "meeting-prep-agent": {
+        audioSrc: "audio/stage-dossier.mp3?v=20261214b",
+        durationSec: 21.13,
+        speechText:
+          "Enterprise Meeting Briefing and Scribe Agent. A two-stage scheduled agent that pulls Calendar, Gmail, Chat, Drive, and People Directory context into cited one-page briefings at 5 PM the day before and one hour prior to every meeting, checked by a five-scenario, 36-check linter with zero fabricated links.",
+      },
       "uq-xai-battery": {
-        audioSrc: stageConfigs[3].audioSrc,
-        durationSec: stageConfigs[3].durationSec,
-        speechText: stageConfigs[3].speechText,
+        audioSrc: stageConfigs[4].audioSrc,
+        durationSec: stageConfigs[4].durationSec,
+        speechText: stageConfigs[4].speechText,
       },
       "algo-studio": {
         audioSrc: "audio/project-algo-studio.mp3?v=20261214b",
@@ -5483,8 +5825,6 @@
             (document.querySelector('#showcase-agent-tracer [data-tracer-tab="film"].active') &&
               (Boolean(document.getElementById("tracer-inline-video") && !document.getElementById("tracer-inline-video").paused) ||
                 Boolean(document.getElementById("tracer-film-handoff") && !document.getElementById("tracer-film-handoff").hidden))))) ||
-        (activeCfg?.id === "showcase-meeting-prep" &&
-          document.querySelector('#showcase-meeting-prep [data-prep-tab="sandbox"].active')) ||
         (activeCfg?.id === "showcase-uq-xai" &&
           document.querySelector('#showcase-uq-xai [data-uq-tab="sandbox"].active'))
       ) {
@@ -6324,26 +6664,48 @@
           sub: "Interactive Timeline, Architecture & Simplified views with zero cloud lock-in",
         },
       ],
-      "showcase-meeting-prep": [
+      "showcase-jumpgate": [
         {
-          label: "CADENCE ARCHITECTURE",
-          val: "Two-Stage Scheduler",
-          sub: "Next-Business-Day 17:00 briefing + stateless T-1h reminder",
+          label: "COMMERCIAL SCALE",
+          val: "$3.5M deals ($2.0M ARR)",
+          sub: "Across public-sector engagements (individual organisations omitted)",
         },
         {
-          label: "MULTI-CORPUS FUSION",
-          val: "Workspace MCP Suite",
-          sub: "Parallel Calendar, Gmail, Chat, Drive & Docs context synthesis",
+          label: "PROVISIONING SPEED",
+          val: "Under 3 minutes",
+          sub: "Layered Terraform (10-platform, 20-workload) down from 4 to 6 weeks",
         },
         {
-          label: "VERIFICATION HARNESS",
-          val: "36 / 36 Eval Checks",
-          sub: "Strict URL grounding linter with 0 hallucinated citations",
+          label: "POSTURE & EGRESS",
+          val: "36 / 36 checks passed",
+          sub: "Network posture and live SWP allow, deny, and bypass negative control",
         },
         {
-          label: "DEDUPLICATION",
-          val: "60-Min Window Lock",
-          sub: "Idempotent dispatch preventing duplicate pre-meeting alerts",
+          label: "PRIVATE MODEL PATH",
+          val: "Private Service Connect",
+          sub: "Zero public egress for Google APIs and the Gemini platform",
+        },
+      ],
+      "showcase-algo-studio": [
+        {
+          label: "EXECUTION ENGINE",
+          val: "Pyodide WebAssembly",
+          sub: "Python 3 and SQLite 3 compiled locally in browser (zero backend)",
+        },
+        {
+          label: "CURRICULUM SCOPE",
+          val: "286 problems / 596 tests",
+          sub: "120-day track with hidden edge cases and 20-criterion rubric grader",
+        },
+        {
+          label: "VISUAL DEBUGGING",
+          val: "AST & Heap Tracer",
+          sub: "Live stack frames, pointer graphs, and empirical Big-O curve fitter",
+        },
+        {
+          label: "VERIFICATION & SYNC",
+          val: "60 / 60 tests verified",
+          sub: "Offline PWA plus local Python sidecar with private GitHub Gist sync",
         },
       ],
       "showcase-uq-xai": [
