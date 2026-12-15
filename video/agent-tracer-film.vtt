@@ -1,61 +1,53 @@
 WEBVTT
 
 1
-00:00:00.140 --> 00:00:02.267
-Stop grepping massive agent logs.
+00:00:00.250 --> 00:00:02.000
+Every agent leaves a trail.
 
 2
-00:00:02.307 --> 00:00:04.774
-Meet Agent Tracer for Antigravity.
+00:00:02.150 --> 00:00:03.650
+Almost nobody can read it.
 
 3
-00:00:05.190 --> 00:00:08.804
-Let's start on the live timeline and expand parallel subagents.
+00:00:04.100 --> 00:00:05.600
+Meet Agent Tracer.
 
 4
-00:00:08.885 --> 00:00:12.859
-Users can click on any edit to inspect the exact code diff.
+00:00:05.820 --> 00:00:08.480
+Live execution visibility for multi-agent runs.
 
 5
-00:00:14.450 --> 00:00:17.002
-Or jump straight to failing steps in one click.
+00:00:08.900 --> 00:00:12.600
+Follow the lead model and every parallel subagent as they work.
 
 6
-00:00:17.840 --> 00:00:22.746
-Alternatively, users can switch to Architecture to inspect capability clusters,
+00:00:12.750 --> 00:00:15.100
+The moment a tool fails, it stands out.
 
 7
-00:00:22.786 --> 00:00:27.472
-replay each turn step by step, and track latency waterfalls live.
+00:00:15.850 --> 00:00:18.100
+Jump straight to the exact code diff.
 
 8
-00:00:27.916 --> 00:00:31.973
-Opening Simplified view shows a clean orbital map anyone can follow.
+00:00:18.250 --> 00:00:21.400
+Verify the patch, and watch every test pass.
 
 9
-00:00:33.723 --> 00:00:39.075
-Moving on to the References tab, every cited file, search, and document is verified against real tool outputs,
+00:00:22.600 --> 00:00:25.350
+Switch from Architecture to a clear orbital map.
 
 10
-00:00:39.115 --> 00:00:43.828
-flagging unverified claims and linking straight back to the source.
+00:00:25.500 --> 00:00:28.450
+Then check every cited file against real tool output.
 
 11
-00:00:44.463 --> 00:00:49.465
-In Session Overview, track live model telemetry, prompt cache reuse, and session cost,
+00:00:29.700 --> 00:00:32.600
+Delta streaming runs 3,300x faster,
 
 12
-00:00:49.505 --> 00:00:52.715
-or click Slow Calls to rank every bottleneck.
+00:00:32.750 --> 00:00:36.450
+cutting triage to ten seconds with a live 200k token console.
 
 13
-00:00:53.383 --> 00:00:57.210
-Delta streaming runs 3,290x faster,
-
-14
-00:00:57.250 --> 00:01:00.923
-cutting triage to under 10 seconds with live context tracking.
-
-15
-00:01:00.963 --> 00:01:04.735
-Clone it from GitHub, or try the live browser sandbox today.
+00:00:37.100 --> 00:00:40.050
+Agent Tracer. See every run clearly.
