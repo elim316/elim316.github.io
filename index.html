@@ -73,7 +73,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261214b" />
+  <link rel="stylesheet" href="styles.css?v=20261215a" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -245,15 +245,20 @@
 
         <div class="about-editorial-grid">
           <!-- Hosted directly at elim316/elim316.github.io/portrait.webp (intentionally not stored under Jetski) -->
-          <img
-            src="portrait.webp?v=20261214b"
-            alt="Elias Lim"
-            class="about-portrait"
-            id="about-portrait-img"
-            width="140"
-            height="168"
-            loading="eager"
-          />
+          <div class="about-portrait-frame" id="about-portrait-frame">
+            <img
+              src="portrait.webp?v=20261214b"
+              alt="Elias Lim"
+              class="about-portrait"
+              id="about-portrait-img"
+              width="140"
+              height="168"
+              loading="eager"
+              decoding="async"
+              draggable="false"
+            />
+            <span class="about-portrait-shield" aria-hidden="true"></span>
+          </div>
           <div class="about-editorial-copy">
             <p class="about-editorial-meta">
               <span id="about-pane-badge">Google Singapore</span>
@@ -2293,6 +2298,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261214b"></script>
+  <script src="app.js?v=20261215a"></script>
 </body>
 </html>
