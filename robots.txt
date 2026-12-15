@@ -1,4 +1,10 @@
 User-agent: *
+Disallow: /portrait.webp
+Disallow: /portrait.jpg
 Allow: /
+
+User-agent: Googlebot-Image
+Disallow: /portrait.webp
+Disallow: /portrait.jpg
 
 Sitemap: https://elim316.github.io/sitemap.xml
