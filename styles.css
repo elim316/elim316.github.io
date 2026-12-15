@@ -1705,7 +1705,7 @@ html[data-style="studio"] .tracer-film-stage {
   gap: 10px;
   border: none;
   padding: 20px 20px clamp(18px, 11%, 72px);
-  background: #f3f5f8 url("video/agent-tracer-film-poster.jpg?v=20261214b") center / cover no-repeat;
+  background: #ffffff url("video/agent-tracer-film-poster.jpg?v=20261215f") center / cover no-repeat;
   color: #1d1d1f;
   cursor: pointer;
   transition: opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
