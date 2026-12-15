@@ -9154,6 +9154,23 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   -webkit-touch-callout: none;
 }
 
+img,
+video {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.tracer-film-stage,
+.film-video-frame {
+  -webkit-touch-callout: none;
+}
+
+video::-internal-media-controls-download-button {
+  display: none;
+}
+
 [data-theme="dark"] .about-portrait-frame {
   background: radial-gradient(circle at 50% 34%, #2a3142 0%, #161a24 100%);
   border-color: var(--border-strong);
