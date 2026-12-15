@@ -73,7 +73,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261215a" />
+  <link rel="stylesheet" href="styles.css?v=20261215b" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -845,7 +845,10 @@
               <div class="hardware-bezel browser-window-bezel">
                 <div class="bezel-top-bar browser-top-bar">
                   <div class="browser-tab-strip" role="tablist" aria-label="Agent Tracer workspace tabs">
-                    <button type="button" class="browser-tab active" data-tracer-tab="sandbox" role="tab" aria-selected="true">
+                    <button type="button" class="browser-tab active" data-tracer-tab="film" role="tab" aria-selected="true">
+                      <span>Product film</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-tracer-tab="sandbox" role="tab" aria-selected="false">
                       <span>Interactive sandbox</span>
                     </button>
                     <button type="button" class="browser-tab" data-tracer-tab="memory" role="tab" aria-selected="false">
@@ -853,6 +856,19 @@
                     </button>
                     <button type="button" class="browser-tab" data-tracer-tab="timeline" role="tab" aria-selected="false">
                       <span>Execution flow</span>
+                    </button>
+                  </div>
+                  <div class="tracer-film-bar-actions" id="tracer-film-bar-actions">
+                    <button type="button" class="tracer-film-bar-btn" id="tracer-inline-mute-btn" hidden aria-label="Unmute product film">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3.2 4.8 5.8H2.5v4.4h2.3L8 12.8V3.2Z"></path>
+                        <path d="m11 6 3 4"></path>
+                        <path d="m14 6-3 4"></path>
+                      </svg>
+                      <span>Unmute</span>
+                    </button>
+                    <button type="button" class="tracer-film-bar-btn tracer-film-skip-btn" id="tracer-inline-skip-btn">
+                      <span>Skip to sandbox &#8594;</span>
                     </button>
                   </div>
                 </div>
@@ -868,7 +884,7 @@
                     </div>
                   </div>
 
-                  <div class="tracer-sandbox-console" id="tracer-sandbox-console" style="display: flex;">
+                  <div class="tracer-sandbox-console" id="tracer-sandbox-console" style="display: none;">
                   <div class="tracer-console-top">
                     <div class="tracer-console-scenarios" role="tablist" aria-label="Select sample agent trace">
                       <span class="tracer-console-kicker">CHOOSE EXAMPLE:</span>
@@ -905,7 +921,53 @@
                 </div>
 
                 <div class="about-svg-stage">
-                  <!-- Tab 3: Execution Flow (Secondary Overview Tab) -->
+                  <!-- Tab 1: Inline Product Film with Handoff to Sandbox (Active by default) -->
+                  <div class="about-scene tracer-film-scene is-active" data-tracer-scene="film">
+                    <div class="tracer-film-stage" id="tracer-film-stage">
+                      <video
+                        id="tracer-inline-video"
+                        class="tracer-film-video"
+                        muted
+                        playsinline
+                        preload="none"
+                        poster="video/agent-tracer-film-poster.jpg?v=20261214b"
+                        aria-label="Antigravity Agent Tracer 71-second product walkthrough film"
+                      >
+                        <source data-src="video/agent-tracer-film.mp4?v=20261212a" type="video/mp4" />
+                        <track kind="captions" src="video/agent-tracer-film.vtt?v=20261212a" srclang="en" label="English" />
+                      </video>
+                      <button
+                        type="button"
+                        class="tracer-film-play-cover"
+                        id="tracer-inline-play-btn"
+                        aria-label="Play Agent Tracer product film with sound"
+                      >
+                        <span class="tracer-film-play-circle" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                          </svg>
+                        </span>
+                        <span class="tracer-film-play-caption">Play film (1:11)</span>
+                      </button>
+                      <div class="tracer-film-handoff" id="tracer-film-handoff" role="status" aria-live="polite" hidden>
+                        <h3 class="tracer-handoff-title">Now try it for yourself.</h3>
+                        <p class="tracer-handoff-desc">Explore the live multi-agent trace, inspect code diffs, and switch across all three scenarios right inside this card.</p>
+                        <div class="tracer-handoff-progress" aria-hidden="true">
+                          <span class="tracer-handoff-progress-fill" id="tracer-handoff-progress-fill"></span>
+                        </div>
+                        <div class="tracer-handoff-actions">
+                          <button type="button" class="apple-pill solid" id="tracer-handoff-try-btn">
+                            <span>Try it now &#8594;</span>
+                          </button>
+                          <button type="button" class="apple-pill outline" id="tracer-handoff-replay-btn">
+                            <span>Replay film</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 4: Execution Flow (Secondary Overview Tab) -->
                   <div class="about-scene" data-tracer-scene="timeline">
                     <svg class="hero-deck-svg" viewBox="0 0 380 116" aria-hidden="true">
                       <path class="trace-edge" d="M 96 58 L 136 58" />
@@ -989,14 +1051,13 @@
                     </svg>
                   </div>
 
-                  <!-- Tab 1: Interactive Sandbox (Active by default) -->
-                  <div class="about-scene tracer-sandbox-scene is-active" data-tracer-scene="sandbox">
+                  <!-- Tab 2: Interactive Sandbox (Loaded on demand when revealed) -->
+                  <div class="about-scene tracer-sandbox-scene" data-tracer-scene="sandbox">
                     <iframe
                       id="tracer-embedded-iframe"
                       class="tracer-sandbox-frame"
                       loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261130e"
                       data-src="sandbox/agent-tracer/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Agent Tracer Sandbox"
                     ></iframe>
@@ -1004,7 +1065,7 @@
                 </div>
 
                 <p class="about-live-story" id="tracer-live-story">
-                  Explore three live multi-agent execution runs inside the browser, with subagent drill-down, unified code diffs, and topology views.
+                  Watch the 71-second walkthrough right inside this card, then transition straight into the live interactive sandbox.
                 </p>
 
                 <div class="browser-single-footer">
@@ -1016,7 +1077,7 @@
 
                   <div class="about-pane-actions">
                     <button type="button" class="apple-text-link about-next-tab-btn" id="tracer-next-tab-btn">
-                      <span id="tracer-next-tab-label">Next tab: 200k memory meter &#8594;</span>
+                      <span id="tracer-next-tab-label">Next tab: Interactive sandbox &#8594;</span>
                     </button>
                     <a href="sandbox/agent-tracer/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
                   </div>
@@ -2298,6 +2359,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215a"></script>
+  <script src="app.js?v=20261215b"></script>
 </body>
 </html>
