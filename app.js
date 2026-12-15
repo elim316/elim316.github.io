@@ -3402,8 +3402,17 @@
 
   function initPortraitAndMobilePolish() {
     const portrait = document.getElementById("about-portrait-img");
+    const portraitFrame = document.getElementById("about-portrait-frame");
+    const portraitTarget = portraitFrame || portrait;
+    if (portraitTarget) {
+      const blockPortraitAction = (ev) => ev.preventDefault();
+      portraitTarget.addEventListener("contextmenu", blockPortraitAction);
+      portraitTarget.addEventListener("dragstart", blockPortraitAction);
+      portraitTarget.addEventListener("selectstart", blockPortraitAction);
+    }
     if (portrait) {
       const hideBrokenPortrait = () => {
+        if (portraitFrame) portraitFrame.style.display = "none";
         portrait.style.display = "none";
         portrait.closest(".about-editorial-grid")?.classList.add("no-portrait");
       };
