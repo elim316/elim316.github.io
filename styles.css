@@ -8707,6 +8707,10 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   grid-template-columns: minmax(0, 1.45fr) minmax(240px, 0.85fr);
 }
 
+.about-editorial-grid.no-portrait .about-portrait-frame {
+  display: none;
+}
+
 .about-editorial-meta {
   font-size: 0.84rem;
   font-weight: 500;
@@ -8753,25 +8757,53 @@ html[data-theme="dark"][data-style="studio"] .hero-stage.profile-stage.about-edi
   box-shadow: none;
 }
 
-.about-portrait {
-  display: block;
+.about-portrait-frame {
+  position: relative;
   width: 140px;
   height: 168px;
-  object-fit: cover;
-  object-position: 50% 15%;
   border-radius: 16px;
+  overflow: hidden;
   margin: 0;
   border: 1px solid var(--border-subtle);
   background: #eef1f5;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
-[data-theme="dark"] .about-portrait {
+.about-portrait {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 15%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+}
+
+.about-portrait-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+[data-theme="dark"] .about-portrait-frame {
   background: radial-gradient(circle at 50% 34%, #2a3142 0%, #161a24 100%);
-  filter: brightness(0.97);
   border-color: var(--border-strong);
 }
 
-html[data-style="studio"] .about-portrait {
+[data-theme="dark"] .about-portrait {
+  filter: brightness(0.97);
+}
+
+html[data-style="studio"] .about-portrait-frame {
   border-radius: 0;
 }
 
@@ -9792,7 +9824,7 @@ html[data-style="studio"] .bento-spec-tile {
     padding-left: 4px;
   }
 
-  .about-portrait {
+  .about-portrait-frame {
     width: 108px;
     height: 130px;
     border-radius: 14px;
