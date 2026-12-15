@@ -1517,6 +1517,13 @@
       let isTracerBubbleClosed = false;
 
       const tracerTabMeta = {
+        film: {
+          label: "AGENT TRACER PRODUCT FILM (1:11)",
+          readout: "1:11 narrated walkthrough",
+          story:
+            "Watch the 71-second walkthrough right inside this card, then transition straight into the live interactive sandbox.",
+          nextLabel: "Next tab: Interactive sandbox \u2192",
+        },
         sandbox: {
           label: "INTERACTIVE AGENT TRACER WORKSPACE",
           readout: "Client-side sandbox",
@@ -1536,7 +1543,7 @@
           readout: "Step 02: AI Planner (640ms)",
           story:
             "Turns raw background logs into an interactive visual timeline so engineers can inspect every prompt, reasoning step, and tool call.",
-          nextLabel: "Next tab: Interactive sandbox \u2192",
+          nextLabel: "Next tab: Product film \u2192",
         },
       };
 
@@ -1606,8 +1613,155 @@
         },
       };
 
-      const tTabOrder = ["sandbox", "memory", "timeline"];
+      const tTabOrder = ["film", "sandbox", "memory", "timeline"];
       let tTabIdx = 0;
+
+      const tFilmBarActions = document.getElementById("tracer-film-bar-actions");
+      const tInlineVideo = document.getElementById("tracer-inline-video");
+      const tInlinePlayBtn = document.getElementById("tracer-inline-play-btn");
+      const tInlineMuteBtn = document.getElementById("tracer-inline-mute-btn");
+      const tInlineSkipBtn = document.getElementById("tracer-inline-skip-btn");
+      const tHandoffEl = document.getElementById("tracer-film-handoff");
+      const tHandoffFill = document.getElementById("tracer-handoff-progress-fill");
+      const tHandoffTryBtn = document.getElementById("tracer-handoff-try-btn");
+      const tHandoffReplayBtn = document.getElementById("tracer-handoff-replay-btn");
+      const tracerReducedMotion =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const tracerConn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      const tracerSaveData = Boolean(
+        tracerConn &&
+          (tracerConn.saveData || tracerConn.effectiveType === "slow-2g" || tracerConn.effectiveType === "2g")
+      );
+      let inlineSrcLoaded = false;
+      let inlineUserPaused = false;
+      let inlineFinishedOrSkipped = false;
+      let inlineHandoffOpen = false;
+      let inlineProgrammaticPause = false;
+      let inlineHandoffTimer = 0;
+      let inlineExitTimer = 0;
+      let inlineInView = false;
+
+      function ensureInlineFilmLoaded() {
+        if (!tInlineVideo || inlineSrcLoaded) return;
+        const srcEl = tInlineVideo.querySelector("source[data-src]");
+        if (srcEl) {
+          srcEl.setAttribute("src", srcEl.getAttribute("data-src"));
+          tInlineVideo.load();
+        }
+        inlineSrcLoaded = true;
+      }
+
+      function hideInlineCaptionsByDefault() {
+        if (!tInlineVideo || !tInlineVideo.textTracks) return;
+        for (let i = 0; i < tInlineVideo.textTracks.length; i += 1) {
+          tInlineVideo.textTracks[i].mode = "disabled";
+        }
+      }
+
+      function updateInlineFilmUi() {
+        if (!tInlineVideo) return;
+        const playing = !tInlineVideo.paused && !tInlineVideo.ended;
+        const atStart = tInlineVideo.currentTime <= 0.25 || tInlineVideo.ended;
+        if (tInlinePlayBtn) {
+          tInlinePlayBtn.hidden = playing || inlineHandoffOpen || !atStart;
+        }
+        if (tInlineMuteBtn) {
+          tInlineMuteBtn.hidden = !playing || !tInlineVideo.muted || inlineHandoffOpen;
+        }
+        if (tInlineSkipBtn) {
+          tInlineSkipBtn.hidden = inlineHandoffOpen;
+        }
+      }
+
+      function clearInlineHandoff() {
+        if (inlineHandoffTimer) {
+          clearTimeout(inlineHandoffTimer);
+          inlineHandoffTimer = 0;
+        }
+        if (inlineExitTimer) {
+          clearTimeout(inlineExitTimer);
+          inlineExitTimer = 0;
+        }
+        inlineHandoffOpen = false;
+        if (tHandoffEl) {
+          tHandoffEl.classList.remove("is-visible", "is-exiting");
+          tHandoffEl.hidden = true;
+        }
+        if (tHandoffFill) {
+          tHandoffFill.classList.remove("is-counting");
+        }
+        updateInlineFilmUi();
+      }
+
+      function pauseInlineFilmInternal(markUserPaused = false) {
+        if (!tInlineVideo) return;
+        if (!markUserPaused) inlineProgrammaticPause = true;
+        if (!tInlineVideo.paused) tInlineVideo.pause();
+        inlineProgrammaticPause = false;
+        if (markUserPaused) inlineUserPaused = true;
+        updateInlineFilmUi();
+      }
+
+      pauseTracerInlineFilm = () => {
+        pauseInlineFilmInternal(true);
+      };
+
+      function startInlineFilm({ withSound = false, fromStart = false } = {}) {
+        if (!tInlineVideo) return;
+        clearInlineHandoff();
+        ensureInlineFilmLoaded();
+        hideInlineCaptionsByDefault();
+        if (fromStart) {
+          try {
+            tInlineVideo.currentTime = 0;
+          } catch (_) {}
+        }
+        tInlineVideo.muted = !withSound;
+        if (withSound && typeof stopSharedNarrationFn === "function") {
+          stopSharedNarrationFn();
+        }
+        tInlineVideo.controls = true;
+        const p = tInlineVideo.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (tInlineVideo.currentTime <= 0.25) {
+              tInlineVideo.controls = false;
+            }
+            updateInlineFilmUi();
+          });
+        }
+        updateInlineFilmUi();
+      }
+
+      function showInlineHandoff() {
+        if (!tHandoffEl || tTabOrder[tTabIdx] !== "film") return;
+        clearInlineHandoff();
+        inlineHandoffOpen = true;
+        if (tInlineVideo) tInlineVideo.controls = false;
+        tHandoffEl.hidden = false;
+        void tHandoffEl.offsetWidth;
+        updateInlineFilmUi();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!inlineHandoffOpen) return;
+            tHandoffEl.classList.add("is-visible");
+            if (!tracerReducedMotion && tHandoffFill) {
+              void tHandoffFill.offsetWidth;
+              tHandoffFill.classList.add("is-counting");
+              inlineHandoffTimer = window.setTimeout(() => {
+                if (!inlineHandoffOpen) return;
+                tHandoffEl.classList.add("is-exiting");
+                inlineExitTimer = window.setTimeout(() => {
+                  if (tTabOrder[tTabIdx] === "film") {
+                    selectTracerTab("sandbox");
+                  }
+                }, 200);
+              }, 2400);
+            }
+          });
+        });
+      }
 
       const tDiagramHeader = document.getElementById("tracer-diagram-header");
       const tSandboxConsole = document.getElementById("tracer-sandbox-console");
@@ -1630,6 +1784,8 @@
       if (embTracerFrameInit) {
         embTracerFrameInit.addEventListener("load", () => {
           embTracerFrameInit.dataset.loaded = "1";
+          const curTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          syncSandboxIframesTheme(curTheme);
           if (pendingTracerAction && embTracerFrameInit.contentWindow) {
             const { action, arg } = pendingTracerAction;
             pendingTracerAction = null;
@@ -1705,13 +1861,31 @@
         tScenes.forEach((s) => {
           s.classList.toggle("is-active", s.getAttribute("data-tracer-scene") === tabKey);
         });
+        const isFilm = tabKey === "film";
         const isSandbox = tabKey === "sandbox";
-        if (tDiagramHeader) tDiagramHeader.style.display = isSandbox ? "none" : "flex";
+        if (tFilmBarActions) tFilmBarActions.hidden = !isFilm;
+        if (tDiagramHeader) tDiagramHeader.style.display = isSandbox || isFilm ? "none" : "flex";
         if (tSandboxConsole) tSandboxConsole.style.display = isSandbox ? "flex" : "none";
+        if (!isFilm) {
+          clearInlineHandoff();
+          pauseInlineFilmInternal(false);
+        } else if (tInlineVideo) {
+          clearInlineHandoff();
+          if (inlineFinishedOrSkipped || tInlineVideo.ended) {
+            try {
+              tInlineVideo.currentTime = 0;
+            } catch (_) {}
+            tInlineVideo.controls = false;
+          }
+          updateInlineFilmUi();
+        }
         if (isSandbox) {
           const embFrame = document.getElementById("tracer-embedded-iframe");
           if (embFrame && !embFrame.getAttribute("src") && embFrame.dataset.src) {
             embFrame.setAttribute("src", embFrame.dataset.src);
+          } else {
+            const curTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+            syncSandboxIframesTheme(curTheme);
           }
         } else if (tabKey === "timeline") {
           requestAnimationFrame(() => selectFlagshipStep(stepOrder[stepIdx] || "user"));
@@ -1734,9 +1908,120 @@
 
       if (tNextBtn) {
         tNextBtn.addEventListener("click", () => {
+          if (tTabOrder[tTabIdx] === "film") inlineFinishedOrSkipped = true;
           tTabIdx = (tTabIdx + 1) % tTabOrder.length;
           selectTracerTab(tTabOrder[tTabIdx]);
         });
+      }
+
+      if (tInlinePlayBtn) {
+        tInlinePlayBtn.addEventListener("click", () => {
+          inlineFinishedOrSkipped = false;
+          inlineUserPaused = false;
+          startInlineFilm({ withSound: true, fromStart: Boolean(tInlineVideo && tInlineVideo.ended) });
+        });
+      }
+      if (tInlineMuteBtn && tInlineVideo) {
+        tInlineMuteBtn.addEventListener("click", () => {
+          tInlineVideo.muted = false;
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          updateInlineFilmUi();
+        });
+      }
+      if (tInlineSkipBtn) {
+        tInlineSkipBtn.addEventListener("click", () => {
+          inlineFinishedOrSkipped = true;
+          selectTracerTab("sandbox");
+        });
+      }
+      if (tHandoffTryBtn) {
+        tHandoffTryBtn.addEventListener("click", () => {
+          selectTracerTab("sandbox");
+        });
+      }
+      if (tHandoffReplayBtn && tInlineVideo) {
+        tHandoffReplayBtn.addEventListener("click", () => {
+          inlineFinishedOrSkipped = false;
+          inlineUserPaused = false;
+          startInlineFilm({ withSound: !tInlineVideo.muted, fromStart: true });
+        });
+      }
+      if (tInlineVideo) {
+        tInlineVideo.addEventListener("loadedmetadata", hideInlineCaptionsByDefault);
+        tInlineVideo.addEventListener("play", () => {
+          inlineUserPaused = false;
+          tInlineVideo.controls = true;
+          if (!tInlineVideo.muted && typeof stopSharedNarrationFn === "function") {
+            stopSharedNarrationFn();
+          }
+          updateInlineFilmUi();
+        });
+        tInlineVideo.addEventListener("pause", () => {
+          if (!inlineProgrammaticPause && !tInlineVideo.ended) {
+            inlineUserPaused = true;
+          }
+          updateInlineFilmUi();
+        });
+        tInlineVideo.addEventListener("volumechange", () => {
+          if (!tInlineVideo.muted && !tInlineVideo.paused && typeof stopSharedNarrationFn === "function") {
+            stopSharedNarrationFn();
+          }
+          updateInlineFilmUi();
+        });
+        tInlineVideo.addEventListener("ended", () => {
+          inlineFinishedOrSkipped = true;
+          showInlineHandoff();
+        });
+
+        const tryAutoplayInline = () => {
+          if (!inlineInView || tTabOrder[tTabIdx] !== "film") return;
+          if (inlineUserPaused || inlineFinishedOrSkipped || inlineHandoffOpen) return;
+          if (tracerReducedMotion || tracerSaveData || document.hidden) return;
+          const modalOpen = Boolean(document.getElementById("film-modal-backdrop")?.classList.contains("is-open"));
+          const narrating = Boolean(document.getElementById("apple-stage-dock")?.classList.contains("is-speaking"));
+          if (modalOpen || narrating) return;
+          if (tInlineVideo.paused) {
+            startInlineFilm({ withSound: false, fromStart: false });
+          }
+        };
+
+        if (typeof IntersectionObserver === "function") {
+          const preloadObs = new IntersectionObserver(
+            (entries) => {
+              if (entries.some((e) => e.isIntersecting)) {
+                ensureInlineFilmLoaded();
+                preloadObs.disconnect();
+              }
+            },
+            { rootMargin: "400px 0px" }
+          );
+          preloadObs.observe(fTracer);
+
+          const playObs = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                inlineInView = entry.isIntersecting;
+                if (inlineInView) {
+                  tryAutoplayInline();
+                } else if (!tInlineVideo.paused) {
+                  const wasUnmuted = !tInlineVideo.muted;
+                  pauseInlineFilmInternal(wasUnmuted);
+                }
+              });
+            },
+            { threshold: 0.45 }
+          );
+          playObs.observe(fTracer);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && !tInlineVideo.paused) {
+            pauseInlineFilmInternal(false);
+          } else if (!document.hidden && inlineInView) {
+            tryAutoplayInline();
+          }
+        });
+        updateInlineFilmUi();
       }
 
       function selectFlagshipStep(stepKey) {
@@ -3132,6 +3417,7 @@
   }
 
   let studioCanvasController = null;
+  let pauseTracerInlineFilm = () => {};
 
   function applyTheme(theme) {
     const cleanTheme = theme === "dark" ? "dark" : "light";
@@ -4849,6 +5135,10 @@
         return;
       }
 
+      if (typeof pauseTracerInlineFilm === "function") {
+        pauseTracerInlineFilm();
+      }
+
       currentTrackDurationHint = Number(payload.durationSec) || 25;
       currentSentences = splitIntoSentences(payload.speechText || "");
 
@@ -5153,7 +5443,10 @@
       }
       if (
         (activeCfg?.id === "showcase-agent-tracer" &&
-          document.querySelector('#showcase-agent-tracer [data-tracer-tab="sandbox"].active')) ||
+          (document.querySelector('#showcase-agent-tracer [data-tracer-tab="sandbox"].active') ||
+            (document.querySelector('#showcase-agent-tracer [data-tracer-tab="film"].active') &&
+              (Boolean(document.getElementById("tracer-inline-video") && !document.getElementById("tracer-inline-video").paused) ||
+                Boolean(document.getElementById("tracer-film-handoff") && !document.getElementById("tracer-film-handoff").hidden))))) ||
         (activeCfg?.id === "showcase-meeting-prep" &&
           document.querySelector('#showcase-meeting-prep [data-prep-tab="sandbox"].active')) ||
         (activeCfg?.id === "showcase-uq-xai" &&
@@ -6942,6 +7235,9 @@
       }
       if (typeof pauseHeroAmbientReel === "function") {
         pauseHeroAmbientReel();
+      }
+      if (typeof pauseTracerInlineFilm === "function") {
+        pauseTracerInlineFilm();
       }
       pendingSeekTarget = null;
       const defaultTrigger = film.id === "agent-tracer" ? (tracerTriggerBtn || heroTriggerBtn) : heroTriggerBtn;
