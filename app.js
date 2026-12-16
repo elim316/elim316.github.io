@@ -2561,66 +2561,160 @@
       const jgNextLabel = document.getElementById("jg-next-tab-label");
       const jgMeta = {
         topology: {
-          story: "Switch between the three live verification probes to see how private Gemini calls traverse PSC while direct bypass attempts time out with no Cloud NAT route.",
+          story: "Pick a probe above or click any box in the diagram to trace how private Gemini traffic stays off the public internet.",
           nextLabel: "Next tab: 36/36 checks \u2192",
         },
         checks: {
-          story: "Every check group runs across layered Terraform (10-platform and 20-workload) and the internal egress verification job before an environment is handed over.",
+          story: "Static posture assertions and live egress probes run automatically across layered Terraform before an environment is handed over.",
           nextLabel: "Next tab: Zero-trust IAM \u2192",
         },
         iam: {
-          story: "Real authentication and networking edge cases resolved during Track 1 and Track 3 integration behind the Regional External Application Load Balancer.",
+          story: "Real authentication and networking edge cases resolved behind the Regional External Application Load Balancer.",
           nextLabel: "Next tab: Dual-VPC topology \u2192",
         },
       };
       let jgIdx = 0;
 
-      const selectJgTab = (key) => {
-        if (!jgMeta[key]) return;
-        jgIdx = Math.max(0, jgTabOrder.indexOf(key));
-        jgTabs.forEach((b) => {
-          const active = b.getAttribute("data-jg-tab") === key;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", active ? "true" : "false");
-        });
-        jgScenes.forEach((s) => {
-          s.classList.toggle("is-active", s.getAttribute("data-jg-scene") === key);
-        });
-        if (jgStory) jgStory.textContent = jgMeta[key].story;
-        if (jgNextLabel) jgNextLabel.textContent = jgMeta[key].nextLabel;
-      };
-
-      jgTabs.forEach((b) => b.addEventListener("click", () => selectJgTab(b.getAttribute("data-jg-tab"))));
-      if (jgNextBtn) {
-        jgNextBtn.addEventListener("click", () => selectJgTab(jgTabOrder[(jgIdx + 1) % jgTabOrder.length]));
-      }
-
       const jgSvg = document.getElementById("jg-topo-svg");
+      const jgSvgWrap = fJumpgate.querySelector(".jg-topo-svg-wrap");
       const jgStatus = document.getElementById("jg-probe-status");
-      const jgNote = document.getElementById("jg-probe-note");
       const jgProbeBtns = Array.from(fJumpgate.querySelectorAll("[data-jg-probe]"));
       const jgFlowItems = jgSvg ? Array.from(jgSvg.querySelectorAll("[data-jg-flow]")) : [];
-      const jgProbes = {
+      const jgNodes = jgSvg ? Array.from(jgSvg.querySelectorAll("[data-jg-node]")) : [];
+      const jgBubbleEl = document.getElementById("jg-overview-bubble");
+      const jgBubbleKicker = document.getElementById("jg-bubble-kicker");
+      const jgBubbleTitle = document.getElementById("jg-bubble-title");
+      const jgBubbleDesc = document.getElementById("jg-bubble-desc");
+      const jgBubbleCloseBtn = document.getElementById("jg-bubble-close-btn");
+      const jgBubbleNextBtn = document.getElementById("jg-bubble-next-btn");
+      const jgBubbleNextLabel = document.getElementById("jg-bubble-next-label");
+      const jgProbeStatusMap = {
+        psc: { status: "HTTP 200 (zero public egress)", cls: "is-pass", defaultNode: "alb" },
+        swp: { status: "HTTP 302 via SWP (audit logged)", cls: "is-pass", defaultNode: "swp" },
+        block: { status: "403 denied / bypass timeout", cls: "is-block", defaultNode: "bypass" },
+      };
+      const jgNodeMeta = {
+        client: {
+          probe: "psc",
+          arrowX: "9%",
+          kicker: "ENTRY POINT",
+          title: "HTTPS traffic only",
+          desc: "External callers connect strictly over port 443. Plain HTTP on port 80 is closed, and requests have no direct public route to the underlying Cloud Run service or private network.",
+          nextLabel: "Start tour: Front door \u2192",
+          nextStep: "alb",
+        },
+        alb: {
+          probe: "psc",
+          arrowX: "31%",
+          kicker: "STEP 1 OF 6: FRONT DOOR",
+          title: "Only encrypted HTTPS traffic gets checked in",
+          desc: "Incoming requests arrive on port 443 through the Regional External Application Load Balancer (port 80 is closed). Managed TLS encrypts the connection while Cloud Armor WAF checks the canonical Host header and blocks common SQL injection and cross-site scripting attacks (HTTP 403) before traffic reaches the app.",
+          nextLabel: "Next bubble: Hardened app \u2192",
+          nextStep: "cloudrun",
+        },
+        cloudrun: {
+          probe: "psc",
+          arrowX: "49%",
+          kicker: "STEP 2 OF 6: HARDENED APP",
+          title: "The application runs locked down and pinned",
+          desc: "Traffic reaches Cloud Run through a Serverless NEG. Each container is built in multiple stages, runs as a non-root user (UID 10001), and is pinned to an exact SHA-256 digest so an unreviewed image cannot slip in silently.",
+          nextLabel: "Next bubble: Private AI link \u2192",
+          nextStep: "psc",
+        },
         psc: {
-          status: "HTTP 200 (zero public egress)",
-          cls: "is-pass",
-          note: "External HTTPS arrives over port 443 through Cloud Armor WAF and managed TLS, reaches Cloud Run via Serverless NEG, and calls the Gemini platform in Singapore privately over Private Service Connect.",
+          probe: "psc",
+          arrowX: "66%",
+          kicker: "STEP 3 OF 6: PRIVATE AI LINK",
+          title: "Gemini calls never touch the public internet",
+          desc: "Instead of routing over the open web, Cloud Run sends Direct VPC Egress traffic straight into a Private Service Connect endpoint with private DNS resolution, keeping Google API and Gemini platform requests inside Google's private network.",
+          nextLabel: "Next bubble: Outbound proxy \u2192",
+          nextStep: "swp",
+        },
+        gemini: {
+          probe: "psc",
+          arrowX: "89%",
+          kicker: "PRIVATE DESTINATION",
+          title: "Gemini platform in Singapore",
+          desc: "Model inference and Google API requests arrive privately over Private Service Connect in the Singapore region, keeping prompts and responses off the public internet (HTTP 200 verified).",
+          nextLabel: "Next bubble: Outbound proxy \u2192",
+          nextStep: "swp",
+        },
+        selftest: {
+          probe: "swp",
+          keepProbes: ["swp", "block"],
+          arrowX: "9%",
+          kicker: "REVISION SELF-TEST",
+          title: "Automated egress check on every revision",
+          desc: "Each new revision runs a startup self-test inside the isolated egress VPC, testing an allowlisted host, a blocked host, and a direct proxy-bypass attempt, then writing structured JSON evidence to Cloud Logging.",
+          nextLabel: "Next bubble: Outbound proxy \u2192",
+          nextStep: "swp",
+        },
+        egressrun: {
+          probe: "swp",
+          keepProbes: ["swp", "block"],
+          arrowX: "31%",
+          kicker: "INTERNAL WORKLOAD",
+          title: "Isolated egress service with no public URL",
+          desc: "Configured with ingress=internal inside the separate egress VPC so it cannot be reached from the open internet. It sits in a workload subnet that has no Cloud NAT route attached.",
+          nextLabel: "Next bubble: Outbound proxy \u2192",
+          nextStep: "swp",
         },
         swp: {
-          status: "HTTP 302 via SWP (audit logged)",
-          cls: "is-pass",
-          note: "Approved external requests from the internal egress workload pass through the regional Secure Web Proxy and Cloud NAT scoped strictly to the proxy subnets, recording gateway audit logs.",
+          probe: "swp",
+          arrowX: "50%",
+          kicker: "STEP 4 OF 6: OUTBOUND PROXY",
+          title: "Every external request passes an allowlist checkpoint",
+          desc: "A separate internal-only egress VPC handles traffic leaving Google Cloud. Outbound calls must pass through the regional Secure Web Proxy, which permits only allowlisted domains (returning HTTP 302 in verification) and logs every request in gateway audit logs.",
+          nextLabel: "Next bubble: Scoped exit \u2192",
+          nextStep: "nat",
         },
-        block: {
-          status: "403 denied / bypass timeout",
-          cls: "is-block",
-          note: "Unapproved domains receive HTTP 403 from Secure Web Proxy. Disabling proxy environment variables (trust_env=False) fails with a connection timeout because the workload subnet has no Cloud NAT route.",
+        nat: {
+          probe: "swp",
+          arrowX: "67%",
+          kicker: "STEP 5 OF 6: SCOPED EXIT",
+          title: "Cloud NAT serves the proxy, never the workload",
+          desc: "Proxy environment variables alone are only advisory. Jumpgate scopes Cloud NAT strictly to the Secure Web Proxy and proxy-only subnets (excluding the Cloud Run workload subnet), so the only route to the public internet runs through the proxy.",
+          nextLabel: "Next bubble: Blocked bypass \u2192",
+          nextStep: "bypass",
+        },
+        bypass: {
+          probe: "block",
+          danger: true,
+          arrowX: "58%",
+          kicker: "STEP 6 OF 6: BLOCKED BYPASS",
+          title: "Trying to skip the proxy fails closed",
+          desc: "Unapproved domains are rejected with HTTP 403 by Secure Web Proxy. Even if code ignores proxy settings completely (trust_env=False), the connection times out because the workload subnet has no Cloud NAT route and explicit default-deny firewall policies block it.",
+          nextLabel: "Close bubble",
+          nextStep: "__close__",
+        },
+        approved: {
+          probe: "swp",
+          arrowX: "89%",
+          kicker: "ALLOWLISTED HOST",
+          title: "Approved external destinations",
+          desc: "Only domains listed in the Secure Web Proxy policy can be reached after exiting through proxy-scoped Cloud NAT. The runtime probe confirms HTTP 302 along with a gateway audit log entry.",
+          nextLabel: "Next bubble: Blocked bypass \u2192",
+          nextStep: "bypass",
+        },
+        blocked: {
+          probe: "block",
+          danger: true,
+          arrowX: "89%",
+          kicker: "DENIED OR DROPPED",
+          title: "Blocked domains and dropped bypasses",
+          desc: "Non-allowlisted hosts get an HTTP 403 response from Secure Web Proxy (logged for audit). Direct bypass attempts without the proxy time out with no Cloud NAT path out.",
+          nextLabel: "Restart tour: Front door \u2192",
+          nextStep: "alb",
         },
       };
+      let activeJgProbe = "psc";
+      let activeJgNodeKey = "alb";
+      let isJgBubbleClosed = false;
 
-      const selectJgProbe = (probe) => {
-        const cfg = jgProbes[probe];
+      const applyJgProbe = (probe) => {
+        const cfg = jgProbeStatusMap[probe];
         if (!cfg || !jgSvg) return;
+        activeJgProbe = probe;
         jgSvg.setAttribute("data-probe", probe);
         jgProbeBtns.forEach((b) => {
           const on = b.getAttribute("data-jg-probe") === probe;
@@ -2636,11 +2730,141 @@
           jgStatus.classList.remove("is-pass", "is-block");
           jgStatus.classList.add(cfg.cls);
         }
-        if (jgNote) jgNote.textContent = cfg.note;
       };
 
-      jgProbeBtns.forEach((b) => b.addEventListener("click", () => selectJgProbe(b.getAttribute("data-jg-probe"))));
-      selectJgProbe("psc");
+      const positionJgBubbleArrow = () => {
+        if (!jgBubbleEl || isJgBubbleClosed || jgBubbleEl.style.display === "none") return;
+        const meta = jgNodeMeta[activeJgNodeKey];
+        if (!meta) return;
+        let arrowVal = meta.arrowX;
+        const activeEl = jgNodes.find((n) => n.getAttribute("data-jg-node") === activeJgNodeKey);
+        if (activeEl && typeof activeEl.getBoundingClientRect === "function") {
+          const nRect = activeEl.getBoundingClientRect();
+          const bRect = jgBubbleEl.getBoundingClientRect();
+          if (nRect.width > 0 && bRect.width > 0) {
+            const px = Math.max(24, Math.min(bRect.width - 24, nRect.left + nRect.width / 2 - bRect.left));
+            arrowVal = Math.round(px) + "px";
+          }
+        }
+        jgBubbleEl.style.setProperty("--step-arrow-x", arrowVal);
+      };
+
+      const selectJgNode = (key, opts) => {
+        const meta = jgNodeMeta[key];
+        if (!meta) return;
+        activeJgNodeKey = key;
+        if (opts && opts.reopen) isJgBubbleClosed = false;
+        const keepCurrent = Array.isArray(meta.keepProbes) && meta.keepProbes.includes(activeJgProbe);
+        if (!keepCurrent && activeJgProbe !== meta.probe) {
+          applyJgProbe(meta.probe);
+        }
+        jgNodes.forEach((n) => {
+          const isMatch = n.getAttribute("data-jg-node") === key;
+          n.classList.toggle("is-selected", isMatch);
+          n.setAttribute("aria-pressed", isMatch ? "true" : "false");
+        });
+        if (jgBubbleEl) {
+          jgBubbleEl.classList.toggle("is-danger", Boolean(meta.danger));
+          jgBubbleEl.style.display = isJgBubbleClosed ? "none" : "";
+          if (jgBubbleKicker) jgBubbleKicker.textContent = meta.kicker;
+          if (jgBubbleTitle) jgBubbleTitle.textContent = meta.title;
+          if (jgBubbleDesc) jgBubbleDesc.textContent = meta.desc;
+          if (jgBubbleNextLabel) jgBubbleNextLabel.textContent = meta.nextLabel;
+          if (opts && opts.reopen && jgSvgWrap && jgSvgWrap.scrollWidth > jgSvgWrap.clientWidth + 4) {
+            const activeEl = jgNodes.find((n) => n.getAttribute("data-jg-node") === key);
+            if (activeEl && typeof activeEl.getBoundingClientRect === "function") {
+              const nRect = activeEl.getBoundingClientRect();
+              const wRect = jgSvgWrap.getBoundingClientRect();
+              if (nRect.left < wRect.left + 12 || nRect.right > wRect.right - 12) {
+                const prevScroll = jgSvgWrap.scrollLeft;
+                const maxScroll = jgSvgWrap.scrollWidth - jgSvgWrap.clientWidth;
+                const desired = prevScroll + (nRect.left + nRect.width / 2) - (wRect.left + wRect.width / 2);
+                const targetScroll = Math.max(0, Math.min(maxScroll, desired));
+                const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                jgSvgWrap.scrollTo({ left: targetScroll, behavior: reduced ? "auto" : "smooth" });
+                const bRect = jgBubbleEl.getBoundingClientRect();
+                if (bRect.width > 0) {
+                  const delta = targetScroll - prevScroll;
+                  const px = Math.max(24, Math.min(bRect.width - 24, nRect.left + nRect.width / 2 - delta - bRect.left));
+                  jgBubbleEl.style.setProperty("--step-arrow-x", Math.round(px) + "px");
+                  return;
+                }
+              }
+            }
+          }
+          positionJgBubbleArrow();
+        }
+      };
+
+      const selectJgTab = (key) => {
+        if (!jgMeta[key]) return;
+        jgIdx = Math.max(0, jgTabOrder.indexOf(key));
+        jgTabs.forEach((b) => {
+          const active = b.getAttribute("data-jg-tab") === key;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        jgScenes.forEach((s) => {
+          s.classList.toggle("is-active", s.getAttribute("data-jg-scene") === key);
+        });
+        if (jgStory) jgStory.textContent = jgMeta[key].story;
+        if (jgNextLabel) jgNextLabel.textContent = jgMeta[key].nextLabel;
+        if (key === "topology" && !isJgBubbleClosed) {
+          requestAnimationFrame(positionJgBubbleArrow);
+        }
+      };
+
+      jgTabs.forEach((b) => b.addEventListener("click", () => selectJgTab(b.getAttribute("data-jg-tab"))));
+      if (jgNextBtn) {
+        jgNextBtn.addEventListener("click", () => selectJgTab(jgTabOrder[(jgIdx + 1) % jgTabOrder.length]));
+      }
+
+      jgNodes.forEach((node) => {
+        const key = node.getAttribute("data-jg-node");
+        node.addEventListener("click", () => selectJgNode(key, { reopen: true }));
+        node.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectJgNode(key, { reopen: true });
+          }
+        });
+      });
+
+      if (jgBubbleCloseBtn) {
+        jgBubbleCloseBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          isJgBubbleClosed = true;
+          if (jgBubbleEl) jgBubbleEl.style.display = "none";
+        });
+      }
+
+      if (jgBubbleNextBtn) {
+        jgBubbleNextBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const meta = jgNodeMeta[activeJgNodeKey];
+          if (meta && meta.nextStep === "__close__") {
+            isJgBubbleClosed = true;
+            if (jgBubbleEl) jgBubbleEl.style.display = "none";
+          } else if (meta && meta.nextStep) {
+            selectJgNode(meta.nextStep, { reopen: true });
+          }
+        });
+      }
+
+      jgProbeBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+          const probe = b.getAttribute("data-jg-probe");
+          const cfg = jgProbeStatusMap[probe];
+          if (!cfg) return;
+          applyJgProbe(probe);
+          selectJgNode(cfg.defaultNode, { reopen: true });
+        });
+      });
+
+      if (jgSvgWrap) {
+        jgSvgWrap.addEventListener("scrollend", positionJgBubbleArrow, { passive: true });
+      }
+      window.addEventListener("resize", positionJgBubbleArrow, { passive: true });
 
       const jgFilterBtns = Array.from(fJumpgate.querySelectorAll("[data-jg-check-filter]"));
       const jgCheckRows = Array.from(fJumpgate.querySelectorAll("[data-jg-check-type]"));
@@ -2658,6 +2882,9 @@
         });
       });
       selectJgTab("topology");
+      applyJgProbe("psc");
+      selectJgNode("alb", { reopen: false });
+      requestAnimationFrame(positionJgBubbleArrow);
     }
 
     const fAlgo = document.getElementById("flagship-algo-sandbox");
@@ -2681,15 +2908,15 @@
       let aIdx = 0;
       const aMeta = {
         demo: {
-          story: "Silent 14.5-second preview of the live progressive web app. Launch the full workspace to run Python 3 and SQLite 3 offline with zero backend cold starts.",
+          story: "A quick look around the live workspace. Launch the full app to run Python 3 and SQLite 3 directly in your browser, completely offline.",
           nextLabel: "Next tab: AST & runtime \u2192",
         },
         runtime: {
-          story: "Select any stage above to inspect how Algo Studio keeps code execution, step tracing, and persistence strictly inside the browser.",
+          story: "Click any stage above to see how code execution, step tracing, and saved progress stay inside your browser.",
           nextLabel: "Next tab: Curriculum & tests \u2192",
         },
         metrics: {
-          story: "Verified across both the standalone GitHub Pages PWA and the local Python 3 sidecar build, kept in sync via one shared test suite.",
+          story: "Ships as both a standalone GitHub Pages web app and a local developer sidecar, checked by one shared 60-test suite.",
           nextLabel: "Next tab: Walkthrough \u2192",
         },
       };
