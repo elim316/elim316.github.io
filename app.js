@@ -1777,6 +1777,9 @@
           if (typeof stopSharedNarrationFn === "function") {
             stopSharedNarrationFn();
           }
+          if (typeof pauseJumpgateInlineFilm === "function") {
+            pauseJumpgateInlineFilm();
+          }
         }
         inlinePendingPlay = false;
         inlinePendingWithSound = withSound;
@@ -2006,6 +2009,7 @@
         tInlineMuteBtn.addEventListener("click", () => {
           tInlineVideo.muted = false;
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
           updateInlineFilmUi();
         });
       }
@@ -2038,8 +2042,9 @@
         tInlineVideo.addEventListener("play", () => {
           inlinePendingPlay = false;
           tInlineVideo.controls = true;
-          if (!tInlineVideo.muted && typeof stopSharedNarrationFn === "function") {
-            stopSharedNarrationFn();
+          if (!tInlineVideo.muted) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2047,8 +2052,9 @@
           updateInlineFilmUi();
         });
         tInlineVideo.addEventListener("volumechange", () => {
-          if (!tInlineVideo.muted && !tInlineVideo.paused && typeof stopSharedNarrationFn === "function") {
-            stopSharedNarrationFn();
+          if (!tInlineVideo.muted && !tInlineVideo.paused) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2555,13 +2561,17 @@
     if (fJumpgate) {
       const jgTabs = Array.from(fJumpgate.querySelectorAll("[data-jg-tab]"));
       const jgScenes = Array.from(fJumpgate.querySelectorAll("[data-jg-scene]"));
-      const jgTabOrder = ["topology", "checks", "iam"];
+      const jgTabOrder = ["topology", "film", "checks", "iam"];
       const jgStory = document.getElementById("jg-live-story");
       const jgNextBtn = document.getElementById("jg-next-tab-btn");
       const jgNextLabel = document.getElementById("jg-next-tab-label");
       const jgMeta = {
         topology: {
           story: "Pick a probe above or click any box in the diagram to trace how private Gemini traffic stays off the public internet.",
+          nextLabel: "Next tab: Product film \u2192",
+        },
+        film: {
+          story: "Watch the 42-second Jumpgate film right inside this card, then return straight to the interactive dual-VPC topology.",
           nextLabel: "Next tab: 36/36 checks \u2192",
         },
         checks: {
@@ -2574,6 +2584,160 @@
         },
       };
       let jgIdx = 0;
+
+      const jgFilmStage = document.getElementById("jg-film-stage");
+      const jgInlineVideo = document.getElementById("jg-inline-video");
+      const jgInlinePlayBtn = document.getElementById("jg-inline-play-btn");
+      const jgFilmBarActions = document.getElementById("jg-film-bar-actions");
+      const jgInlineMuteBtn = document.getElementById("jg-inline-mute-btn");
+      const jgInlineSkipBtn = document.getElementById("jg-inline-skip-btn");
+      const jgHandoffEl = document.getElementById("jg-film-handoff");
+      const jgHandoffFill = document.getElementById("jg-handoff-progress-fill");
+      const jgHandoffTryBtn = document.getElementById("jg-handoff-try-btn");
+      const jgHandoffReplayBtn = document.getElementById("jg-handoff-replay-btn");
+      const jgReducedMotion =
+        typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let jgSrcLoaded = false;
+      let jgFinishedOrSkipped = false;
+      let jgHandoffOpen = false;
+      let jgPendingPlay = false;
+      let jgPendingWithSound = true;
+      let jgHandoffTimer = 0;
+      let jgExitTimer = 0;
+
+      if (jgInlineVideo) {
+        jgInlineVideo.defaultMuted = false;
+        jgInlineVideo.muted = false;
+        jgInlineVideo.playsInline = true;
+        jgInlineVideo.disablePictureInPicture = true;
+        if (jgInlineVideo.controlsList && typeof jgInlineVideo.controlsList.add === "function") {
+          jgInlineVideo.controlsList.add("nodownload", "noremoteplayback");
+        }
+      }
+
+      const ensureJgFilmLoaded = () => {
+        if (!jgInlineVideo || jgSrcLoaded) return;
+        const srcEl = jgInlineVideo.querySelector("source[data-src]");
+        const targetSrc = srcEl ? srcEl.getAttribute("data-src") : jgInlineVideo.getAttribute("data-src");
+        if (!targetSrc) return;
+        jgSrcLoaded = true;
+        jgInlineVideo.preload = "auto";
+        if (srcEl) {
+          srcEl.setAttribute("src", targetSrc);
+        } else {
+          jgInlineVideo.setAttribute("src", targetSrc);
+        }
+        jgInlineVideo.load();
+      };
+
+      const hideJgCaptionsByDefault = () => {
+        if (!jgInlineVideo || !jgInlineVideo.textTracks) return;
+        for (let i = 0; i < jgInlineVideo.textTracks.length; i += 1) {
+          jgInlineVideo.textTracks[i].mode = "disabled";
+        }
+      };
+
+      const updateJgFilmUi = () => {
+        if (!jgInlineVideo) return;
+        const playing = !jgInlineVideo.paused && !jgInlineVideo.ended;
+        const atStart = jgInlineVideo.currentTime <= 0.25 || jgInlineVideo.ended;
+        if (jgInlinePlayBtn) {
+          jgInlinePlayBtn.hidden = playing || jgHandoffOpen || !atStart;
+        }
+        if (jgInlineMuteBtn) {
+          jgInlineMuteBtn.hidden = !playing || !jgInlineVideo.muted || jgHandoffOpen;
+        }
+        if (jgInlineSkipBtn) {
+          jgInlineSkipBtn.hidden = jgHandoffOpen;
+        }
+      };
+
+      const clearJgHandoff = () => {
+        if (jgHandoffTimer) {
+          clearTimeout(jgHandoffTimer);
+          jgHandoffTimer = 0;
+        }
+        if (jgExitTimer) {
+          clearTimeout(jgExitTimer);
+          jgExitTimer = 0;
+        }
+        jgHandoffOpen = false;
+        if (jgHandoffEl) {
+          jgHandoffEl.classList.remove("is-visible", "is-exiting");
+          jgHandoffEl.hidden = true;
+        }
+        if (jgHandoffFill) {
+          jgHandoffFill.classList.remove("is-counting");
+        }
+        updateJgFilmUi();
+      };
+
+      const pauseJgFilmInternal = () => {
+        if (!jgInlineVideo) return;
+        jgPendingPlay = false;
+        if (!jgInlineVideo.paused) {
+          jgInlineVideo.pause();
+        }
+        updateJgFilmUi();
+      };
+
+      pauseJumpgateInlineFilm = pauseJgFilmInternal;
+
+      const startJgFilm = ({ withSound = true, fromStart = false } = {}) => {
+        if (!jgInlineVideo) return;
+        clearJgHandoff();
+        ensureJgFilmLoaded();
+        hideJgCaptionsByDefault();
+        if (fromStart) {
+          try {
+            jgInlineVideo.currentTime = 0;
+          } catch (_) {}
+        }
+        jgInlineVideo.playsInline = true;
+        jgInlineVideo.defaultMuted = !withSound;
+        jgInlineVideo.muted = !withSound;
+        if (!withSound) {
+          jgInlineVideo.setAttribute("muted", "");
+        } else {
+          jgInlineVideo.removeAttribute("muted");
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+        }
+        jgPendingPlay = false;
+        jgPendingWithSound = withSound;
+        jgInlineVideo.controls = true;
+        const p = jgInlineVideo.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            jgPendingPlay = false;
+            updateJgFilmUi();
+          }).catch((err) => {
+            const errName = err && err.name ? err.name : "";
+            if (errName === "AbortError" && jgTabOrder[jgIdx] === "film" && !document.hidden) {
+              jgPendingPlay = true;
+              return;
+            }
+            if (errName === "NotAllowedError" && withSound) {
+              jgInlineVideo.muted = true;
+              jgInlineVideo.setAttribute("muted", "");
+              const retry = jgInlineVideo.play();
+              if (retry && typeof retry.catch === "function") {
+                retry.catch(() => {
+                  if (jgInlineVideo.currentTime <= 0.25) jgInlineVideo.controls = false;
+                  updateJgFilmUi();
+                });
+              }
+              updateJgFilmUi();
+              return;
+            }
+            if (jgInlineVideo.currentTime <= 0.25) {
+              jgInlineVideo.controls = false;
+            }
+            updateJgFilmUi();
+          });
+        }
+        updateJgFilmUi();
+      };
 
       const jgSvg = document.getElementById("jg-topo-svg");
       const jgSvgWrap = fJumpgate.querySelector(".jg-topo-svg-wrap");
@@ -2807,6 +2971,23 @@
         jgScenes.forEach((s) => {
           s.classList.toggle("is-active", s.getAttribute("data-jg-scene") === key);
         });
+        const isFilm = key === "film";
+        if (jgFilmBarActions) jgFilmBarActions.hidden = !isFilm;
+        if (!isFilm) {
+          clearJgHandoff();
+          pauseJgFilmInternal();
+        } else if (jgInlineVideo) {
+          clearJgHandoff();
+          if (jgFinishedOrSkipped || jgInlineVideo.ended) {
+            try {
+              jgInlineVideo.currentTime = 0;
+            } catch (_) {}
+            jgInlineVideo.controls = false;
+          } else if (jgInlineVideo.currentTime <= 0.25) {
+            jgInlineVideo.controls = false;
+          }
+          updateJgFilmUi();
+        }
         if (jgStory) jgStory.textContent = jgMeta[key].story;
         if (jgNextLabel) jgNextLabel.textContent = jgMeta[key].nextLabel;
         if (key === "topology" && !isJgBubbleClosed) {
@@ -2814,9 +2995,126 @@
         }
       };
 
+      const showJgHandoff = () => {
+        if (!jgHandoffEl || jgTabOrder[jgIdx] !== "film") return;
+        clearJgHandoff();
+        jgHandoffOpen = true;
+        if (jgInlineVideo) jgInlineVideo.controls = false;
+        jgHandoffEl.hidden = false;
+        void jgHandoffEl.offsetWidth;
+        updateJgFilmUi();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!jgHandoffOpen) return;
+            jgHandoffEl.classList.add("is-visible");
+            if (!jgReducedMotion && jgHandoffFill) {
+              void jgHandoffFill.offsetWidth;
+              jgHandoffFill.classList.add("is-counting");
+              jgHandoffTimer = window.setTimeout(() => {
+                if (!jgHandoffOpen) return;
+                jgHandoffEl.classList.add("is-exiting");
+                jgExitTimer = window.setTimeout(() => {
+                  if (jgTabOrder[jgIdx] === "film") {
+                    selectJgTab("topology");
+                  }
+                }, 200);
+              }, 2400);
+            }
+          });
+        });
+      };
+
       jgTabs.forEach((b) => b.addEventListener("click", () => selectJgTab(b.getAttribute("data-jg-tab"))));
       if (jgNextBtn) {
-        jgNextBtn.addEventListener("click", () => selectJgTab(jgTabOrder[(jgIdx + 1) % jgTabOrder.length]));
+        jgNextBtn.addEventListener("click", () => {
+          if (jgTabOrder[jgIdx] === "film") jgFinishedOrSkipped = true;
+          selectJgTab(jgTabOrder[(jgIdx + 1) % jgTabOrder.length]);
+        });
+      }
+
+      if (jgInlinePlayBtn) {
+        jgInlinePlayBtn.addEventListener("click", () => {
+          jgFinishedOrSkipped = false;
+          startJgFilm({ withSound: true, fromStart: Boolean(jgInlineVideo && jgInlineVideo.ended) });
+        });
+      }
+      if (jgInlineMuteBtn && jgInlineVideo) {
+        jgInlineMuteBtn.addEventListener("click", () => {
+          jgInlineVideo.muted = false;
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          updateJgFilmUi();
+        });
+      }
+      if (jgInlineSkipBtn) {
+        jgInlineSkipBtn.addEventListener("click", () => {
+          jgFinishedOrSkipped = true;
+          selectJgTab("topology");
+        });
+      }
+      if (jgHandoffTryBtn) {
+        jgHandoffTryBtn.addEventListener("click", () => {
+          selectJgTab("topology");
+        });
+      }
+      if (jgHandoffReplayBtn && jgInlineVideo) {
+        jgHandoffReplayBtn.addEventListener("click", () => {
+          jgFinishedOrSkipped = false;
+          startJgFilm({ withSound: !jgInlineVideo.muted, fromStart: true });
+        });
+      }
+      if (jgInlineVideo) {
+        jgInlineVideo.addEventListener("loadedmetadata", hideJgCaptionsByDefault);
+        const retryPendingJgPlay = () => {
+          if (!jgPendingPlay || jgTabOrder[jgIdx] !== "film" || document.hidden) return;
+          jgPendingPlay = false;
+          startJgFilm({ withSound: jgPendingWithSound, fromStart: false });
+        };
+        jgInlineVideo.addEventListener("canplay", retryPendingJgPlay);
+        jgInlineVideo.addEventListener("loadeddata", retryPendingJgPlay);
+        jgInlineVideo.addEventListener("play", () => {
+          jgPendingPlay = false;
+          jgInlineVideo.controls = true;
+          if (!jgInlineVideo.muted) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          }
+          updateJgFilmUi();
+        });
+        jgInlineVideo.addEventListener("pause", updateJgFilmUi);
+        jgInlineVideo.addEventListener("volumechange", () => {
+          if (!jgInlineVideo.muted && !jgInlineVideo.paused) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          }
+          updateJgFilmUi();
+        });
+        jgInlineVideo.addEventListener("ended", () => {
+          jgFinishedOrSkipped = true;
+          showJgHandoff();
+        });
+
+        const jgObserveTarget = jgFilmStage || fJumpgate;
+        if (typeof IntersectionObserver === "function") {
+          const jgPauseObs = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[entries.length - 1];
+              if (!entry) return;
+              if ((!entry.isIntersecting || entry.intersectionRatio < 0.05) && (!jgInlineVideo.paused || jgPendingPlay)) {
+                pauseJgFilmInternal();
+              }
+            },
+            { threshold: [0, 0.05] }
+          );
+          jgPauseObs.observe(jgObserveTarget);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && (!jgInlineVideo.paused || jgPendingPlay)) {
+            pauseJgFilmInternal();
+          }
+        });
+        updateJgFilmUi();
       }
 
       jgNodes.forEach((node) => {
@@ -3974,6 +4272,7 @@
 
   let studioCanvasController = null;
   let pauseTracerInlineFilm = () => {};
+  let pauseJumpgateInlineFilm = () => {};
 
   function applyTheme(theme) {
     const cleanTheme = theme === "dark" ? "dark" : "light";
@@ -4479,6 +4778,12 @@
         sub: "Play the 0:42 Antigravity Agent Tracer keynote film with chapter jumps and live diff reveal",
         badge: "0:42",
         action: () => openFilmModal("agent-tracer"),
+      },
+      {
+        title: "Watch Jumpgate Launch Film",
+        sub: "Play the 0:42 Project Jumpgate keynote film covering the agent builder, dual-VPC network, and 36/36 IM8-mapped checks",
+        badge: "0:42",
+        action: () => openFilmModal("jumpgate"),
       },
       {
         title: "Take a Closer Look: Architecture Inspector",
@@ -5742,6 +6047,9 @@
 
       if (typeof pauseTracerInlineFilm === "function") {
         pauseTracerInlineFilm();
+      }
+      if (typeof pauseJumpgateInlineFilm === "function") {
+        pauseJumpgateInlineFilm();
       }
 
       currentTrackDurationHint = Number(payload.durationSec) || 25;
@@ -7518,6 +7826,7 @@
   function initFilmModal() {
     const heroTriggerBtn = document.getElementById("hero-watch-film-btn");
     const tracerTriggerBtn = document.getElementById("tracer-watch-film-btn");
+    const jgTriggerBtn = document.getElementById("jg-watch-film-btn");
     const backdrop = document.getElementById("film-modal-backdrop");
     const sheetEl = document.getElementById("film-modal-sheet");
     const closeBtn = document.getElementById("film-modal-close-btn");
@@ -7659,6 +7968,64 @@
             ctaLabel: "View Agent Tracer Repo",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
+            external: true,
+          },
+        ],
+      },
+      jumpgate: {
+        id: "jumpgate",
+        kicker: "JUMPGATE LAUNCH FILM",
+        durationLabel: "0:42",
+        durationSec: 42.0,
+        title: "Project Jumpgate",
+        src: "video/jumpgate-film.mp4?v=20261216b",
+        poster: "video/jumpgate-film-poster.jpg?v=20261216b",
+        vtt: "video/jumpgate-film.vtt?v=20261216b",
+        resumeKey: "elias_jumpgate_film_resume_s",
+        chapters: [
+          {
+            id: "intro",
+            label: "Intro",
+            start: 0,
+            ctaLabel: "Architecture overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
+            external: true,
+          },
+          {
+            id: "builder",
+            label: "Agent builder",
+            start: 7.4,
+            ctaLabel: "Architecture overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
+            external: true,
+          },
+          {
+            id: "topology",
+            label: "Dual-VPC",
+            start: 15.9,
+            ctaLabel: "Architecture overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
+            external: true,
+          },
+          {
+            id: "checks",
+            label: "IM8 checks",
+            start: 25.9,
+            ctaLabel: "Architecture overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
+            external: true,
+          },
+          {
+            id: "outcomes",
+            label: "Outcomes",
+            start: 31.8,
+            ctaLabel: "Architecture overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
             external: true,
           },
         ],
@@ -7853,8 +8220,16 @@
       if (typeof pauseTracerInlineFilm === "function") {
         pauseTracerInlineFilm();
       }
+      if (typeof pauseJumpgateInlineFilm === "function") {
+        pauseJumpgateInlineFilm();
+      }
       pendingSeekTarget = null;
-      const defaultTrigger = film.id === "agent-tracer" ? (tracerTriggerBtn || heroTriggerBtn) : heroTriggerBtn;
+      const defaultTrigger =
+        film.id === "agent-tracer"
+          ? (tracerTriggerBtn || heroTriggerBtn)
+          : film.id === "jumpgate"
+            ? (jgTriggerBtn || heroTriggerBtn)
+            : heroTriggerBtn;
       lastTriggerEl = originEl || document.activeElement || defaultTrigger;
       const switchingFilm = loadedFilmId !== film.id;
       loadFilmIntoPlayer(film);
@@ -7929,6 +8304,9 @@
     }
     if (tracerTriggerBtn) {
       tracerTriggerBtn.addEventListener("click", () => open("agent-tracer", tracerTriggerBtn));
+    }
+    if (jgTriggerBtn) {
+      jgTriggerBtn.addEventListener("click", () => open("jumpgate", jgTriggerBtn));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", close);
