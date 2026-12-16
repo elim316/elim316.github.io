@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261216a" />
+  <link rel="stylesheet" href="styles.css?v=20261216b" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -1116,6 +1116,12 @@
               >
                 <span>Architecture overview &#8599;</span>
               </a>
+              <button type="button" class="apple-text-link showcase-inline-btn" id="jg-watch-film-btn">
+                <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                </svg>
+                <span>Watch film (0:42)</span>
+              </button>
               <a href="#project-jumpgate-agentic-lz" class="apple-text-link">Specs &#8595;</a>
               <button type="button" class="stage-listen-btn" data-listen-stage="2" aria-pressed="false" aria-label="Listen to Jumpgate audio summary">
                 <svg class="listen-icon-play" width="11" height="11" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path></svg>
@@ -1134,11 +1140,27 @@
                     <button type="button" class="browser-tab active" data-jg-tab="topology" role="tab" aria-selected="true">
                       <span>Dual-VPC topology</span>
                     </button>
+                    <button type="button" class="browser-tab" data-jg-tab="film" role="tab" aria-selected="false">
+                      <span>Product film</span>
+                    </button>
                     <button type="button" class="browser-tab" data-jg-tab="checks" role="tab" aria-selected="false">
                       <span>36/36 checks</span>
                     </button>
                     <button type="button" class="browser-tab" data-jg-tab="iam" role="tab" aria-selected="false">
                       <span>Zero-trust IAM</span>
+                    </button>
+                  </div>
+                  <div class="tracer-film-bar-actions" id="jg-film-bar-actions" hidden>
+                    <button type="button" class="tracer-film-bar-btn" id="jg-inline-mute-btn" hidden aria-label="Unmute Jumpgate product film">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3.2 4.8 5.8H2.5v4.4h2.3L8 12.8V3.2Z"></path>
+                        <path d="m11 6 3 4"></path>
+                        <path d="m14 6-3 4"></path>
+                      </svg>
+                      <span>Unmute</span>
+                    </button>
+                    <button type="button" class="tracer-film-bar-btn tracer-film-skip-btn" id="jg-inline-skip-btn">
+                      <span>Skip to topology &#8594;</span>
                     </button>
                   </div>
                 </div>
@@ -1280,7 +1302,56 @@
                       </div>
                     </div>
 
-                    <!-- Tab 2: Filterable 36/36 Verification Checks -->
+                    <!-- Tab 2: Inline Product Film with Handoff to Topology -->
+                    <div class="about-scene tracer-film-scene" data-jg-scene="film">
+                      <div class="tracer-film-stage" id="jg-film-stage">
+                        <video
+                          id="jg-inline-video"
+                          class="tracer-film-video"
+                          playsinline
+                          webkit-playsinline
+                          controlslist="nodownload noremoteplayback"
+                          disablepictureinpicture
+                          disableremoteplayback
+                          preload="none"
+                          poster="video/jumpgate-film-poster.jpg?v=20261216b"
+                          aria-label="Project Jumpgate 42-second keynote product film"
+                        >
+                          <source data-src="video/jumpgate-film.mp4?v=20261216b" type="video/mp4" />
+                          <track kind="captions" src="video/jumpgate-film.vtt?v=20261216b" srclang="en" label="English" />
+                        </video>
+                        <button
+                          type="button"
+                          class="tracer-film-play-cover"
+                          id="jg-inline-play-btn"
+                          aria-label="Play Jumpgate product film with sound"
+                        >
+                          <span class="tracer-film-play-circle" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                              <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                            </svg>
+                          </span>
+                          <span class="tracer-film-play-caption">Play film (0:42)</span>
+                        </button>
+                        <div class="tracer-film-handoff" id="jg-film-handoff" role="status" aria-live="polite" hidden>
+                          <h3 class="tracer-handoff-title">Explore the topology.</h3>
+                          <p class="tracer-handoff-desc">Switch between private Gemini ingress, allowlisted egress, and blocked bypass probes, or inspect every node inside this card.</p>
+                          <div class="tracer-handoff-progress" aria-hidden="true">
+                            <span class="tracer-handoff-progress-fill" id="jg-handoff-progress-fill"></span>
+                          </div>
+                          <div class="tracer-handoff-actions">
+                            <button type="button" class="apple-pill solid" id="jg-handoff-try-btn">
+                              <span>Try the diagram &#8594;</span>
+                            </button>
+                            <button type="button" class="apple-pill outline" id="jg-handoff-replay-btn">
+                              <span>Replay film</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 3: Filterable 36/36 Verification Checks -->
                     <div class="about-scene" data-jg-scene="checks">
                       <div class="jg-panel-wrap">
                         <div class="jg-probe-bar">
@@ -1331,7 +1402,7 @@
                       </div>
                     </div>
 
-                    <!-- Tab 3: Zero-Trust IAM & Networking Edge Cases -->
+                    <!-- Tab 4: Zero-Trust IAM & Networking Edge Cases -->
                     <div class="about-scene" data-jg-scene="iam">
                       <div class="jg-panel-wrap">
                         <ul class="jg-iam-list">
@@ -1369,7 +1440,7 @@
 
                     <div class="about-pane-actions">
                       <button type="button" class="apple-text-link about-next-tab-btn" id="jg-next-tab-btn">
-                        <span id="jg-next-tab-label">Next tab: 36/36 checks &#8594;</span>
+                        <span id="jg-next-tab-label">Next tab: Product film &#8594;</span>
                       </button>
                       <a href="https://github.com/elim316/jumpgate-architecture-overview" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Overview repo &#8599;</a>
                     </div>
@@ -2609,6 +2680,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261216a"></script>
+  <script src="app.js?v=20261216b"></script>
 </body>
 </html>
