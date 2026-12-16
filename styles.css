@@ -9578,7 +9578,8 @@ html[data-style="studio"] .about-portrait-frame {
 
 html[data-style="studio"] .jg-topo-svg-wrap,
 html[data-style="studio"] .algo-demo-stage,
-html[data-style="studio"] .algo-step-btn {
+html[data-style="studio"] .algo-step-btn,
+html[data-style="studio"] .tracer-step-bubble {
   border-radius: 0;
 }
 
@@ -9648,12 +9649,43 @@ html[data-style="studio"] .algo-step-btn {
   transition: fill 180ms var(--ease-out), opacity 180ms var(--ease-out);
 }
 
+.jg-topo-svg .jg-flow-item {
+  transition: opacity 180ms var(--ease-out);
+}
+
 .jg-topo-svg[data-probe] .jg-flow-item {
   opacity: 0.34;
 }
 
 .jg-topo-svg[data-probe] .jg-flow-item.is-active {
   opacity: 1;
+}
+
+.jg-topo-svg .clickable-node {
+  outline: none;
+}
+
+.jg-topo-svg .clickable-node:focus-visible .jg-node-box {
+  stroke: var(--accent) !important;
+  stroke-width: 2.5px !important;
+}
+
+.jg-topo-svg .clickable-node.is-danger:focus-visible .jg-node-box {
+  stroke: #c42b1c !important;
+}
+
+[data-theme="dark"] .jg-topo-svg .clickable-node.is-danger:focus-visible .jg-node-box {
+  stroke: #f87171 !important;
+}
+
+@media (hover: hover) {
+  .jg-topo-svg[data-probe] .jg-flow-item.clickable-node:hover {
+    opacity: 0.92;
+  }
+
+  .jg-topo-svg[data-probe] .jg-flow-item.clickable-node.is-active:hover {
+    opacity: 1;
+  }
 }
 
 .jg-topo-svg .jg-flow-item.is-active .jg-node-box {
@@ -9668,6 +9700,30 @@ html[data-style="studio"] .algo-step-btn {
 
 [data-theme="dark"] .jg-topo-svg .jg-flow-item.is-active.is-danger .jg-node-box {
   stroke: #f87171;
+}
+
+.jg-topo-svg .clickable-node.is-selected .jg-node-box {
+  stroke: var(--accent) !important;
+  stroke-width: 2.4px !important;
+  fill: var(--accent-subtle) !important;
+  animation: activeBorderPulse 2.4s ease-in-out infinite alternate;
+}
+
+.jg-topo-svg .clickable-node.is-selected.is-danger .jg-node-box {
+  stroke: #c42b1c !important;
+  fill: rgba(196, 43, 28, 0.09) !important;
+  animation: none;
+}
+
+[data-theme="dark"] .jg-topo-svg .clickable-node.is-selected.is-danger .jg-node-box {
+  stroke: #f87171 !important;
+  fill: rgba(248, 113, 113, 0.15) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jg-topo-svg .clickable-node.is-selected .jg-node-box {
+    animation: none;
+  }
 }
 
 .jg-topo-svg .jg-edge.is-active {
@@ -9688,16 +9744,72 @@ html[data-style="studio"] .algo-step-btn {
   font-weight: 600;
 }
 
-.jg-probe-note,
-.jg-scope-note {
-  margin: 0;
-  font-size: 0.84rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
+.jg-panel-wrap .tracer-step-bubble {
+  margin-top: 0;
+}
+
+.tracer-step-bubble.is-danger {
+  border-color: color-mix(in srgb, #c42b1c 38%, var(--border-subtle));
+}
+
+.tracer-step-bubble.is-danger::before {
+  border-top-color: color-mix(in srgb, #c42b1c 38%, var(--border-subtle));
+  border-left-color: color-mix(in srgb, #c42b1c 38%, var(--border-subtle));
+}
+
+.tracer-step-bubble.is-danger .tracer-bubble-kicker {
+  color: #9b1c1c;
+  background: rgba(196, 43, 28, 0.1);
+}
+
+.tracer-step-bubble.is-danger .tracer-bubble-next-btn {
+  color: #9b1c1c;
+  background: rgba(196, 43, 28, 0.1);
+  border-color: rgba(196, 43, 28, 0.28);
+}
+
+@media (hover: hover) {
+  .tracer-step-bubble.is-danger .tracer-bubble-next-btn:hover {
+    background: #c42b1c;
+    color: #ffffff;
+  }
+}
+
+[data-theme="dark"] .tracer-step-bubble.is-danger {
+  border-color: color-mix(in srgb, #f87171 42%, var(--border-subtle));
+}
+
+[data-theme="dark"] .tracer-step-bubble.is-danger::before {
+  border-top-color: color-mix(in srgb, #f87171 42%, var(--border-subtle));
+  border-left-color: color-mix(in srgb, #f87171 42%, var(--border-subtle));
+}
+
+[data-theme="dark"] .tracer-step-bubble.is-danger .tracer-bubble-kicker {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.14);
+}
+
+[data-theme="dark"] .tracer-step-bubble.is-danger .tracer-bubble-next-btn {
+  color: #fca5a5;
+  background: rgba(248, 113, 113, 0.14);
+  border-color: rgba(248, 113, 113, 0.32);
+}
+
+@media (hover: hover) {
+  [data-theme="dark"] .tracer-step-bubble.is-danger .tracer-bubble-next-btn:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  [data-theme="dark"] .jg-panel-wrap .tracer-bubble-close-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+  }
 }
 
 .jg-scope-note {
+  margin: 0;
   font-size: 0.78rem;
+  line-height: 1.5;
   color: var(--text-muted);
   padding-top: 4px;
 }
@@ -9872,6 +9984,20 @@ html[data-style="studio"] .algo-step-btn {
 }
 
 @media (max-width: 720px) {
+  #flagship-jumpgate-sandbox .browser-single-pane,
+  #flagship-algo-sandbox .browser-single-pane {
+    padding: 14px 14px 16px;
+  }
+
+  .jg-panel-wrap,
+  .algo-panel-wrap {
+    padding: 4px 0 4px;
+  }
+
+  .jg-panel-wrap .tracer-step-bubble {
+    padding: 11px 12px;
+  }
+
   .jg-check-row,
   .jg-iam-row,
   .algo-spec-row {
