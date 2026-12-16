@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261215f" />
+  <link rel="stylesheet" href="styles.css?v=20261216a" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -1158,7 +1158,7 @@
                         </div>
 
                         <div class="jg-topo-svg-wrap">
-                          <svg id="jg-topo-svg" class="jg-topo-svg" viewBox="0 0 760 286" data-probe="psc" role="img" aria-label="Jumpgate dual-VPC ingress and egress network topology">
+                          <svg id="jg-topo-svg" class="jg-topo-svg" viewBox="0 0 760 286" data-probe="psc" role="group" aria-label="Jumpgate dual-VPC ingress and egress network topology">
                             <rect class="jg-zone" x="156" y="14" width="416" height="106" rx="10"></rect>
                             <text class="jg-zone-title" x="170" y="32">INGRESS VPC (PRIVATE API PATH)</text>
 
@@ -1195,63 +1195,63 @@
                             <text class="jg-edge-label jg-flow-item is-danger" data-jg-flow="block" x="588" y="234" text-anchor="middle">Drop</text>
 
                             <!-- Row 1 nodes -->
-                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                            <g class="jg-flow-item clickable-node is-active" data-jg-flow="psc" data-jg-node="client" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect External HTTPS">
                               <rect class="jg-node-box" x="14" y="46" width="112" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="70" y="70" text-anchor="middle">External HTTPS</text>
                               <text class="jg-node-sub" x="70" y="86" text-anchor="middle">Port 443 only</text>
                             </g>
-                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                            <g class="jg-flow-item clickable-node is-active is-selected" data-jg-flow="psc" data-jg-node="alb" tabindex="0" role="button" aria-pressed="true" aria-label="Inspect External ALB">
                               <rect class="jg-node-box" x="174" y="46" width="116" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="232" y="70" text-anchor="middle">External ALB</text>
                               <text class="jg-node-sub" x="232" y="86" text-anchor="middle">TLS + Cloud Armor</text>
                             </g>
-                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                            <g class="jg-flow-item clickable-node is-active" data-jg-flow="psc" data-jg-node="cloudrun" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Cloud Run">
                               <rect class="jg-node-box" x="318" y="46" width="108" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="372" y="70" text-anchor="middle">Cloud Run</text>
                               <text class="jg-node-sub" x="372" y="86" text-anchor="middle">Non-root, pinned</text>
                             </g>
-                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                            <g class="jg-flow-item clickable-node is-active" data-jg-flow="psc" data-jg-node="psc" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect PSC endpoint">
                               <rect class="jg-node-box" x="454" y="46" width="102" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="505" y="70" text-anchor="middle">PSC endpoint</text>
                               <text class="jg-node-sub" x="505" y="86" text-anchor="middle">Private DNS</text>
                             </g>
-                            <g class="jg-flow-item is-active" data-jg-flow="psc">
+                            <g class="jg-flow-item clickable-node is-active" data-jg-flow="psc" data-jg-node="gemini" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Gemini platform">
                               <rect class="jg-node-box" x="604" y="46" width="142" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="675" y="70" text-anchor="middle">Gemini platform</text>
                               <text class="jg-node-sub" x="675" y="86" text-anchor="middle">Singapore region</text>
                             </g>
 
                             <!-- Row 2 nodes -->
-                            <g class="jg-flow-item" data-jg-flow="swp block">
+                            <g class="jg-flow-item clickable-node" data-jg-flow="swp block" data-jg-node="selftest" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Self-test job">
                               <rect class="jg-node-box" x="14" y="186" width="112" height="52" rx="8"></rect>
                               <text class="jg-node-title" x="70" y="208" text-anchor="middle">Self-test job</text>
                               <text class="jg-node-sub" x="70" y="224" text-anchor="middle">Every revision</text>
                             </g>
-                            <g class="jg-flow-item" data-jg-flow="swp block">
+                            <g class="jg-flow-item clickable-node" data-jg-flow="swp block" data-jg-node="egressrun" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Egress workload">
                               <rect class="jg-node-box" x="174" y="184" width="116" height="56" rx="8"></rect>
                               <text class="jg-node-title" x="232" y="208" text-anchor="middle">Egress workload</text>
                               <text class="jg-node-sub" x="232" y="224" text-anchor="middle">ingress=internal</text>
                             </g>
-                            <g class="jg-flow-item" data-jg-flow="swp block">
+                            <g class="jg-flow-item clickable-node" data-jg-flow="swp block" data-jg-node="swp" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Secure Web Proxy">
                               <rect class="jg-node-box" x="318" y="167" width="118" height="46" rx="8"></rect>
                               <text class="jg-node-title" x="377" y="187" text-anchor="middle">Secure Web Proxy</text>
                               <text class="jg-node-sub" x="377" y="202" text-anchor="middle">Allowlist + audit logs</text>
                             </g>
-                            <g class="jg-flow-item" data-jg-flow="swp">
+                            <g class="jg-flow-item clickable-node" data-jg-flow="swp" data-jg-node="nat" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Cloud NAT">
                               <rect class="jg-node-box" x="458" y="167" width="98" height="46" rx="8"></rect>
                               <text class="jg-node-title" x="507" y="187" text-anchor="middle">Cloud NAT</text>
                               <text class="jg-node-sub" x="507" y="202" text-anchor="middle">Proxy subnets only</text>
                             </g>
-                            <g class="jg-flow-item is-danger" data-jg-flow="block">
+                            <g class="jg-flow-item clickable-node is-danger" data-jg-flow="block" data-jg-node="bypass" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect default-deny and no workload NAT">
                               <rect class="jg-node-box" x="318" y="226" width="238" height="34" rx="8"></rect>
                               <text class="jg-node-title" x="437" y="247" text-anchor="middle">Default-deny / no workload NAT</text>
                             </g>
-                            <g class="jg-flow-item" data-jg-flow="swp">
+                            <g class="jg-flow-item clickable-node" data-jg-flow="swp" data-jg-node="approved" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Approved hosts">
                               <rect class="jg-node-box" x="604" y="163" width="142" height="46" rx="8"></rect>
                               <text class="jg-node-title" x="675" y="183" text-anchor="middle">Approved hosts</text>
                               <text class="jg-node-sub" x="675" y="198" text-anchor="middle">Allowlisted domains</text>
                             </g>
-                            <g class="jg-flow-item is-danger" data-jg-flow="block">
+                            <g class="jg-flow-item clickable-node is-danger" data-jg-flow="block" data-jg-node="blocked" tabindex="0" role="button" aria-pressed="false" aria-label="Inspect Blocked egress">
                               <rect class="jg-node-box" x="604" y="221" width="142" height="44" rx="8"></rect>
                               <text class="jg-node-title" x="675" y="240" text-anchor="middle">Blocked egress</text>
                               <text class="jg-node-sub" x="675" y="255" text-anchor="middle">HTTP 403 / timeout</text>
@@ -1259,9 +1259,24 @@
                           </svg>
                         </div>
 
-                        <p class="jg-probe-note" id="jg-probe-note">
-                          External HTTPS arrives over port 443 through Cloud Armor WAF and managed TLS, reaches Cloud Run via Serverless NEG, and calls the Gemini platform in Singapore privately over Private Service Connect.
-                        </p>
+                        <div class="tracer-step-bubble" id="jg-overview-bubble" style="--step-arrow-x: 31%;" aria-live="polite">
+                          <div class="tracer-bubble-top">
+                            <span class="tracer-bubble-kicker" id="jg-bubble-kicker">STEP 1 OF 6: FRONT DOOR</span>
+                            <div class="tracer-bubble-top-right">
+                              <span class="tracer-bubble-hint">Click any box above to inspect</span>
+                              <button type="button" class="tracer-bubble-close-btn" id="jg-bubble-close-btn" title="Close bubble" aria-label="Close bubble">&#215;</button>
+                            </div>
+                          </div>
+                          <div class="tracer-bubble-main">
+                            <div class="tracer-bubble-text">
+                              <div class="tracer-bubble-title" id="jg-bubble-title">Only encrypted HTTPS traffic gets checked in</div>
+                              <div class="tracer-bubble-desc" id="jg-bubble-desc">Incoming requests arrive on port 443 through the Regional External Application Load Balancer (port 80 is closed). Managed TLS encrypts the connection while Cloud Armor WAF checks the canonical Host header and blocks common SQL injection and cross-site scripting attacks (HTTP 403) before traffic reaches the app.</div>
+                            </div>
+                            <button type="button" class="tracer-bubble-next-btn" id="jg-bubble-next-btn">
+                              <span id="jg-bubble-next-label">Next bubble: Hardened app &#8594;</span>
+                            </button>
+                          </div>
+                        </div>
                       </div>
                     </div>
 
@@ -1342,7 +1357,7 @@
                   </div>
 
                   <p class="about-live-story" id="jg-live-story">
-                    Switch between the three live verification probes to see how private Gemini calls traverse PSC while direct bypass attempts time out with no Cloud NAT route.
+                    Pick a probe above or click any box in the diagram to trace how private Gemini traffic stays off the public internet.
                   </p>
 
                   <div class="browser-single-footer">
@@ -1439,7 +1454,7 @@
                             disableremoteplayback
                             preload="none"
                             poster="thumb-algo-studio.jpg?v=20261214b"
-                            aria-label="Algo Studio 14.5-second workspace preview"
+                            aria-label="Algo Studio workspace walkthrough"
                           >
                             <source data-src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" />
                           </video>
@@ -1506,7 +1521,7 @@
                   </div>
 
                   <p class="about-live-story" id="algo-live-story">
-                    Silent 14.5-second preview of the live progressive web app. Launch the full workspace to run Python 3 and SQLite 3 offline with zero backend cold starts.
+                    A quick look around the live workspace. Launch the full app to run Python 3 and SQLite 3 directly in your browser, completely offline.
                   </p>
 
                   <div class="browser-single-footer">
@@ -2594,6 +2609,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261215f"></script>
+  <script src="app.js?v=20261216a"></script>
 </body>
 </html>
