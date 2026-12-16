@@ -1711,6 +1711,19 @@ html[data-style="studio"] .tracer-film-stage {
   transition: opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }
 
+#jg-film-stage {
+  background: #ffffff;
+}
+
+[data-theme="dark"] #jg-film-stage {
+  background: #0b0d11;
+}
+
+#jg-inline-play-btn {
+  background-image: url("video/jumpgate-film-poster.jpg?v=20261216b");
+  padding: 14px 16px clamp(12px, 4.2%, 34px);
+}
+
 .tracer-film-play-cover[hidden] {
   display: none;
 }
@@ -1856,14 +1869,16 @@ html[data-style="studio"] .tracer-film-stage {
 }
 
 @media (max-width: 640px) {
-  #flagship-tracer-sandbox .browser-top-bar {
+  #flagship-tracer-sandbox .browser-top-bar,
+  #flagship-jumpgate-sandbox .browser-top-bar {
     flex-wrap: wrap;
     align-items: center;
     row-gap: 4px;
     padding-top: 8px;
   }
 
-  #flagship-tracer-sandbox .browser-top-bar .bezel-xray-btn {
+  #flagship-tracer-sandbox .browser-top-bar .bezel-xray-btn,
+  #flagship-jumpgate-sandbox .browser-top-bar .bezel-xray-btn {
     order: -2;
     margin-left: 0;
     margin-bottom: 0;
@@ -1871,7 +1886,8 @@ html[data-style="studio"] .tracer-film-stage {
     font-size: 0.72rem;
   }
 
-  #flagship-tracer-sandbox .tracer-film-bar-actions {
+  #flagship-tracer-sandbox .tracer-film-bar-actions,
+  #flagship-jumpgate-sandbox .tracer-film-bar-actions {
     order: -1;
     width: auto;
     margin-left: auto;
@@ -1879,21 +1895,45 @@ html[data-style="studio"] .tracer-film-stage {
     gap: 4px;
   }
 
-  #flagship-tracer-sandbox .browser-top-bar .tracer-film-bar-actions:not([hidden]) ~ .bezel-xray-btn {
+  #flagship-tracer-sandbox .browser-top-bar .tracer-film-bar-actions:not([hidden]) ~ .bezel-xray-btn,
+  #flagship-jumpgate-sandbox .browser-top-bar .tracer-film-bar-actions:not([hidden]) ~ .bezel-xray-btn {
     margin-left: 0;
   }
 
-  #flagship-tracer-sandbox .tracer-film-bar-btn {
+  #flagship-tracer-sandbox .tracer-film-bar-btn,
+  #flagship-jumpgate-sandbox .tracer-film-bar-btn {
     padding: 3px 7px;
     font-size: 0.72rem;
   }
 
-  #flagship-tracer-sandbox .browser-tab-strip {
+  #flagship-tracer-sandbox .browser-tab-strip,
+  #flagship-jumpgate-sandbox .browser-tab-strip {
     width: 100%;
     order: 0;
   }
 
-  #flagship-tracer-sandbox .about-pane-actions {
+  #jg-inline-play-btn {
+    gap: 6px;
+    padding: 8px 12px 10px;
+  }
+
+  #jg-inline-play-btn .tracer-film-play-circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  #jg-inline-play-btn .tracer-film-play-circle svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  #jg-inline-play-btn .tracer-film-play-caption {
+    padding: 3px 10px;
+    font-size: 0.72rem;
+  }
+
+  #flagship-tracer-sandbox .about-pane-actions,
+  #flagship-jumpgate-sandbox .about-pane-actions {
     flex-wrap: wrap;
     gap: 6px 14px;
   }
