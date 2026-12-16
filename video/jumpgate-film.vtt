@@ -1,0 +1,53 @@
+WEBVTT
+
+1
+00:00:00.220 --> 00:00:01.950
+Four to six weeks of setup
+
+2
+00:00:01.950 --> 00:00:03.550
+keep AI stuck in the pilot stage.
+
+3
+00:00:03.920 --> 00:00:04.720
+Meet Jumpgate.
+
+4
+00:00:05.020 --> 00:00:08.200
+A co-built agent vending machine and secure landing zone.
+
+5
+00:00:08.500 --> 00:00:12.100
+Describe what you need. Jumpgate generates Python ADK code,
+
+6
+00:00:12.150 --> 00:00:15.650
+checks it with an LLM judge, and isolates its identity.
+
+7
+00:00:16.400 --> 00:00:18.700
+It lands in a dual-VPC network.
+
+8
+00:00:18.800 --> 00:00:21.400
+Private Service Connect guards Gemini calls.
+
+9
+00:00:21.500 --> 00:00:25.050
+Secure Web Proxy blocks unapproved egress and bypasses.
+
+10
+00:00:25.800 --> 00:00:28.450
+Mapped to Singapore's IM8 controls,
+
+11
+00:00:28.550 --> 00:00:31.700
+36 automated checks verify every guardrail before handover.
+
+12
+00:00:32.050 --> 00:00:37.650
+Under three minutes to deploy, 36 checks passed, and $3.5M in deals.
+
+13
+00:00:37.920 --> 00:00:40.150
+Jumpgate. Safe by default.
