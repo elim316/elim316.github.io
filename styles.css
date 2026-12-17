@@ -7748,7 +7748,7 @@ html[data-style="studio"] .film-modal-close-btn {
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: hidden;
-  background: #0b0c10;
+  background: #ffffff;
   border: 1px solid var(--border-subtle);
 }
 
@@ -7761,7 +7761,7 @@ html[data-style="studio"] .film-video-frame {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #0b0c10;
+  background: #ffffff;
 }
 
 .film-modal-footer {
