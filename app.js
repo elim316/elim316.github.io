@@ -1780,6 +1780,9 @@
           if (typeof pauseJumpgateInlineFilm === "function") {
             pauseJumpgateInlineFilm();
           }
+          if (typeof pauseAlgoInlineFilm === "function") {
+            pauseAlgoInlineFilm();
+          }
         }
         inlinePendingPlay = false;
         inlinePendingWithSound = withSound;
@@ -2010,6 +2013,7 @@
           tInlineVideo.muted = false;
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           updateInlineFilmUi();
         });
       }
@@ -2045,6 +2049,7 @@
           if (!tInlineVideo.muted) {
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2055,6 +2060,7 @@
           if (!tInlineVideo.muted && !tInlineVideo.paused) {
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2702,6 +2708,7 @@
           jgInlineVideo.removeAttribute("muted");
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
         }
         jgPendingPlay = false;
         jgPendingWithSound = withSound;
@@ -3043,6 +3050,7 @@
           jgInlineVideo.muted = false;
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           updateJgFilmUi();
         });
       }
@@ -3078,6 +3086,7 @@
           if (!jgInlineVideo.muted) {
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           }
           updateJgFilmUi();
         });
@@ -3086,6 +3095,7 @@
           if (!jgInlineVideo.muted && !jgInlineVideo.paused) {
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
           }
           updateJgFilmUi();
         });
@@ -3189,7 +3199,7 @@
     if (fAlgo) {
       const aTabs = Array.from(fAlgo.querySelectorAll("[data-algo-tab]"));
       const aScenes = Array.from(fAlgo.querySelectorAll("[data-algo-scene]"));
-      const aTabOrder = ["demo", "runtime", "metrics"];
+      const aTabOrder = ["demo", "film", "runtime", "metrics"];
       const aStory = document.getElementById("algo-live-story");
       const aNextBtn = document.getElementById("algo-next-tab-btn");
       const aNextLabel = document.getElementById("algo-next-tab-label");
@@ -3197,6 +3207,16 @@
       const aToggleBtn = document.getElementById("algo-demo-toggle-btn");
       const aToggleLabel = document.getElementById("algo-demo-toggle-label");
       const aBarActions = document.getElementById("algo-demo-bar-actions");
+      const aFilmStage = document.getElementById("algo-film-stage");
+      const aInlineVideo = document.getElementById("algo-inline-video");
+      const aInlinePlayBtn = document.getElementById("algo-inline-play-btn");
+      const aFilmBarActions = document.getElementById("algo-film-bar-actions");
+      const aInlineMuteBtn = document.getElementById("algo-inline-mute-btn");
+      const aInlineSkipBtn = document.getElementById("algo-inline-skip-btn");
+      const aHandoffEl = document.getElementById("algo-film-handoff");
+      const aHandoffFill = document.getElementById("algo-handoff-progress-fill");
+      const aHandoffTryBtn = document.getElementById("algo-handoff-try-btn");
+      const aHandoffReplayBtn = document.getElementById("algo-handoff-replay-btn");
       const aReduced =
         typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -3204,9 +3224,20 @@
       let aUserPaused = aReduced;
       let aInView = false;
       let aIdx = 0;
+      let aFilmSrcLoaded = false;
+      let aFinishedOrSkipped = false;
+      let aHandoffOpen = false;
+      let aPendingPlay = false;
+      let aPendingWithSound = true;
+      let aHandoffTimer = 0;
+      let aExitTimer = 0;
       const aMeta = {
         demo: {
           story: "A quick look around the live workspace. Launch the full app to run Python 3 and SQLite 3 directly in your browser, completely offline.",
+          nextLabel: "Next tab: Product film \u2192",
+        },
+        film: {
+          story: "Watch the 42-second Algo Studio film right inside this card, then inspect the WebAssembly runtime and AST pipeline.",
           nextLabel: "Next tab: AST & runtime \u2192",
         },
         runtime: {
@@ -3217,6 +3248,141 @@
           story: "Ships as both a standalone GitHub Pages web app and a local developer sidecar, checked by one shared 60-test suite.",
           nextLabel: "Next tab: Walkthrough \u2192",
         },
+      };
+
+      if (aInlineVideo) {
+        aInlineVideo.defaultMuted = false;
+        aInlineVideo.muted = false;
+        aInlineVideo.playsInline = true;
+        aInlineVideo.disablePictureInPicture = true;
+        if (aInlineVideo.controlsList && typeof aInlineVideo.controlsList.add === "function") {
+          aInlineVideo.controlsList.add("nodownload", "noremoteplayback");
+        }
+      }
+
+      const ensureAlgoFilmLoaded = () => {
+        if (!aInlineVideo || aFilmSrcLoaded) return;
+        const srcEl = aInlineVideo.querySelector("source[data-src]");
+        const targetSrc = srcEl ? srcEl.getAttribute("data-src") : aInlineVideo.getAttribute("data-src");
+        if (!targetSrc) return;
+        aFilmSrcLoaded = true;
+        aInlineVideo.preload = "auto";
+        if (srcEl) {
+          srcEl.setAttribute("src", targetSrc);
+        } else {
+          aInlineVideo.setAttribute("src", targetSrc);
+        }
+        aInlineVideo.load();
+      };
+
+      const hideAlgoCaptionsByDefault = () => {
+        if (!aInlineVideo || !aInlineVideo.textTracks) return;
+        for (let i = 0; i < aInlineVideo.textTracks.length; i += 1) {
+          aInlineVideo.textTracks[i].mode = "disabled";
+        }
+      };
+
+      const updateAlgoFilmUi = () => {
+        if (!aInlineVideo) return;
+        const playing = !aInlineVideo.paused && !aInlineVideo.ended;
+        const atStart = aInlineVideo.currentTime <= 0.25 || aInlineVideo.ended;
+        if (aInlinePlayBtn) {
+          aInlinePlayBtn.hidden = playing || aHandoffOpen || !atStart;
+        }
+        if (aInlineMuteBtn) {
+          aInlineMuteBtn.hidden = !playing || !aInlineVideo.muted || aHandoffOpen;
+        }
+        if (aInlineSkipBtn) {
+          aInlineSkipBtn.hidden = aHandoffOpen;
+        }
+      };
+
+      const clearAlgoHandoff = () => {
+        if (aHandoffTimer) {
+          clearTimeout(aHandoffTimer);
+          aHandoffTimer = 0;
+        }
+        if (aExitTimer) {
+          clearTimeout(aExitTimer);
+          aExitTimer = 0;
+        }
+        aHandoffOpen = false;
+        if (aHandoffEl) {
+          aHandoffEl.classList.remove("is-visible", "is-exiting");
+          aHandoffEl.hidden = true;
+        }
+        if (aHandoffFill) {
+          aHandoffFill.classList.remove("is-counting");
+        }
+        updateAlgoFilmUi();
+      };
+
+      const pauseAlgoFilmInternal = () => {
+        if (!aInlineVideo) return;
+        aPendingPlay = false;
+        if (!aInlineVideo.paused) {
+          aInlineVideo.pause();
+        }
+        updateAlgoFilmUi();
+      };
+
+      pauseAlgoInlineFilm = pauseAlgoFilmInternal;
+
+      const startAlgoFilm = ({ withSound = true, fromStart = false } = {}) => {
+        if (!aInlineVideo) return;
+        clearAlgoHandoff();
+        ensureAlgoFilmLoaded();
+        hideAlgoCaptionsByDefault();
+        if (fromStart) {
+          try {
+            aInlineVideo.currentTime = 0;
+          } catch (_) {}
+        }
+        aInlineVideo.playsInline = true;
+        aInlineVideo.defaultMuted = !withSound;
+        aInlineVideo.muted = !withSound;
+        if (!withSound) {
+          aInlineVideo.setAttribute("muted", "");
+        } else {
+          aInlineVideo.removeAttribute("muted");
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+        }
+        aPendingPlay = false;
+        aPendingWithSound = withSound;
+        aInlineVideo.controls = true;
+        const p = aInlineVideo.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            aPendingPlay = false;
+            updateAlgoFilmUi();
+          }).catch((err) => {
+            const errName = err && err.name ? err.name : "";
+            if (errName === "AbortError" && aTabOrder[aIdx] === "film" && !document.hidden) {
+              aPendingPlay = true;
+              return;
+            }
+            if (errName === "NotAllowedError" && withSound) {
+              aInlineVideo.muted = true;
+              aInlineVideo.setAttribute("muted", "");
+              const retry = aInlineVideo.play();
+              if (retry && typeof retry.catch === "function") {
+                retry.catch(() => {
+                  if (aInlineVideo.currentTime <= 0.25) aInlineVideo.controls = false;
+                  updateAlgoFilmUi();
+                });
+              }
+              updateAlgoFilmUi();
+              return;
+            }
+            if (aInlineVideo.currentTime <= 0.25) {
+              aInlineVideo.controls = false;
+            }
+            updateAlgoFilmUi();
+          });
+        }
+        updateAlgoFilmUi();
       };
 
       if (aVideo) {
@@ -3285,15 +3451,153 @@
         aScenes.forEach((s) => {
           s.classList.toggle("is-active", s.getAttribute("data-algo-scene") === key);
         });
+        const isFilm = key === "film";
         if (aBarActions) aBarActions.hidden = key !== "demo";
+        if (aFilmBarActions) aFilmBarActions.hidden = !isFilm;
+        if (!isFilm) {
+          clearAlgoHandoff();
+          pauseAlgoFilmInternal();
+        } else if (aInlineVideo) {
+          clearAlgoHandoff();
+          if (aFinishedOrSkipped || aInlineVideo.ended) {
+            try {
+              aInlineVideo.currentTime = 0;
+            } catch (_) {}
+            aInlineVideo.controls = false;
+          } else if (aInlineVideo.currentTime <= 0.25) {
+            aInlineVideo.controls = false;
+          }
+          updateAlgoFilmUi();
+        }
         if (aStory) aStory.textContent = aMeta[key].story;
         if (aNextLabel) aNextLabel.textContent = aMeta[key].nextLabel;
         syncAlgoVideo();
       };
 
+      const showAlgoHandoff = () => {
+        if (!aHandoffEl || aTabOrder[aIdx] !== "film") return;
+        clearAlgoHandoff();
+        aHandoffOpen = true;
+        if (aInlineVideo) aInlineVideo.controls = false;
+        aHandoffEl.hidden = false;
+        void aHandoffEl.offsetWidth;
+        updateAlgoFilmUi();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!aHandoffOpen) return;
+            aHandoffEl.classList.add("is-visible");
+            if (!aReduced && aHandoffFill) {
+              void aHandoffFill.offsetWidth;
+              aHandoffFill.classList.add("is-counting");
+              aHandoffTimer = window.setTimeout(() => {
+                if (!aHandoffOpen) return;
+                aHandoffEl.classList.add("is-exiting");
+                aExitTimer = window.setTimeout(() => {
+                  if (aTabOrder[aIdx] === "film") {
+                    selectAlgoTab("runtime");
+                  }
+                }, 200);
+              }, 2400);
+            }
+          });
+        });
+      };
+
       aTabs.forEach((b) => b.addEventListener("click", () => selectAlgoTab(b.getAttribute("data-algo-tab"))));
       if (aNextBtn) {
-        aNextBtn.addEventListener("click", () => selectAlgoTab(aTabOrder[(aIdx + 1) % aTabOrder.length]));
+        aNextBtn.addEventListener("click", () => {
+          if (aTabOrder[aIdx] === "film") aFinishedOrSkipped = true;
+          selectAlgoTab(aTabOrder[(aIdx + 1) % aTabOrder.length]);
+        });
+      }
+
+      if (aInlinePlayBtn) {
+        aInlinePlayBtn.addEventListener("click", () => {
+          aFinishedOrSkipped = false;
+          startAlgoFilm({ withSound: true, fromStart: Boolean(aInlineVideo && aInlineVideo.ended) });
+        });
+      }
+      if (aInlineMuteBtn && aInlineVideo) {
+        aInlineMuteBtn.addEventListener("click", () => {
+          aInlineVideo.muted = false;
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          updateAlgoFilmUi();
+        });
+      }
+      if (aInlineSkipBtn) {
+        aInlineSkipBtn.addEventListener("click", () => {
+          aFinishedOrSkipped = true;
+          selectAlgoTab("runtime");
+        });
+      }
+      if (aHandoffTryBtn) {
+        aHandoffTryBtn.addEventListener("click", () => {
+          selectAlgoTab("runtime");
+        });
+      }
+      if (aHandoffReplayBtn && aInlineVideo) {
+        aHandoffReplayBtn.addEventListener("click", () => {
+          aFinishedOrSkipped = false;
+          startAlgoFilm({ withSound: !aInlineVideo.muted, fromStart: true });
+        });
+      }
+      if (aInlineVideo) {
+        aInlineVideo.addEventListener("loadedmetadata", hideAlgoCaptionsByDefault);
+        const retryPendingAlgoPlay = () => {
+          if (!aPendingPlay || aTabOrder[aIdx] !== "film" || document.hidden) return;
+          aPendingPlay = false;
+          startAlgoFilm({ withSound: aPendingWithSound, fromStart: false });
+        };
+        aInlineVideo.addEventListener("canplay", retryPendingAlgoPlay);
+        aInlineVideo.addEventListener("loadeddata", retryPendingAlgoPlay);
+        aInlineVideo.addEventListener("play", () => {
+          aPendingPlay = false;
+          aInlineVideo.controls = true;
+          if (aVideo && !aVideo.paused) aVideo.pause();
+          if (!aInlineVideo.muted) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          }
+          updateAlgoFilmUi();
+        });
+        aInlineVideo.addEventListener("pause", updateAlgoFilmUi);
+        aInlineVideo.addEventListener("volumechange", () => {
+          if (!aInlineVideo.muted && !aInlineVideo.paused) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          }
+          updateAlgoFilmUi();
+        });
+        aInlineVideo.addEventListener("ended", () => {
+          aFinishedOrSkipped = true;
+          showAlgoHandoff();
+        });
+
+        const aObserveTarget = aFilmStage || fAlgo;
+        if (typeof IntersectionObserver === "function") {
+          const aFilmPauseObs = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[entries.length - 1];
+              if (!entry) return;
+              if ((!entry.isIntersecting || entry.intersectionRatio < 0.05) && (!aInlineVideo.paused || aPendingPlay)) {
+                pauseAlgoFilmInternal();
+              }
+            },
+            { threshold: [0, 0.05] }
+          );
+          aFilmPauseObs.observe(aObserveTarget);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && (!aInlineVideo.paused || aPendingPlay)) {
+            pauseAlgoFilmInternal();
+          }
+        });
+        updateAlgoFilmUi();
       }
 
       if (aVideo && typeof IntersectionObserver === "function") {
@@ -4273,6 +4577,7 @@
   let studioCanvasController = null;
   let pauseTracerInlineFilm = () => {};
   let pauseJumpgateInlineFilm = () => {};
+  let pauseAlgoInlineFilm = () => {};
 
   function applyTheme(theme) {
     const cleanTheme = theme === "dark" ? "dark" : "light";
@@ -4784,6 +5089,12 @@
         sub: "Play the 0:42 Project Jumpgate keynote film covering the agent builder, dual-VPC network, and 36/36 IM8-mapped checks",
         badge: "0:42",
         action: () => openFilmModal("jumpgate"),
+      },
+      {
+        title: "Watch Algo Studio Launch Film",
+        sub: "Play the 0:42 Algo Studio keynote film covering the Python Tutor step visualiser, hidden edge cases, Big-O plotting, and offline SQLite 3",
+        badge: "0:42",
+        action: () => openFilmModal("algo-studio"),
       },
       {
         title: "Take a Closer Look: Architecture Inspector",
@@ -6051,6 +6362,9 @@
       if (typeof pauseJumpgateInlineFilm === "function") {
         pauseJumpgateInlineFilm();
       }
+      if (typeof pauseAlgoInlineFilm === "function") {
+        pauseAlgoInlineFilm();
+      }
 
       currentTrackDurationHint = Number(payload.durationSec) || 25;
       currentSentences = splitIntoSentences(payload.speechText || "");
@@ -6360,6 +6674,10 @@
             (document.querySelector('#showcase-agent-tracer [data-tracer-tab="film"].active') &&
               (Boolean(document.getElementById("tracer-inline-video") && !document.getElementById("tracer-inline-video").paused) ||
                 Boolean(document.getElementById("tracer-film-handoff") && !document.getElementById("tracer-film-handoff").hidden))))) ||
+        (activeCfg?.id === "showcase-algo-studio" &&
+          document.querySelector('#showcase-algo-studio [data-algo-tab="film"].active') &&
+          (Boolean(document.getElementById("algo-inline-video") && !document.getElementById("algo-inline-video").paused) ||
+            Boolean(document.getElementById("algo-film-handoff") && !document.getElementById("algo-film-handoff").hidden))) ||
         (activeCfg?.id === "showcase-uq-xai" &&
           document.querySelector('#showcase-uq-xai [data-uq-tab="sandbox"].active'))
       ) {
@@ -7827,6 +8145,7 @@
     const heroTriggerBtn = document.getElementById("hero-watch-film-btn");
     const tracerTriggerBtn = document.getElementById("tracer-watch-film-btn");
     const jgTriggerBtn = document.getElementById("jg-watch-film-btn");
+    const algoTriggerBtn = document.getElementById("algo-watch-film-btn");
     const backdrop = document.getElementById("film-modal-backdrop");
     const sheetEl = document.getElementById("film-modal-sheet");
     const closeBtn = document.getElementById("film-modal-close-btn");
@@ -8030,6 +8349,64 @@
           },
         ],
       },
+      "algo-studio": {
+        id: "algo-studio",
+        kicker: "ALGO STUDIO LAUNCH FILM",
+        durationLabel: "0:42",
+        durationSec: 42.0,
+        title: "Algo Studio",
+        src: "video/algo-studio-film.mp4?v=20261217a",
+        poster: "video/algo-studio-film-poster.jpg?v=20261217a",
+        vtt: "video/algo-studio-film.vtt?v=20261217a",
+        resumeKey: "elias_algo_film_resume_s",
+        chapters: [
+          {
+            id: "intro",
+            label: "Intro",
+            start: 0,
+            ctaLabel: "Launch live app",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+          {
+            id: "visualiser",
+            label: "Visualiser",
+            start: 7.4,
+            ctaLabel: "Launch live app",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+          {
+            id: "edge-cases",
+            label: "Edge cases",
+            start: 16.0,
+            ctaLabel: "Launch live app",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+          {
+            id: "tracks-sql",
+            label: "Tracks & SQL",
+            start: 24.8,
+            ctaLabel: "Launch live app",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+          {
+            id: "metrics",
+            label: "Metrics",
+            start: 31.6,
+            ctaLabel: "Launch live app",
+            ctaArrow: "\u2197",
+            ctaHref: "https://elim316.github.io/algo-studio/",
+            external: true,
+          },
+        ],
+      },
     };
 
     const SPEED_STEPS = [1, 1.25, 1.5];
@@ -8223,13 +8600,18 @@
       if (typeof pauseJumpgateInlineFilm === "function") {
         pauseJumpgateInlineFilm();
       }
+      if (typeof pauseAlgoInlineFilm === "function") {
+        pauseAlgoInlineFilm();
+      }
       pendingSeekTarget = null;
       const defaultTrigger =
         film.id === "agent-tracer"
           ? (tracerTriggerBtn || heroTriggerBtn)
           : film.id === "jumpgate"
             ? (jgTriggerBtn || heroTriggerBtn)
-            : heroTriggerBtn;
+            : film.id === "algo-studio"
+              ? (algoTriggerBtn || heroTriggerBtn)
+              : heroTriggerBtn;
       lastTriggerEl = originEl || document.activeElement || defaultTrigger;
       const switchingFilm = loadedFilmId !== film.id;
       loadFilmIntoPlayer(film);
@@ -8307,6 +8689,9 @@
     }
     if (jgTriggerBtn) {
       jgTriggerBtn.addEventListener("click", () => open("jumpgate", jgTriggerBtn));
+    }
+    if (algoTriggerBtn) {
+      algoTriggerBtn.addEventListener("click", () => open("algo-studio", algoTriggerBtn));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", close);
