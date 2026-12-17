@@ -9536,7 +9536,6 @@
   function initHeroAmbientVideo() {
     const stageEl = document.getElementById("hero-reel-stage");
     const videoEl = document.getElementById("hero-ambient-video");
-    const toggleBtn = document.getElementById("hero-reel-toggle-btn");
     if (!stageEl || !videoEl) return;
 
     videoEl.defaultMuted = true;
@@ -9568,24 +9567,14 @@
 
     const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
     const saveData = Boolean(conn && (conn.saveData || conn.effectiveType === "slow-2g" || conn.effectiveType === "2g"));
-    let userPaused = Boolean((reducedMotionQuery && reducedMotionQuery.matches) || saveData);
+    let playbackPaused = Boolean((reducedMotionQuery && reducedMotionQuery.matches) || saveData);
     let inViewport = true;
-
-    function updateToggleUi(isPaused) {
-      if (!toggleBtn) return;
-      toggleBtn.classList.toggle("is-paused", isPaused);
-      toggleBtn.setAttribute("aria-pressed", isPaused ? "true" : "false");
-      toggleBtn.setAttribute(
-        "aria-label",
-        isPaused ? "Play background showcase video" : "Pause background showcase video"
-      );
-    }
 
     function syncPlayback() {
       const modalOpen = Boolean(
         document.getElementById("film-modal-backdrop")?.classList.contains("is-open")
       );
-      const shouldPlay = !userPaused && inViewport && !document.hidden && !modalOpen;
+      const shouldPlay = !playbackPaused && inViewport && !document.hidden && !modalOpen;
       if (shouldPlay) {
         videoEl.defaultMuted = true;
         videoEl.muted = true;
@@ -9593,17 +9582,13 @@
         const p = videoEl.play();
         if (p && typeof p.catch === "function") {
           p.catch((err) => {
-            if (err && err.name === "AbortError" && !userPaused && inViewport && !document.hidden) {
+            if (err && err.name === "AbortError" && !playbackPaused && inViewport && !document.hidden) {
               videoEl.addEventListener("canplay", syncPlayback, { once: true });
-              return;
             }
-            updateToggleUi(true);
           });
         }
-        updateToggleUi(false);
       } else {
         videoEl.pause();
-        updateToggleUi(userPaused);
       }
     }
 
@@ -9641,13 +9626,6 @@
     }
     syncHeroAmbientTheme = applyHeroTheme;
 
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        userPaused = !userPaused;
-        syncPlayback();
-      });
-    }
-
     if (typeof IntersectionObserver === "function") {
       const observer = new IntersectionObserver(
         (entries) => {
@@ -9665,7 +9643,7 @@
 
     if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === "function") {
       reducedMotionQuery.addEventListener("change", (ev) => {
-        userPaused = ev.matches;
+        playbackPaused = ev.matches || saveData;
         syncPlayback();
       });
     }
