@@ -1,67 +1,85 @@
 WEBVTT
 
-00:00:00.900 --> 00:00:04.020
-Elias Lim. Cloud and AI engineer at Google Singapore,
+1
+00:00:00.180 --> 00:00:04.000
+Hi, I'm Elias Lim, a cloud and AI engineer at Google Singapore.
 
-00:00:04.020 --> 00:00:07.700
-building cloud infrastructure, multi-agent systems,
+2
+00:00:04.320 --> 00:00:07.720
+Before this, I cut fraud-service traffic six times at Grab
 
-00:00:07.700 --> 00:00:10.480
-and applied machine learning from Grab to A*STAR.
+3
+00:00:07.720 --> 00:00:09.520
+and published AI research at A*STAR.
 
-00:00:11.916 --> 00:00:15.216
-Without further ado, meet Antigravity Agent Tracer.
+4
+00:00:09.550 --> 00:00:11.080
+Here are four featured systems.
 
-00:00:15.216 --> 00:00:18.116
-It maps every subagent and tool call live,
+5
+00:00:11.680 --> 00:00:15.850
+First, Antigravity Agent Tracer, winner of Google's AI Agent Lab Hackathon.
 
-00:00:18.116 --> 00:00:20.996
-turning raw logs into a clear visual timeline
+6
+00:00:15.950 --> 00:00:19.450
+It reads 5,400-step runs 3,300 times faster,
 
-00:00:20.996 --> 00:00:24.396
-so engineers spot failures and verify fixes in seconds.
+7
+00:00:19.500 --> 00:00:22.150
+flags cost spikes, and cuts triage to ten seconds.
 
-00:00:25.786 --> 00:00:27.186
-Next, Algo Studio.
+8
+00:00:22.720 --> 00:00:25.150
+Next, Jumpgate, co-built with my team.
 
-00:00:27.186 --> 00:00:31.166
-It runs Python, SQLite, and 286 interview problems
+9
+00:00:25.220 --> 00:00:29.550
+It deploys evaluated agents in a dual-VPC landing zone in under three minutes,
 
-00:00:31.166 --> 00:00:34.526
-completely offline inside browser WebAssembly,
+10
+00:00:29.620 --> 00:00:32.950
+down from six weeks, supporting $3.5M in deals.
 
-00:00:34.526 --> 00:00:39.586
-giving developers instant execution and visual debugging anywhere.
+11
+00:00:33.520 --> 00:00:37.750
+Third, Algo Studio. My offline coding workbench in WebAssembly,
 
-00:00:40.976 --> 00:00:42.676
-Moving on to Meeting Prep.
+12
+00:00:37.820 --> 00:00:41.150
+with 286 problems, 596 hidden edge cases,
 
-00:00:42.676 --> 00:00:47.116
-One click turns a calendar invite into a finished executive briefing
+13
+00:00:41.200 --> 00:00:43.260
+live memory tracing, and zero server cost.
 
-00:00:47.116 --> 00:00:50.756
-with 36 verified citations, blocking hallucinated links
+14
+00:00:43.820 --> 00:00:47.250
+Finally, my first-author IEEE battery health research.
 
-00:00:50.756 --> 00:00:52.876
-so teams walk in ready to decide.
+15
+00:00:47.320 --> 00:00:51.550
+It pairs a black-box neural network with confidence bands and SHAP explanations,
 
-00:00:54.366 --> 00:00:57.606
-Under the hood, research published in IEEE Xplore
+16
+00:00:51.620 --> 00:00:55.560
+keeping typical error near 1.2 percentage points on unseen university test cells.
 
-00:00:57.606 --> 00:01:01.426
-pairs adaptive conformal bounds with four attribution methods,
+17
+00:00:56.250 --> 00:00:59.450
+Overall, I've supported rollouts past 10,000 seats across 30 engagements,
 
-00:01:01.426 --> 00:01:03.706
-holding 95.2% battery safety coverage
+18
+00:00:59.500 --> 00:01:03.960
+and helped train over 4,000 engineers and leaders across eight industries.
 
-00:01:03.706 --> 00:01:08.006
-while explaining the exact sensor drivers behind every forecast.
+19
+00:01:04.220 --> 00:01:07.600
+Public sector, healthcare, defence, transport,
 
-00:01:09.691 --> 00:01:13.151
-15 curated projects and 4,000 engineers trained
+20
+00:01:07.650 --> 00:01:11.660
+banking, higher education, scientific research, and security.
 
-00:01:13.151 --> 00:01:16.920
-across GovTech, DBS, NTU, and A*STAR.
-
-00:01:17.220 --> 00:01:20.811
-Explore every live sandbox in your browser and reach out anytime.
+21
+00:01:12.120 --> 00:01:16.620
+Explore every live sandbox and full product film below, and reach out anytime.
