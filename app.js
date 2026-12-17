@@ -5493,8 +5493,8 @@
       },
       {
         title: "Watch Portfolio Launch Film",
-        sub: "Play the 1:23 3D Apple-style launch film with chapter jumps, speed controls, and live sandbox links",
-        badge: "1:23",
+        sub: "Play the 1:18 3D keynote film covering four featured systems, impact, and chapter jumps",
+        badge: "1:18",
         action: () => openFilmModal("portfolio"),
       },
       {
@@ -8830,12 +8830,12 @@
       portfolio: {
         id: "portfolio",
         kicker: "PORTFOLIO LAUNCH FILM",
-        durationLabel: "1:23",
-        durationSec: 83.2,
+        durationLabel: "1:18",
+        durationSec: 78.0,
         title: "Elias Lim, Cloud and AI Engineer",
-        src: "video/portfolio-film.mp4?v=20261214a",
-        poster: "video/portfolio-film-poster.jpg?v=20261213a",
-        vtt: "video/portfolio-film.vtt?v=20261213a",
+        src: "video/portfolio-film.mp4?v=20261217e",
+        poster: "video/portfolio-film-poster.jpg?v=20261217e",
+        vtt: "video/portfolio-film.vtt?v=20261217e",
         resumeKey: "elias_portfolio_film_resume_s",
         chapters: [
           {
@@ -8850,34 +8850,34 @@
           {
             id: "tracer",
             label: "Agent Tracer",
-            start: 11.37,
+            start: 11.68,
             ctaLabel: "Try Agent Tracer Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/agent-tracer/index.html",
             external: true,
           },
           {
+            id: "jumpgate",
+            label: "Jumpgate",
+            start: 22.72,
+            ctaLabel: "View Jumpgate Overview",
+            ctaArrow: "\u2197",
+            ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
+            external: true,
+          },
+          {
             id: "algo",
             label: "Algo Studio",
-            start: 25.24,
+            start: 33.52,
             ctaLabel: "Launch Algo Studio",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
             external: true,
           },
           {
-            id: "dossier",
-            label: "Meeting Prep",
-            start: 40.43,
-            ctaLabel: "Try Meeting Prep Sandbox",
-            ctaArrow: "\u2197",
-            ctaHref: "sandbox/meeting-prep/index.html",
-            external: true,
-          },
-          {
             id: "research",
             label: "Research",
-            start: 53.72,
+            start: 43.82,
             ctaLabel: "Open Battery UQ Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
@@ -8885,8 +8885,8 @@
           },
           {
             id: "projects",
-            label: "Projects",
-            start: 69.14,
+            label: "Impact",
+            start: 56.25,
             ctaLabel: "Explore All 15 Projects",
             ctaArrow: "\u2193",
             ctaHref: "#projects",
@@ -9276,6 +9276,11 @@
         }
         loadedFilmId = film.id;
         videoEl.load();
+      }
+      if (videoEl.textTracks) {
+        for (let i = 0; i < videoEl.textTracks.length; i += 1) {
+          videoEl.textTracks[i].mode = "disabled";
+        }
       }
     }
 
