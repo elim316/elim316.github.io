@@ -4449,6 +4449,42 @@
     }
   }
 
+  const reducedMotionScrollQuery =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-reduced-motion: reduce)")
+      : null;
+
+  function prefersReducedMotion() {
+    return Boolean(reducedMotionScrollQuery && reducedMotionScrollQuery.matches);
+  }
+
+  function getScrollBehavior(forceInstant) {
+    return forceInstant || prefersReducedMotion() ? "auto" : "smooth";
+  }
+
+  function scrollToTarget(targetOrId, opts = {}) {
+    const el =
+      typeof targetOrId === "string"
+        ? document.getElementById(targetOrId.replace(/^#/, ""))
+        : targetOrId;
+    if (!el || typeof el.scrollIntoView !== "function") return false;
+    el.scrollIntoView({
+      behavior: getScrollBehavior(Boolean(opts.instant)),
+      block: opts.block || "start",
+      inline: opts.inline || "nearest",
+    });
+    return true;
+  }
+
+  let recordScrollReturnOrigin = () => {};
+  let clearScrollReturnOrigin = () => {};
+  let scrollPageToTop = (fromKeyboard) => {
+    window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+    if (fromKeyboard) {
+      document.getElementById("top")?.focus({ preventScroll: true });
+    }
+  };
+
   /* Apple-Style Scroll-Driven 3D Stage Physics Across All Stages */
   function initHeroScrollPhysics() {
     const allStages = Array.from(
@@ -4512,9 +4548,31 @@
         if (targetEl) {
           e.preventDefault();
           const isSkip = anchor.classList.contains("skip-link");
-          targetEl.scrollIntoView({ behavior: isSkip ? "auto" : "smooth" });
-          if (isSkip && typeof targetEl.focus === "function") {
-            targetEl.focus({ preventScroll: true });
+          const isTopLink = href === "#top";
+          if (!isSkip && !isTopLink) {
+            if (href.startsWith("#project-")) {
+              const label = anchor.closest("#showcase-jumpgate")
+                ? "Back to Jumpgate"
+                : anchor.closest("#showcase-algo-studio")
+                  ? "Back to Algo Studio"
+                  : anchor.closest("#showcase-agent-tracer")
+                    ? "Back to Agent Tracer"
+                    : "Back";
+              recordScrollReturnOrigin(label, window.scrollY || 0, targetEl);
+            } else if (anchor.closest("#publications")) {
+              recordScrollReturnOrigin("Back to Research", window.scrollY || 0, targetEl);
+            }
+          }
+          if (anchor.closest(".nav-links, .nav-brand")) {
+            clearScrollReturnOrigin();
+          }
+          if (isTopLink && !isSkip) {
+            scrollPageToTop(e.detail === 0);
+          } else {
+            scrollToTarget(targetEl, { instant: isSkip });
+            if (isSkip && typeof targetEl.focus === "function") {
+              targetEl.focus({ preventScroll: true });
+            }
           }
         }
       });
@@ -4563,6 +4621,7 @@
     const activeBtn = document.querySelector(".filter-btn.active");
     syncSlidingPill(bar, pill, activeBtn);
     renderProjects(true);
+    queueSharedScrollFrame();
   }
 
   function setProjectsView(mode, animate) {
@@ -4595,6 +4654,7 @@
     try {
       localStorage.setItem("eliaslim_projects_view_pref", nextMode);
     } catch (_) {}
+    queueSharedScrollFrame();
   }
 
   function initProjectsViewSwitcher() {
@@ -4659,6 +4719,15 @@
 
   function initNavHighlight() {
     const navDock = document.getElementById("nav-dock");
+    const mobileSectionEl = document.getElementById("nav-mobile-section");
+    const mobileSectionLabels = {
+      top: "Profile",
+      journey: "Experience",
+      featured: "Featured",
+      projects: "All projects",
+      publications: "Research",
+      stack: "Toolkit",
+    };
     const links = Array.from(document.querySelectorAll(".nav-link"));
     const sections = Array.from(document.querySelectorAll("[data-section-target]"));
 
@@ -4713,6 +4782,14 @@
       links.forEach((l) => {
         l.classList.toggle("active", l.getAttribute("data-section") === activeSectionId);
       });
+      if (mobileSectionEl) {
+        const nextText = mobileSectionLabels[activeSectionId] || "Profile";
+        if (mobileSectionEl.textContent !== nextText) {
+          mobileSectionEl.textContent = nextText;
+        }
+        const showLabel = (window.scrollY || window.pageYOffset || 0) > 140;
+        mobileSectionEl.classList.toggle("is-visible", showLabel);
+      }
       updateNavGlidePill();
     }
 
@@ -4735,7 +4812,7 @@
         manualOverrideTimer = window.setTimeout(() => {
           manualSectionOverride = null;
           scheduleNavSync();
-        }, 720);
+        }, prefersReducedMotion() ? 60 : 720);
         syncTopNav();
       });
     });
@@ -5150,6 +5227,13 @@
       const shouldInert = Boolean(topModal && modal !== topModal);
       if ("inert" in modal) modal.inert = shouldInert;
     });
+    ["featured-subnav", "back-to-top-btn", "scroll-return-chip"].forEach((id) => {
+      const ctrl = document.getElementById(id);
+      if (ctrl && "inert" in ctrl) {
+        ctrl.inert = Boolean(topModal);
+      }
+    });
+    queueSharedScrollFrame();
   }
 
   function initModalFocusTrap() {
@@ -5308,41 +5392,47 @@
         },
       },
       {
+        title: "Scroll to Top",
+        sub: "Return to the top of the portfolio (or press [ and ] to step sections)",
+        badge: "Section",
+        action: () => scrollPageToTop(false),
+      },
+      {
         title: "Jump to Profile & Background",
         sub: "Google Cloud, Grab, A*STAR Research, Glasgow & SIT",
         badge: "Section",
-        action: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }),
+        action: () => document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Jump to Experience, Hackathons & Education",
         sub: "Google, Grab, A*STAR, 4x Hackathon Honours & 4,000+ Trained",
         badge: "Section",
-        action: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }),
+        action: () => document.getElementById("journey")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Jump to Featured Demos",
         sub: "Agent Tracer, Jumpgate, Algo Studio, and Battery Conformal Prediction",
         badge: "Section",
-        action: () => document.getElementById("featured")?.scrollIntoView({ behavior: "smooth" }),
+        action: () => document.getElementById("featured")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Jump to All Projects",
         sub: "Browse and filter repositories in Showcase, Grid, or List view",
         badge: "Section",
-        action: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }),
+        action: () => document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Jump to Peer-Reviewed Research",
         sub: "IEEE Xplore papers and BibTeX citations",
         badge: "Section",
         action: () =>
-          document.getElementById("publications")?.scrollIntoView({ behavior: "smooth" }),
+          document.getElementById("publications")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Jump to Technical Toolkit",
         sub: "Filter projects by language, framework, or cloud stack",
         badge: "Section",
-        action: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }),
+        action: () => document.getElementById("stack")?.scrollIntoView({ behavior: getScrollBehavior() }),
       },
       {
         title: "Toggle Light / Dark Theme",
@@ -5362,7 +5452,7 @@
         badge: "Filter",
         action: () => {
           setFilterCategory("agentic");
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
         },
       },
       {
@@ -5371,7 +5461,7 @@
         badge: "Filter",
         action: () => {
           setFilterCategory("fullstack");
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
         },
       },
       {
@@ -5380,7 +5470,7 @@
         badge: "Filter",
         action: () => {
           setFilterCategory("ml");
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
         },
       },
       {
@@ -5475,8 +5565,8 @@
         answer:
           "Elias is a Customer Engineer at Google Singapore (Apr 2026 to present), architecting secure Cloud Run and Gemini platform systems, winning 1st Place at Google's AI Agent Lab Hackathon, and training 4,000+ engineers across GovTech, DBS, NTU, and A*STAR.",
         actions: [
-          { label: "View Google Cloud Tab", run: () => { document.querySelector('[data-about-tab="google"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
-          { label: "Experience Timeline", run: () => document.getElementById("journey")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "View Google Cloud Tab", run: () => { document.querySelector('[data-about-tab="google"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() }); } },
+          { label: "Experience Timeline", run: () => document.getElementById("journey")?.scrollIntoView({ behavior: getScrollBehavior() }) },
         ],
       },
       {
@@ -5485,7 +5575,7 @@
         answer:
           "At Grab Singapore (Jan to Mar 2026), Elias built high-throughput Golang microservices for real-time fraud detection across petabyte-scale risk pipelines with dynamic runtime feature flags and rate limits.",
         actions: [
-          { label: "View Grab Tab", run: () => { document.querySelector('[data-about-tab="grab"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
+          { label: "View Grab Tab", run: () => { document.querySelector('[data-about-tab="grab"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() }); } },
           { label: "Inspect Multi-Cloud App", run: () => openCloserLookModal("multi-cloud-serverless") },
         ],
       },
@@ -5504,7 +5594,7 @@
         answer:
           "Elias created Antigravity Agent Tracer (1st Place, Google AI Agent Lab Hackathon) and Antigravity Harness, turning raw multi-agent logs into a real-time step visualiser with live 200k-token context tracking.",
         actions: [
-          { label: "Open Agent Tracer Stage", run: () => document.getElementById("showcase-agent-tracer")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open Agent Tracer Stage", run: () => document.getElementById("showcase-agent-tracer")?.scrollIntoView({ behavior: getScrollBehavior() }) },
           { label: "Inspect Architecture", run: () => openCloserLookModal("agent-tracer") },
         ],
       },
@@ -5514,7 +5604,7 @@
         answer:
           "Jumpgate is a co-built dual-VPC Terraform landing zone linking Cloud Run workloads privately to the Gemini platform, cutting setup from 4 to 6 weeks to under 3 minutes, passing 36/36 network posture and egress checks, and supporting $3.5M in deals ($2.0M ARR).",
         actions: [
-          { label: "Open Jumpgate Showcase", run: () => document.getElementById("showcase-jumpgate")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open Jumpgate Showcase", run: () => document.getElementById("showcase-jumpgate")?.scrollIntoView({ behavior: getScrollBehavior() }) },
           { label: "Read Overview Repo", run: () => window.open("https://github.com/elim316/jumpgate-architecture-overview", "_blank", "noopener,noreferrer") },
         ],
       },
@@ -5524,7 +5614,7 @@
         answer:
           "Algo Studio is Elias's open-source 120-day coding interview coach running Python 3 and SQLite 3 offline in browser WebAssembly (Pyodide), featuring 286 problems, 596 hidden edge cases, an AST heap visualiser, and 60/60 verified tests.",
         actions: [
-          { label: "Open Algo Studio Showcase", run: () => document.getElementById("showcase-algo-studio")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open Algo Studio Showcase", run: () => document.getElementById("showcase-algo-studio")?.scrollIntoView({ behavior: getScrollBehavior() }) },
           { label: "Open Live App", run: () => window.open("https://elim316.github.io/algo-studio/", "_blank", "noopener,noreferrer") },
         ],
       },
@@ -5534,8 +5624,8 @@
         answer:
           "Elias published two papers in IEEE Xplore, including first-author research from A*STAR (APSIPA ASC 2025) achieving 95.2% empirical coverage and 0.012 calibration error for battery health forecasting with SHAP and LIME explanations.",
         actions: [
-          { label: "Open Research Sandbox", run: () => document.getElementById("showcase-uq-xai")?.scrollIntoView({ behavior: "smooth" }) },
-          { label: "View Publications", run: () => document.getElementById("publications")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Open Research Sandbox", run: () => document.getElementById("showcase-uq-xai")?.scrollIntoView({ behavior: getScrollBehavior() }) },
+          { label: "View Publications", run: () => document.getElementById("publications")?.scrollIntoView({ behavior: getScrollBehavior() }) },
         ],
       },
       {
@@ -5544,7 +5634,7 @@
         answer:
           "4x hackathon award winner: 1st Place at Google AI Agent Lab Hackathon 2026 (Agent Tracer), 2nd Place Overall at NUS LifeHack 2025 (EduVerse), Overall Best (Intermediate) and Most Impactful at AI Singapore 2024, and Semifinalist at DSTA BrainHack 2024 (TIL-AI).",
         actions: [
-          { label: "View Honours Grid", run: () => document.getElementById("leadership-strip")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "View Honours Grid", run: () => document.getElementById("leadership-strip")?.scrollIntoView({ behavior: getScrollBehavior() }) },
         ],
       },
       {
@@ -5554,7 +5644,7 @@
           "Alongside Google Cloud (Cloud Run, Cloud Batch, IAM, VPC), Elias builds cloud-portable systems with Terraform, AWS serverless resources, Cloudflare Workers, Docker, Supabase PostgreSQL RLS, and GitHub Actions CI/CD.",
         actions: [
           { label: "Inspect Multi-Cloud App", run: () => openCloserLookModal("multi-cloud-serverless") },
-          { label: "View Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "View Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: getScrollBehavior() }) },
         ],
       },
       {
@@ -5563,7 +5653,7 @@
         answer:
           "Primary languages: Python, Go, TypeScript, JavaScript, SQL, and Kotlin. Frameworks and platforms: Google Cloud, AWS, Terraform, PyTorch, React, Next.js, Svelte, Pyodide WASM, and Docker.",
         actions: [
-          { label: "Jump to Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Jump to Toolkit", run: () => document.getElementById("stack")?.scrollIntoView({ behavior: getScrollBehavior() }) },
         ],
       },
       {
@@ -5572,7 +5662,7 @@
         answer:
           "BSc (Hons) Computer Science (Second Upper Class) from the University of Glasgow and Singapore Institute of Technology (SIT), with published IEEE Xplore research in ML uncertainty and software engineering teamwork.",
         actions: [
-          { label: "View Education Tab", run: () => { document.querySelector('[data-about-tab="beyond"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }); } },
+          { label: "View Education Tab", run: () => { document.querySelector('[data-about-tab="beyond"]')?.click(); document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() }); } },
         ],
       },
       {
@@ -5591,7 +5681,7 @@
         answer:
           "Based in Singapore (GMT+8). Reach out directly on LinkedIn or explore public repositories on GitHub (@elim316).",
         actions: [
-          { label: "Jump to Connect Card", run: () => document.getElementById("closing-cta")?.scrollIntoView({ behavior: "smooth" }) },
+          { label: "Jump to Connect Card", run: () => document.getElementById("closing-cta")?.scrollIntoView({ behavior: getScrollBehavior() }) },
           { label: "Open LinkedIn", run: () => window.open("https://linkedin.com/in/eliaslim", "_blank", "noopener,noreferrer") },
         ],
       },
@@ -6810,7 +6900,7 @@
       if (autoScrollLockTimer) clearTimeout(autoScrollLockTimer);
       setActiveStageUi(clampedIdx, false);
       resetStageReadTimer(false);
-      targetEl.scrollIntoView({ behavior: "smooth" });
+      targetEl.scrollIntoView({ behavior: getScrollBehavior() });
 
       if (shouldNarrate) {
         playPayload(getTargetVoicePayload(), true);
@@ -6838,7 +6928,7 @@
         return;
       }
       stopAllNarration();
-      document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
     });
 
     const stageReadCache = new Map();
@@ -6986,7 +7076,7 @@
       if (!nextTargetEl) return;
 
       isAutoScrolling = true;
-      nextTargetEl.scrollIntoView({ behavior: "smooth" });
+      nextTargetEl.scrollIntoView({ behavior: getScrollBehavior() });
       setTimeout(() => {
         isAutoScrolling = false;
         lastTickTs = performance.now();
@@ -7118,7 +7208,7 @@
         if (activeStageIdx < stageConfigs.length - 1) {
           scrollToStageIndex(activeStageIdx + 1, false);
         } else {
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
         }
       });
     }
@@ -7366,12 +7456,14 @@
           .map((t) => t.trim())
           .filter(Boolean);
 
+        const originY = window.scrollY || window.pageYOffset || 0;
         allSkillChips.forEach((c) => c.classList.toggle("is-active", c === chip));
         setFilterCategory(cat, true);
 
         const projectsSection = document.getElementById("projects");
         if (projectsSection) {
-          projectsSection.scrollIntoView({ behavior: "smooth" });
+          recordScrollReturnOrigin("Back to Toolkit", originY, projectsSection);
+          scrollToTarget(projectsSection);
         }
 
         requestAnimationFrame(() => {
@@ -7393,8 +7485,13 @@
     document.querySelectorAll(".skill-chip[data-skill-jump]").forEach((chip) => {
       chip.addEventListener("click", () => {
         const target = chip.getAttribute("data-skill-jump") || "";
+        const originY = window.scrollY || window.pageYOffset || 0;
         allSkillChips.forEach((c) => c.classList.toggle("is-active", c === chip));
-        if (target) applyDeepLinkHash(target, true);
+        if (target) {
+          const destId = target.replace(/^#/, "").replace(/^about-.*$/, "about").replace(/^projects-.*$/, "projects");
+          recordScrollReturnOrigin("Back to Toolkit", originY, document.getElementById(destId));
+          applyDeepLinkHash(target, true);
+        }
       });
     });
 
@@ -7407,7 +7504,7 @@
         if (["all", "agentic", "fullstack", "ml"].includes(cat)) {
           setFilterCategory(cat);
           if (shouldScroll) {
-            document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById("projects")?.scrollIntoView({ behavior: getScrollBehavior() });
           }
         }
       } else if (clean.startsWith("about-")) {
@@ -7417,7 +7514,7 @@
         if (tabBtn) {
           tabBtn.click();
           if (shouldScroll) {
-            document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() });
           }
         }
       } else if (clean.startsWith("inspect-")) {
@@ -7431,7 +7528,7 @@
       } else {
         const targetEl = document.getElementById(clean);
         if (targetEl && shouldScroll) {
-          targetEl.scrollIntoView({ behavior: "smooth" });
+          targetEl.scrollIntoView({ behavior: getScrollBehavior() });
         }
       }
     }
@@ -7492,6 +7589,45 @@
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
           document.getElementById("closer-prev-btn")?.click();
+        }
+        return;
+      }
+
+      if (!isTyping && !e.metaKey && !e.ctrlKey && !e.altKey && (e.key === "]" || e.key === "[")) {
+        const filmOpen = document.getElementById("film-modal-backdrop")?.classList.contains("is-open");
+        if (closerOpen || filmOpen) return;
+        const stopIds = [
+          "hero-reel-stage",
+          "about",
+          "journey",
+          "showcase-agent-tracer",
+          "showcase-jumpgate",
+          "showcase-algo-studio",
+          "showcase-uq-xai",
+          "connect-pocket-stage",
+          "projects",
+          "publications",
+          "stack",
+        ];
+        const stops = stopIds.map((id) => document.getElementById(id)).filter(Boolean);
+        if (stops.length === 0) return;
+        e.preventDefault();
+        if (e.key === "]") {
+          const next = stops.find((el) => el.getBoundingClientRect().top > 120);
+          if (next) scrollToTarget(next);
+        } else {
+          let prev = null;
+          for (let i = stops.length - 1; i >= 0; i -= 1) {
+            if (stops[i].getBoundingClientRect().top < 40) {
+              prev = stops[i];
+              break;
+            }
+          }
+          if (prev) {
+            scrollToTarget(prev);
+          } else if ((window.scrollY || 0) > 120) {
+            scrollPageToTop(false);
+          }
         }
         return;
       }
@@ -7572,7 +7708,7 @@
       if (programmaticTimer) clearTimeout(programmaticTimer);
       track.scrollTo({
         left: targetLeft,
-        behavior: "smooth",
+        behavior: getScrollBehavior(),
       });
       programmaticTimer = setTimeout(() => {
         isProgrammaticScroll = false;
@@ -7649,12 +7785,12 @@
           const chap = targetSel.replace("#about-", "");
           const tabBtn = document.querySelector(`[data-about-tab="${chap}"]`);
           if (tabBtn) tabBtn.click();
-          document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
+          document.getElementById("about")?.scrollIntoView({ behavior: getScrollBehavior() });
           return;
         }
         const targetEl = document.querySelector(targetSel);
         if (targetEl) {
-          targetEl.scrollIntoView({ behavior: "smooth" });
+          targetEl.scrollIntoView({ behavior: getScrollBehavior() });
         }
       });
     });
@@ -8448,6 +8584,9 @@
         if (didDrag) return;
         e.stopPropagation();
         const sel = btn.getAttribute("data-phone-target") || "#about";
+        if (sel.startsWith("#") && !sel.startsWith("#inspect-")) {
+          recordScrollReturnOrigin("Back to Connect", window.scrollY || 0, document.querySelector(sel));
+        }
         diveIntoTarget(sel);
       });
     });
@@ -8477,6 +8616,186 @@
 
     onViewportScroll(updateProgress);
     updateProgress();
+  }
+
+  function initScrollQoL() {
+    const topBtn = document.getElementById("back-to-top-btn");
+    const footerTopBtn = document.getElementById("footer-back-to-top");
+    const subnav = document.getElementById("featured-subnav");
+    const subnavCount = document.getElementById("featured-subnav-count");
+    const subnavLinks = subnav ? Array.from(subnav.querySelectorAll(".featured-subnav-link")) : [];
+    const featEl = document.getElementById("featured");
+    const featStops = subnavLinks
+      .map((a) => ({
+        link: a,
+        el: document.getElementById(a.getAttribute("data-featured-id") || ""),
+      }))
+      .filter((item) => Boolean(item.el));
+    const returnChip = document.getElementById("scroll-return-chip");
+    const returnGoBtn = document.getElementById("scroll-return-go");
+    const returnDismissBtn = document.getElementById("scroll-return-dismiss");
+    const returnLabelEl = document.getElementById("scroll-return-label");
+    const dockEl = document.getElementById("apple-stage-dock");
+
+    let lastY = window.scrollY || window.pageYOffset || 0;
+    let upAccum = 0;
+    let downAccum = 0;
+    let showOnUp = false;
+    let returnOrigin = null;
+    let returnGuardUntil = 0;
+
+    function isAnyModalOpen() {
+      return Boolean(
+        document.querySelector(
+          ".closer-look-backdrop.is-open, .cmd-backdrop.is-open, .film-modal-backdrop.is-open"
+        )
+      );
+    }
+
+    function setReturnChipVisible(visible) {
+      if (!returnChip) return;
+      returnChip.classList.toggle("is-visible", visible);
+      returnChip.setAttribute("aria-hidden", visible ? "false" : "true");
+      if (returnGoBtn) returnGoBtn.tabIndex = visible ? 0 : -1;
+      if (returnDismissBtn) returnDismissBtn.tabIndex = visible ? 0 : -1;
+    }
+
+    clearScrollReturnOrigin = () => {
+      returnOrigin = null;
+      setReturnChipVisible(false);
+    };
+
+    recordScrollReturnOrigin = (label, originY, targetEl) => {
+      const destY =
+        targetEl && typeof targetEl.getBoundingClientRect === "function"
+          ? targetEl.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0)
+          : -1;
+      if (destY >= 0 && Math.abs(destY - originY) < 400) return;
+      returnOrigin = { label: label || "Back", y: Math.max(0, Math.round(originY)) };
+      returnGuardUntil = performance.now() + 1400;
+      if (returnLabelEl) returnLabelEl.textContent = returnOrigin.label;
+      queueSharedScrollFrame();
+    };
+
+    scrollPageToTop = (fromKeyboard) => {
+      clearScrollReturnOrigin();
+      window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+      try {
+        if (window.location.hash) {
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (_) {}
+      if (fromKeyboard) {
+        document.getElementById("top")?.focus({ preventScroll: true });
+      }
+    };
+
+    if (topBtn) {
+      topBtn.addEventListener("click", (e) => scrollPageToTop(e.detail === 0));
+    }
+    if (footerTopBtn) {
+      footerTopBtn.addEventListener("click", (e) => scrollPageToTop(e.detail === 0));
+    }
+    if (returnGoBtn) {
+      returnGoBtn.addEventListener("click", () => {
+        if (!returnOrigin) return;
+        const targetY = returnOrigin.y;
+        clearScrollReturnOrigin();
+        window.scrollTo({ top: targetY, behavior: getScrollBehavior() });
+      });
+    }
+    if (returnDismissBtn) {
+      returnDismissBtn.addEventListener("click", clearScrollReturnOrigin);
+    }
+
+    function syncScrollQoL() {
+      const y = window.scrollY || window.pageYOffset || 0;
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.max(0, Math.min(1, y / maxScroll));
+      const modalOpen = isAnyModalOpen();
+      const dockVisible = Boolean(dockEl && !dockEl.classList.contains("is-hidden"));
+
+      const dy = y - lastY;
+      lastY = y;
+      if (dy < -1) {
+        upAccum += -dy;
+        downAccum = 0;
+        if (upAccum >= 48) showOnUp = true;
+      } else if (dy > 1) {
+        downAccum += dy;
+        upAccum = 0;
+        if (downAccum >= 24) showOnUp = false;
+      }
+      if (y <= 360) {
+        showOnUp = false;
+        upAccum = 0;
+      }
+
+      if (topBtn) {
+        const nearBottom = ratio >= 0.72 || maxScroll - y <= 480;
+        const showTop = !modalOpen && !dockVisible && y > 560 && (nearBottom || showOnUp);
+        topBtn.classList.toggle("is-visible", showTop);
+        topBtn.setAttribute("aria-hidden", showTop ? "false" : "true");
+        topBtn.tabIndex = showTop ? 0 : -1;
+      }
+
+      if (returnOrigin) {
+        if (performance.now() > returnGuardUntil && Math.abs(y - returnOrigin.y) < 240) {
+          returnOrigin = null;
+          setReturnChipVisible(false);
+        } else {
+          setReturnChipVisible(!modalOpen && !dockVisible);
+        }
+      }
+
+      if (subnav && featEl && featStops.length > 0) {
+        const featRect = featEl.getBoundingClientRect();
+        const inFeatured = !modalOpen && featRect.top <= 96 && featRect.bottom >= 160;
+        subnav.classList.toggle("is-visible", inFeatured);
+        subnav.setAttribute("aria-hidden", inFeatured ? "false" : "true");
+        let activeIdx = 0;
+        if (inFeatured) {
+          for (let i = 0; i < featStops.length; i += 1) {
+            if (featStops[i].el.getBoundingClientRect().top <= 160) {
+              activeIdx = i;
+            }
+          }
+          if (subnavCount) {
+            const txt = `${activeIdx + 1} / ${featStops.length}`;
+            if (subnavCount.textContent !== txt) subnavCount.textContent = txt;
+          }
+        }
+        for (let i = 0; i < featStops.length; i += 1) {
+          const isAct = inFeatured && i === activeIdx;
+          const lnk = featStops[i].link;
+          lnk.classList.toggle("active", isAct);
+          lnk.tabIndex = inFeatured ? 0 : -1;
+          if (isAct) {
+            lnk.setAttribute("aria-current", "location");
+          } else {
+            lnk.removeAttribute("aria-current");
+          }
+        }
+      }
+    }
+
+    if (dockEl && typeof MutationObserver === "function") {
+      new MutationObserver(() => queueSharedScrollFrame()).observe(dockEl, {
+        attributes: true,
+        attributeFilter: ["class"],
+      });
+    }
+
+    if (typeof ResizeObserver === "function") {
+      const ro = new ResizeObserver(() => queueSharedScrollFrame());
+      ["projects-grid", "publications", "featured"].forEach((id) => {
+        const node = document.getElementById(id);
+        if (node) ro.observe(node);
+      });
+    }
+
+    onViewportScroll(syncScrollQoL);
+    syncScrollQoL();
   }
 
   /* Apple Cinema Lightbox Modal (Watch the Film) */
@@ -8889,7 +9208,7 @@
       });
 
       if (activeBtn && chapterBar && chapterBar.scrollWidth > chapterBar.clientWidth + 4) {
-        activeBtn.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+        activeBtn.scrollIntoView({ behavior: getScrollBehavior(), block: "nearest", inline: "nearest" });
       }
 
       if (liveCta) {
@@ -9366,6 +9685,7 @@
     updateFilterCounts();
     renderProjects();
     initScrollProgressHairline();
+    initScrollQoL();
     initIphoneStudioIntro();
     initAboutConsole();
     initFlagshipSandboxes();
