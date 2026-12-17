@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261216b" />
+  <link rel="stylesheet" href="styles.css?v=20261217a" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -1469,6 +1469,12 @@
               >
                 <span>Launch app &#8599;</span>
               </a>
+              <button type="button" class="apple-text-link showcase-inline-btn" id="algo-watch-film-btn">
+                <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                </svg>
+                <span>Watch film (0:42)</span>
+              </button>
               <a
                 href="https://github.com/elim316/algo-studio"
                 target="_blank"
@@ -1493,6 +1499,9 @@
                     <button type="button" class="browser-tab active" data-algo-tab="demo" role="tab" aria-selected="true">
                       <span>Walkthrough</span>
                     </button>
+                    <button type="button" class="browser-tab" data-algo-tab="film" role="tab" aria-selected="false">
+                      <span>Product film</span>
+                    </button>
                     <button type="button" class="browser-tab" data-algo-tab="runtime" role="tab" aria-selected="false">
                       <span>AST &amp; runtime</span>
                     </button>
@@ -1503,6 +1512,19 @@
                   <div class="tracer-film-bar-actions" id="algo-demo-bar-actions">
                     <button type="button" class="tracer-film-bar-btn" id="algo-demo-toggle-btn" aria-pressed="false" aria-label="Pause Algo Studio preview loop">
                       <span id="algo-demo-toggle-label">Pause</span>
+                    </button>
+                  </div>
+                  <div class="tracer-film-bar-actions" id="algo-film-bar-actions" hidden>
+                    <button type="button" class="tracer-film-bar-btn" id="algo-inline-mute-btn" hidden aria-label="Unmute Algo Studio product film">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3.2 4.8 5.8H2.5v4.4h2.3L8 12.8V3.2Z"></path>
+                        <path d="m11 6 3 4"></path>
+                        <path d="m14 6-3 4"></path>
+                      </svg>
+                      <span>Unmute</span>
+                    </button>
+                    <button type="button" class="tracer-film-bar-btn tracer-film-skip-btn" id="algo-inline-skip-btn">
+                      <span>Skip to runtime &#8594;</span>
                     </button>
                   </div>
                 </div>
@@ -1533,7 +1555,56 @@
                       </div>
                     </div>
 
-                    <!-- Tab 2: 4-Step AST & WebAssembly Runtime -->
+                    <!-- Tab 2: Inline Product Film with Handoff to Runtime -->
+                    <div class="about-scene tracer-film-scene" data-algo-scene="film">
+                      <div class="tracer-film-stage" id="algo-film-stage">
+                        <video
+                          id="algo-inline-video"
+                          class="tracer-film-video"
+                          playsinline
+                          webkit-playsinline
+                          controlslist="nodownload noremoteplayback"
+                          disablepictureinpicture
+                          disableremoteplayback
+                          preload="none"
+                          poster="video/algo-studio-film-poster.jpg?v=20261217a"
+                          aria-label="Algo Studio 42-second keynote product film"
+                        >
+                          <source data-src="video/algo-studio-film.mp4?v=20261217a" type="video/mp4" />
+                          <track kind="captions" src="video/algo-studio-film.vtt?v=20261217a" srclang="en" label="English" />
+                        </video>
+                        <button
+                          type="button"
+                          class="tracer-film-play-cover"
+                          id="algo-inline-play-btn"
+                          aria-label="Play Algo Studio product film with sound"
+                        >
+                          <span class="tracer-film-play-circle" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                              <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                            </svg>
+                          </span>
+                          <span class="tracer-film-play-caption">Play film (0:42)</span>
+                        </button>
+                        <div class="tracer-film-handoff" id="algo-film-handoff" role="status" aria-live="polite" hidden>
+                          <h3 class="tracer-handoff-title">Explore the runtime.</h3>
+                          <p class="tracer-handoff-desc">Step through the Pyodide WebAssembly execution pipeline, AST tracer, and offline sync stages inside this card.</p>
+                          <div class="tracer-handoff-progress" aria-hidden="true">
+                            <span class="tracer-handoff-progress-fill" id="algo-handoff-progress-fill"></span>
+                          </div>
+                          <div class="tracer-handoff-actions">
+                            <button type="button" class="apple-pill solid" id="algo-handoff-try-btn">
+                              <span>Try AST &amp; runtime &#8594;</span>
+                            </button>
+                            <button type="button" class="apple-pill outline" id="algo-handoff-replay-btn">
+                              <span>Replay film</span>
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Tab 3: 4-Step AST & WebAssembly Runtime -->
                     <div class="about-scene" data-algo-scene="runtime">
                       <div class="algo-panel-wrap">
                         <div class="algo-runtime-grid" role="group" aria-label="Algo Studio runtime pipeline stages">
@@ -1566,7 +1637,7 @@
                       </div>
                     </div>
 
-                    <!-- Tab 3: Curriculum & Tests Breakdown -->
+                    <!-- Tab 4: Curriculum & Tests Breakdown -->
                     <div class="about-scene" data-algo-scene="metrics">
                       <div class="algo-panel-wrap">
                         <ul class="algo-spec-list">
@@ -1604,7 +1675,7 @@
 
                     <div class="about-pane-actions">
                       <button type="button" class="apple-text-link about-next-tab-btn" id="algo-next-tab-btn">
-                        <span id="algo-next-tab-label">Next tab: AST &amp; runtime &#8594;</span>
+                        <span id="algo-next-tab-label">Next tab: Product film &#8594;</span>
                       </button>
                       <a href="https://elim316.github.io/algo-studio/" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Open live app &#8599;</a>
                     </div>
@@ -2680,6 +2751,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261216b"></script>
+  <script src="app.js?v=20261217a"></script>
 </body>
 </html>
