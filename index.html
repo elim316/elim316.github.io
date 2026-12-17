@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261217a" />
+  <link rel="stylesheet" href="styles.css?v=20261217b" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -1704,6 +1704,12 @@
               >
                 <span>Launch sandbox &#8599;</span>
               </a>
+              <button type="button" class="apple-text-link showcase-inline-btn" id="uq-watch-film-btn">
+                <svg class="brand-icon film-play-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                </svg>
+                <span>Watch film (0:48)</span>
+              </button>
               <a
                 href="https://github.com/elim316/UQ-XAI-battery-analytics"
                 target="_blank"
@@ -1730,7 +1736,10 @@
               <div class="hardware-bezel browser-window-bezel">
                 <div class="bezel-top-bar browser-top-bar">
                   <div class="browser-tab-strip" role="tablist" aria-label="Battery confidence level tabs">
-                    <button type="button" class="browser-tab active" data-uq-tab="sandbox" role="tab" aria-selected="true">
+                    <button type="button" class="browser-tab active" data-uq-tab="film" role="tab" aria-selected="true">
+                      <span>Product film</span>
+                    </button>
+                    <button type="button" class="browser-tab" data-uq-tab="sandbox" role="tab" aria-selected="false">
                       <span>Interactive lab</span>
                     </button>
                     <button type="button" class="browser-tab" data-uq-tab="aci" role="tab" aria-selected="false">
@@ -1738,6 +1747,19 @@
                     </button>
                     <button type="button" class="browser-tab" data-uq-tab="overview" role="tab" aria-selected="false">
                       <span>Pipeline</span>
+                    </button>
+                  </div>
+                  <div class="tracer-film-bar-actions" id="uq-film-bar-actions">
+                    <button type="button" class="tracer-film-bar-btn" id="uq-inline-mute-btn" hidden aria-label="Unmute Battery UQ and XAI product film">
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 3.2 4.8 5.8H2.5v4.4h2.3L8 12.8V3.2Z"></path>
+                        <path d="m11 6 3 4"></path>
+                        <path d="m14 6-3 4"></path>
+                      </svg>
+                      <span>Unmute</span>
+                    </button>
+                    <button type="button" class="tracer-film-bar-btn tracer-film-skip-btn" id="uq-inline-skip-btn">
+                      <span>Skip to lab &#8594;</span>
                     </button>
                   </div>
                 </div>
@@ -1754,8 +1776,57 @@
                 </div>
 
                 <div class="about-svg-stage">
-                  <!-- Tab 1: Interactive Digital Twin Curve & 4-Method XAI Attribution Lab (Active by Default) -->
-                  <div class="about-scene tracer-sandbox-scene has-mobile-card is-active" data-uq-scene="sandbox">
+                  <!-- Tab 1: Inline Product Film with Handoff to Interactive Lab (Active by Default) -->
+                  <div class="about-scene tracer-film-scene is-active" data-uq-scene="film">
+                    <div class="tracer-film-stage" id="uq-film-stage">
+                      <video
+                        id="uq-inline-video"
+                        class="tracer-film-video"
+                        playsinline
+                        webkit-playsinline
+                        controlslist="nodownload noremoteplayback"
+                        disablepictureinpicture
+                        disableremoteplayback
+                        preload="none"
+                        poster="video/research-film-poster.jpg?v=20261217b"
+                        aria-label="Battery UQ and XAI 48-second keynote product film"
+                      >
+                        <source data-src="video/research-film.mp4?v=20261217b" type="video/mp4" />
+                        <track kind="captions" src="video/research-film.vtt?v=20261217b" srclang="en" label="English" />
+                      </video>
+                      <button
+                        type="button"
+                        class="tracer-film-play-cover"
+                        id="uq-inline-play-btn"
+                        aria-label="Play Battery UQ and XAI product film with sound"
+                      >
+                        <span class="tracer-film-play-circle" aria-hidden="true">
+                          <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor">
+                            <path d="M4.2 2.8a.9.9 0 0 1 1.36-.77l8.2 5.2a.9.9 0 0 1 0 1.54l-8.2 5.2A.9.9 0 0 1 4.2 13.2V2.8z"></path>
+                          </svg>
+                        </span>
+                        <span class="tracer-film-play-caption">Play film (0:48)</span>
+                      </button>
+                      <div class="tracer-film-handoff" id="uq-film-handoff" role="status" aria-live="polite" hidden>
+                        <h3 class="tracer-handoff-title">Explore the live lab.</h3>
+                        <p class="tracer-handoff-desc">Adjust confidence bands, switch between McMaster and Oxford cells, and inspect four-method XAI attributions directly inside this card.</p>
+                        <div class="tracer-handoff-progress" aria-hidden="true">
+                          <span class="tracer-handoff-progress-fill" id="uq-handoff-progress-fill"></span>
+                        </div>
+                        <div class="tracer-handoff-actions">
+                          <button type="button" class="apple-pill solid" id="uq-handoff-try-btn">
+                            <span>Try live lab &#8594;</span>
+                          </button>
+                          <button type="button" class="apple-pill outline" id="uq-handoff-replay-btn">
+                            <span>Replay film</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Tab 2: Interactive Digital Twin Curve & 4-Method XAI Attribution Lab (Deferred Load) -->
+                  <div class="about-scene tracer-sandbox-scene has-mobile-card" data-uq-scene="sandbox">
                     <div class="mobile-sandbox-card">
                       <img src="thumb-battery-uq.jpg?v=20261214b" alt="Preview of Battery Health degradation and uncertainty chart" class="mobile-sandbox-thumb" width="960" height="540" loading="lazy" decoding="async" draggable="false" />
                       <p class="mobile-sandbox-title">Interactive battery health digital twin and XAI lab</p>
@@ -1772,7 +1843,6 @@
                       class="tracer-sandbox-frame"
                       loading="lazy"
                       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
-                      src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
                       data-src="sandbox/uq-battery/index.html?embed=1&amp;v=20261130e"
                       title="Interactive Battery UQ and XAI Digital Twin"
                     ></iframe>
@@ -1870,7 +1940,7 @@
                 </div>
 
                 <p class="about-live-story" id="uq-live-story">
-                  Interactive digital twin plotting CNN State-of-Health forecasts alongside calibrated Adaptive Conformal Inference safety bands and 4-method XAI sensor attributions.
+                  Watch the 48-second overview film right inside this card, then explore the interactive battery digital twin.
                 </p>
 
                 <div class="browser-single-footer">
@@ -1882,7 +1952,7 @@
 
                   <div class="about-pane-actions">
                     <button type="button" class="apple-text-link about-next-tab-btn" id="uq-next-tab-btn">
-                      <span id="uq-next-tab-label">Next tab: Conformal calibration &#8594;</span>
+                      <span id="uq-next-tab-label">Next tab: Interactive lab &#8594;</span>
                     </button>
                     <a href="sandbox/uq-battery/index.html" target="_blank" rel="noopener noreferrer" class="apple-text-link about-scroll-pill">Full sandbox &#8599;</a>
                   </div>
@@ -2751,6 +2821,6 @@
     </div>
   </footer>
 
-  <script src="app.js?v=20261217a"></script>
+  <script src="app.js?v=20261217b"></script>
 </body>
 </html>
