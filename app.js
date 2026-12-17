@@ -1783,6 +1783,9 @@
           if (typeof pauseAlgoInlineFilm === "function") {
             pauseAlgoInlineFilm();
           }
+          if (typeof pauseUqInlineFilm === "function") {
+            pauseUqInlineFilm();
+          }
         }
         inlinePendingPlay = false;
         inlinePendingWithSound = withSound;
@@ -2014,6 +2017,7 @@
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
           if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           updateInlineFilmUi();
         });
       }
@@ -2050,6 +2054,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
             if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2061,6 +2066,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
             if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateInlineFilmUi();
         });
@@ -2381,26 +2387,33 @@
     const fUq = document.getElementById("flagship-uq-sandbox");
     if (fUq) {
       const uqTabMeta = {
+        film: {
+          title: "BATTERY UQ & XAI KEYNOTE FILM (0:48)",
+          readout: "APSIPA ASC 2025",
+          story:
+            "Watch the 48-second overview film right inside this card, then explore the interactive battery digital twin.",
+          nextLabel: "Next tab: Interactive lab \u2192",
+        },
         sandbox: {
           title: "INTERACTIVE BATTERY UQ & XAI DIGITAL TWIN (MCMASTER & OXFORD)",
           readout: "95.2% Verified Coverage",
           story:
             "Interactive digital twin plotting CNN State-of-Health forecasts alongside calibrated Adaptive Conformal Inference safety bands and 4-method XAI sensor attributions.",
-          nextLabel: "Next tab: Conformal Calibration (ACI) \u2192",
+          nextLabel: "Next tab: Conformal calibration \u2192",
         },
         aci: {
           title: "CONFORMAL CALIBRATION ARCHITECTURE (MC DROPOUT + SENSOR NOISE)",
           readout: "0.012 ECE (95.2% PICP)",
           story:
             "Fuses Monte Carlo Dropout epistemic variance with aleatoric sensor uncertainty via Adaptive Conformal Inference to preserve guaranteed 95.2% empirical coverage under cell drift.",
-          nextLabel: "Next tab: Pipeline Overview \u2192",
+          nextLabel: "Next tab: Pipeline \u2192",
         },
         overview: {
           title: "END-TO-END UQ & 4-METHOD XAI PIPELINE OVERVIEW",
           readout: "SHAP R\u00b2 = 0.94 Stability",
           story:
             "Rather than outputting a blind single guess, the model wraps every battery health forecast in a verified 95.2% confidence band and highlights voltage and heat impact.",
-          nextLabel: "Next tab: Interactive UQ & XAI Lab \u2192",
+          nextLabel: "Next tab: Product film \u2192",
         },
       };
 
@@ -2451,12 +2464,178 @@
       const uOvBubbleDesc = document.getElementById("uq-bubble-desc");
       const uOvBubbleNextBtn = document.getElementById("uq-bubble-next-btn");
       const uOvBubbleNextLabel = document.getElementById("uq-bubble-next-label");
+      const uFilmStage = document.getElementById("uq-film-stage");
+      const uInlineVideo = document.getElementById("uq-inline-video");
+      const uInlinePlayBtn = document.getElementById("uq-inline-play-btn");
+      const uFilmBarActions = document.getElementById("uq-film-bar-actions");
+      const uInlineMuteBtn = document.getElementById("uq-inline-mute-btn");
+      const uInlineSkipBtn = document.getElementById("uq-inline-skip-btn");
+      const uHandoffEl = document.getElementById("uq-film-handoff");
+      const uHandoffFill = document.getElementById("uq-handoff-progress-fill");
+      const uHandoffTryBtn = document.getElementById("uq-handoff-try-btn");
+      const uHandoffReplayBtn = document.getElementById("uq-handoff-replay-btn");
+      const uReduced =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      const uTabOrder = ["sandbox", "aci", "overview"];
+      const uTabOrder = ["film", "sandbox", "aci", "overview"];
       let uTabIdx = 0;
       const ciOrder = ["90", "95", "99"];
       let ciIdx = 0;
       let isUqBubbleClosed = false;
+      let uFilmSrcLoaded = false;
+      let uFinishedOrSkipped = false;
+      let uHandoffOpen = false;
+      let uPendingPlay = false;
+      let uPendingWithSound = true;
+      let uHandoffTimer = 0;
+      let uExitTimer = 0;
+
+      if (uInlineVideo) {
+        uInlineVideo.defaultMuted = false;
+        uInlineVideo.muted = false;
+        uInlineVideo.playsInline = true;
+        uInlineVideo.disablePictureInPicture = true;
+        if (uInlineVideo.controlsList && typeof uInlineVideo.controlsList.add === "function") {
+          uInlineVideo.controlsList.add("nodownload", "noremoteplayback");
+        }
+      }
+
+      const ensureUqFilmLoaded = () => {
+        if (!uInlineVideo || uFilmSrcLoaded) return;
+        const srcEl = uInlineVideo.querySelector("source[data-src]");
+        const targetSrc = srcEl ? srcEl.getAttribute("data-src") : uInlineVideo.getAttribute("data-src");
+        if (!targetSrc) return;
+        uFilmSrcLoaded = true;
+        uInlineVideo.preload = "auto";
+        if (srcEl) {
+          srcEl.setAttribute("src", targetSrc);
+        } else {
+          uInlineVideo.setAttribute("src", targetSrc);
+        }
+        uInlineVideo.load();
+      };
+
+      const hideUqCaptionsByDefault = () => {
+        if (!uInlineVideo || !uInlineVideo.textTracks) return;
+        for (let i = 0; i < uInlineVideo.textTracks.length; i += 1) {
+          uInlineVideo.textTracks[i].mode = "disabled";
+        }
+      };
+
+      const updateUqFilmUi = () => {
+        if (!uInlineVideo) return;
+        const playing = !uInlineVideo.paused && !uInlineVideo.ended;
+        const atStart = uInlineVideo.currentTime <= 0.25 || uInlineVideo.ended;
+        if (uInlinePlayBtn) {
+          uInlinePlayBtn.hidden = playing || uHandoffOpen || !atStart;
+        }
+        if (uInlineMuteBtn) {
+          uInlineMuteBtn.hidden = !playing || !uInlineVideo.muted || uHandoffOpen;
+        }
+        if (uInlineSkipBtn) {
+          uInlineSkipBtn.hidden = uHandoffOpen;
+        }
+      };
+
+      const clearUqHandoff = () => {
+        if (uHandoffTimer) {
+          clearTimeout(uHandoffTimer);
+          uHandoffTimer = 0;
+        }
+        if (uExitTimer) {
+          clearTimeout(uExitTimer);
+          uExitTimer = 0;
+        }
+        uHandoffOpen = false;
+        if (uHandoffEl) {
+          uHandoffEl.classList.remove("is-visible", "is-exiting");
+          uHandoffEl.hidden = true;
+        }
+        if (uHandoffFill) {
+          uHandoffFill.classList.remove("is-counting");
+        }
+        updateUqFilmUi();
+      };
+
+      const pauseUqFilmInternal = () => {
+        if (!uInlineVideo) return;
+        uPendingPlay = false;
+        if (!uInlineVideo.paused) {
+          uInlineVideo.pause();
+        }
+        updateUqFilmUi();
+      };
+
+      pauseUqInlineFilm = pauseUqFilmInternal;
+
+      const startUqFilm = ({ withSound = true, fromStart = false } = {}) => {
+        if (!uInlineVideo) return;
+        clearUqHandoff();
+        ensureUqFilmLoaded();
+        hideUqCaptionsByDefault();
+        if (fromStart) {
+          try {
+            uInlineVideo.currentTime = 0;
+          } catch (_) {}
+        }
+        uInlineVideo.playsInline = true;
+        uInlineVideo.defaultMuted = !withSound;
+        uInlineVideo.muted = !withSound;
+        if (!withSound) {
+          uInlineVideo.setAttribute("muted", "");
+        } else {
+          uInlineVideo.removeAttribute("muted");
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+        }
+        uPendingPlay = false;
+        uPendingWithSound = withSound;
+        uInlineVideo.controls = true;
+        const p = uInlineVideo.play();
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            uPendingPlay = false;
+            updateUqFilmUi();
+          }).catch((err) => {
+            const errName = err && err.name ? err.name : "";
+            if (errName === "AbortError" && uTabOrder[uTabIdx] === "film" && !document.hidden) {
+              uPendingPlay = true;
+              return;
+            }
+            if (errName === "NotAllowedError" && withSound) {
+              uInlineVideo.muted = true;
+              uInlineVideo.setAttribute("muted", "");
+              const retry = uInlineVideo.play();
+              if (retry && typeof retry.catch === "function") {
+                retry.catch(() => {
+                  if (uInlineVideo.currentTime <= 0.25) uInlineVideo.controls = false;
+                  updateUqFilmUi();
+                });
+              }
+              updateUqFilmUi();
+              return;
+            }
+            if (uInlineVideo.currentTime <= 0.25) {
+              uInlineVideo.controls = false;
+            }
+            updateUqFilmUi();
+          });
+        }
+        updateUqFilmUi();
+      };
+
+      const ensureUqIframeLoaded = () => {
+        const embFrame = document.getElementById("uq-embedded-iframe");
+        if (embFrame && !embFrame.getAttribute("src") && embFrame.dataset.src) {
+          embFrame.setAttribute("src", embFrame.dataset.src);
+        } else {
+          const curTheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+          syncSandboxIframesTheme(curTheme);
+        }
+      };
 
       function selectUqTab(tabKey) {
         const cfg = uqTabMeta[tabKey];
@@ -2470,10 +2649,30 @@
         uScenes.forEach((sc) => {
           sc.classList.toggle("is-active", sc.getAttribute("data-uq-scene") === tabKey);
         });
+        const isFilm = tabKey === "film";
+        const isSandbox = tabKey === "sandbox";
+        if (uFilmBarActions) uFilmBarActions.hidden = !isFilm;
         if (uDiagHeader) {
-          uDiagHeader.style.display = tabKey === "sandbox" ? "none" : "";
+          uDiagHeader.style.display = isSandbox || isFilm ? "none" : "";
         }
-        if (tabKey === "overview") {
+        if (!isFilm) {
+          clearUqHandoff();
+          pauseUqFilmInternal();
+        } else if (uInlineVideo) {
+          clearUqHandoff();
+          if (uFinishedOrSkipped || uInlineVideo.ended) {
+            try {
+              uInlineVideo.currentTime = 0;
+            } catch (_) {}
+            uInlineVideo.controls = false;
+          } else if (uInlineVideo.currentTime <= 0.25) {
+            uInlineVideo.controls = false;
+          }
+          updateUqFilmUi();
+        }
+        if (isSandbox) {
+          ensureUqIframeLoaded();
+        } else if (tabKey === "overview") {
           requestAnimationFrame(() => selectUqLevel(ciOrder[ciIdx] || "90"));
         }
         if (fTitle) fTitle.textContent = cfg.title;
@@ -2481,6 +2680,35 @@
         if (uStory) uStory.textContent = cfg.story;
         if (uNextLabel) uNextLabel.textContent = cfg.nextLabel;
       }
+
+      const showUqHandoff = () => {
+        if (!uHandoffEl || uTabOrder[uTabIdx] !== "film") return;
+        clearUqHandoff();
+        uHandoffOpen = true;
+        if (uInlineVideo) uInlineVideo.controls = false;
+        uHandoffEl.hidden = false;
+        void uHandoffEl.offsetWidth;
+        updateUqFilmUi();
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (!uHandoffOpen) return;
+            uHandoffEl.classList.add("is-visible");
+            if (!uReduced && uHandoffFill) {
+              void uHandoffFill.offsetWidth;
+              uHandoffFill.classList.add("is-counting");
+              uHandoffTimer = window.setTimeout(() => {
+                if (!uHandoffOpen) return;
+                uHandoffEl.classList.add("is-exiting");
+                uExitTimer = window.setTimeout(() => {
+                  if (uTabOrder[uTabIdx] === "film") {
+                    selectUqTab("sandbox");
+                  }
+                }, 200);
+              }, 2400);
+            }
+          });
+        });
+      };
 
       if (switchUqSandboxBtn) {
         switchUqSandboxBtn.addEventListener("click", () => selectUqTab("sandbox"));
@@ -2494,9 +2722,101 @@
 
       if (uNextBtn) {
         uNextBtn.addEventListener("click", () => {
+          if (uTabOrder[uTabIdx] === "film") uFinishedOrSkipped = true;
           uTabIdx = (uTabIdx + 1) % uTabOrder.length;
           selectUqTab(uTabOrder[uTabIdx]);
         });
+      }
+
+      if (uInlinePlayBtn) {
+        uInlinePlayBtn.addEventListener("click", () => {
+          uFinishedOrSkipped = false;
+          startUqFilm({ withSound: true, fromStart: Boolean(uInlineVideo && uInlineVideo.ended) });
+        });
+      }
+      if (uInlineMuteBtn && uInlineVideo) {
+        uInlineMuteBtn.addEventListener("click", () => {
+          uInlineVideo.muted = false;
+          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          updateUqFilmUi();
+        });
+      }
+      if (uInlineSkipBtn) {
+        uInlineSkipBtn.addEventListener("click", () => {
+          uFinishedOrSkipped = true;
+          selectUqTab("sandbox");
+        });
+      }
+      if (uHandoffTryBtn) {
+        uHandoffTryBtn.addEventListener("click", () => {
+          selectUqTab("sandbox");
+        });
+      }
+      if (uHandoffReplayBtn && uInlineVideo) {
+        uHandoffReplayBtn.addEventListener("click", () => {
+          uFinishedOrSkipped = false;
+          startUqFilm({ withSound: !uInlineVideo.muted, fromStart: true });
+        });
+      }
+      if (uInlineVideo) {
+        uInlineVideo.addEventListener("loadedmetadata", hideUqCaptionsByDefault);
+        const retryPendingUqPlay = () => {
+          if (!uPendingPlay || uTabOrder[uTabIdx] !== "film" || document.hidden) return;
+          uPendingPlay = false;
+          startUqFilm({ withSound: uPendingWithSound, fromStart: false });
+        };
+        uInlineVideo.addEventListener("canplay", retryPendingUqPlay);
+        uInlineVideo.addEventListener("loadeddata", retryPendingUqPlay);
+        uInlineVideo.addEventListener("play", () => {
+          uPendingPlay = false;
+          uInlineVideo.controls = true;
+          if (!uInlineVideo.muted) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          }
+          updateUqFilmUi();
+        });
+        uInlineVideo.addEventListener("pause", updateUqFilmUi);
+        uInlineVideo.addEventListener("volumechange", () => {
+          if (!uInlineVideo.muted && !uInlineVideo.paused) {
+            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
+            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
+            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          }
+          updateUqFilmUi();
+        });
+        uInlineVideo.addEventListener("ended", () => {
+          uFinishedOrSkipped = true;
+          showUqHandoff();
+        });
+
+        const uObserveTarget = uFilmStage || fUq;
+        if (typeof IntersectionObserver === "function") {
+          const uFilmPauseObs = new IntersectionObserver(
+            (entries) => {
+              const entry = entries[entries.length - 1];
+              if (!entry) return;
+              if ((!entry.isIntersecting || entry.intersectionRatio < 0.05) && (!uInlineVideo.paused || uPendingPlay)) {
+                pauseUqFilmInternal();
+              }
+            },
+            { threshold: [0, 0.05] }
+          );
+          uFilmPauseObs.observe(uObserveTarget);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden && (!uInlineVideo.paused || uPendingPlay)) {
+            pauseUqFilmInternal();
+          }
+        });
+        updateUqFilmUi();
       }
 
       function selectUqLevel(key) {
@@ -2560,7 +2880,7 @@
         });
       });
       selectUqLevel("90");
-      selectUqTab("sandbox");
+      selectUqTab("film");
     }
 
     const fJumpgate = document.getElementById("flagship-jumpgate-sandbox");
@@ -2709,6 +3029,7 @@
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
           if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
         }
         jgPendingPlay = false;
         jgPendingWithSound = withSound;
@@ -3051,6 +3372,7 @@
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
           if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           updateJgFilmUi();
         });
       }
@@ -3087,6 +3409,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
             if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateJgFilmUi();
         });
@@ -3096,6 +3419,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
             if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateJgFilmUi();
         });
@@ -3348,6 +3672,7 @@
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
           if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
         }
         aPendingPlay = false;
         aPendingWithSound = withSound;
@@ -3523,6 +3848,7 @@
           if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
           if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
           if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           updateAlgoFilmUi();
         });
       }
@@ -3560,6 +3886,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateAlgoFilmUi();
         });
@@ -3569,6 +3896,7 @@
             if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
             if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
             if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
+            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
           }
           updateAlgoFilmUi();
         });
@@ -4578,6 +4906,7 @@
   let pauseTracerInlineFilm = () => {};
   let pauseJumpgateInlineFilm = () => {};
   let pauseAlgoInlineFilm = () => {};
+  let pauseUqInlineFilm = () => {};
 
   function applyTheme(theme) {
     const cleanTheme = theme === "dark" ? "dark" : "light";
@@ -5095,6 +5424,12 @@
         sub: "Play the 0:42 Algo Studio keynote film covering the Python Tutor step visualiser, hidden edge cases, Big-O plotting, and offline SQLite 3",
         badge: "0:42",
         action: () => openFilmModal("algo-studio"),
+      },
+      {
+        title: "Watch Battery Research Film",
+        sub: "Play the 0:48 Battery UQ and XAI keynote film covering black-box DNN monitoring, 90% confidence bands, SHAP explanations, and unseen Oxford cells",
+        badge: "0:48",
+        action: () => openFilmModal("research"),
       },
       {
         title: "Take a Closer Look: Architecture Inspector",
@@ -6365,6 +6700,9 @@
       if (typeof pauseAlgoInlineFilm === "function") {
         pauseAlgoInlineFilm();
       }
+      if (typeof pauseUqInlineFilm === "function") {
+        pauseUqInlineFilm();
+      }
 
       currentTrackDurationHint = Number(payload.durationSec) || 25;
       currentSentences = splitIntoSentences(payload.speechText || "");
@@ -6679,7 +7017,10 @@
           (Boolean(document.getElementById("algo-inline-video") && !document.getElementById("algo-inline-video").paused) ||
             Boolean(document.getElementById("algo-film-handoff") && !document.getElementById("algo-film-handoff").hidden))) ||
         (activeCfg?.id === "showcase-uq-xai" &&
-          document.querySelector('#showcase-uq-xai [data-uq-tab="sandbox"].active'))
+          (document.querySelector('#showcase-uq-xai [data-uq-tab="sandbox"].active') ||
+            (document.querySelector('#showcase-uq-xai [data-uq-tab="film"].active') &&
+              (Boolean(document.getElementById("uq-inline-video") && !document.getElementById("uq-inline-video").paused) ||
+                Boolean(document.getElementById("uq-film-handoff") && !document.getElementById("uq-film-handoff").hidden)))))
       ) {
         return true;
       }
@@ -8146,6 +8487,7 @@
     const tracerTriggerBtn = document.getElementById("tracer-watch-film-btn");
     const jgTriggerBtn = document.getElementById("jg-watch-film-btn");
     const algoTriggerBtn = document.getElementById("algo-watch-film-btn");
+    const uqTriggerBtn = document.getElementById("uq-watch-film-btn");
     const backdrop = document.getElementById("film-modal-backdrop");
     const sheetEl = document.getElementById("film-modal-sheet");
     const closeBtn = document.getElementById("film-modal-close-btn");
@@ -8407,6 +8749,64 @@
           },
         ],
       },
+      research: {
+        id: "research",
+        kicker: "RESEARCH LAUNCH FILM",
+        durationLabel: "0:48",
+        durationSec: 48.0,
+        title: "Battery UQ & XAI",
+        src: "video/research-film.mp4?v=20261217b",
+        poster: "video/research-film-poster.jpg?v=20261217b",
+        vtt: "video/research-film.vtt?v=20261217b",
+        resumeKey: "elias_research_film_resume_s",
+        chapters: [
+          {
+            id: "overview",
+            label: "Overview",
+            start: 0,
+            ctaLabel: "Open live sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+          {
+            id: "uq-band",
+            label: "UQ band",
+            start: 11.8,
+            ctaLabel: "Open live sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+          {
+            id: "xai-explain",
+            label: "XAI explain",
+            start: 22.9,
+            ctaLabel: "Open live sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+          {
+            id: "new-cells",
+            label: "New cells",
+            start: 31.7,
+            ctaLabel: "Open live sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+          {
+            id: "summary",
+            label: "Summary",
+            start: 38.2,
+            ctaLabel: "Open live sandbox",
+            ctaArrow: "\u2197",
+            ctaHref: "sandbox/uq-battery/index.html",
+            external: true,
+          },
+        ],
+      },
     };
 
     const SPEED_STEPS = [1, 1.25, 1.5];
@@ -8603,6 +9003,9 @@
       if (typeof pauseAlgoInlineFilm === "function") {
         pauseAlgoInlineFilm();
       }
+      if (typeof pauseUqInlineFilm === "function") {
+        pauseUqInlineFilm();
+      }
       pendingSeekTarget = null;
       const defaultTrigger =
         film.id === "agent-tracer"
@@ -8611,7 +9014,9 @@
             ? (jgTriggerBtn || heroTriggerBtn)
             : film.id === "algo-studio"
               ? (algoTriggerBtn || heroTriggerBtn)
-              : heroTriggerBtn;
+              : film.id === "research"
+                ? (uqTriggerBtn || heroTriggerBtn)
+                : heroTriggerBtn;
       lastTriggerEl = originEl || document.activeElement || defaultTrigger;
       const switchingFilm = loadedFilmId !== film.id;
       loadFilmIntoPlayer(film);
@@ -8692,6 +9097,9 @@
     }
     if (algoTriggerBtn) {
       algoTriggerBtn.addEventListener("click", () => open("algo-studio", algoTriggerBtn));
+    }
+    if (uqTriggerBtn) {
+      uqTriggerBtn.addEventListener("click", () => open("research", uqTriggerBtn));
     }
     if (closeBtn) {
       closeBtn.addEventListener("click", close);
