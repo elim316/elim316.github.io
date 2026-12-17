@@ -75,7 +75,7 @@
   <link rel="preload" href="fonts/SFProDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/SFProText-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" as="image" href="video/hero-ambient-poster.jpg?v=20261214b" />
-  <link rel="stylesheet" href="styles.css?v=20261217b" />
+  <link rel="stylesheet" href="styles.css?v=20261217c" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -87,6 +87,7 @@
         <span class="nav-monogram">EL</span>
         <span class="nav-brand-text">Elias Lim</span>
       </a>
+      <span class="nav-mobile-section" id="nav-mobile-section" aria-hidden="true"></span>
 
       <nav class="nav-links" id="nav-dock" aria-label="Primary Navigation">
         <a href="#about" class="nav-link active" data-section="top" id="nav-overview">Profile</a>
@@ -153,6 +154,18 @@
     </div>
     <div class="nav-scroll-progress" id="nav-scroll-progress" aria-hidden="true"></div>
   </header>
+
+  <nav class="featured-subnav" id="featured-subnav" aria-label="Featured projects quick jump" aria-hidden="true">
+    <div class="featured-subnav-inner">
+      <span class="featured-subnav-count" id="featured-subnav-count">1 / 4</span>
+      <div class="featured-subnav-links">
+        <a href="#showcase-agent-tracer" class="featured-subnav-link active" data-featured-id="showcase-agent-tracer" tabindex="-1">Tracer</a>
+        <a href="#showcase-jumpgate" class="featured-subnav-link" data-featured-id="showcase-jumpgate" tabindex="-1">Jumpgate</a>
+        <a href="#showcase-algo-studio" class="featured-subnav-link" data-featured-id="showcase-algo-studio" tabindex="-1">Algo</a>
+        <a href="#showcase-uq-xai" class="featured-subnav-link" data-featured-id="showcase-uq-xai" tabindex="-1">Research</a>
+      </div>
+    </div>
+  </nav>
 
   <main id="top" tabindex="-1">
     <!-- ======================================================================
@@ -2817,10 +2830,37 @@
           <svg class="brand-icon icon-scholar" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 2zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/></svg>
           <span>Google Scholar</span>
         </a>
+        <button type="button" class="footer-top-btn" id="footer-back-to-top" aria-label="Scroll back to top">
+          <span>Back to top</span>
+          <span aria-hidden="true">&#8593;</span>
+        </button>
       </div>
     </div>
   </footer>
 
-  <script src="app.js?v=20261217b"></script>
+  <div class="scroll-return-chip" id="scroll-return-chip" role="status" aria-live="polite" aria-hidden="true">
+    <button type="button" class="scroll-return-go" id="scroll-return-go" tabindex="-1">
+      <span aria-hidden="true">&#8592;</span>
+      <span id="scroll-return-label">Back</span>
+    </button>
+    <button type="button" class="scroll-return-dismiss" id="scroll-return-dismiss" aria-label="Dismiss return shortcut" tabindex="-1">&#215;</button>
+  </div>
+
+  <button
+    type="button"
+    class="back-to-top-btn"
+    id="back-to-top-btn"
+    aria-label="Scroll back to top"
+    title="Back to top"
+    aria-hidden="true"
+    tabindex="-1"
+  >
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 13V3"></path>
+      <path d="M3.8 7.2 8 3l4.2 4.2"></path>
+    </svg>
+  </button>
+
+  <script src="app.js?v=20261217c"></script>
 </body>
 </html>
