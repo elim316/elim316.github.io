@@ -1,69 +1,93 @@
 WEBVTT
 
 1
-00:00:00.140 --> 00:00:01.850
-81 percent battery health.
+00:00:00.200 --> 00:00:05.280
+When your phone shows 90 percent battery health, what does that mean, and how did it derive that number?
 
 2
-00:00:02.150 --> 00:00:04.180
-How sure is the AI, and why?
+00:00:05.780 --> 00:00:08.220
+Modern battery systems estimate it with an AI model.
 
 3
-00:00:04.460 --> 00:00:08.380
-Deep neural networks predict remaining battery state of health from sensor data,
+00:00:08.680 --> 00:00:10.680
+How sure is the AI, and why?
 
 4
-00:00:08.420 --> 00:00:09.940
-acting like a black box.
+00:00:11.150 --> 00:00:16.250
+Electric vehicles work the same way, using a deep neural network on voltage, current, and heat sensors,
 
 5
-00:00:10.220 --> 00:00:11.800
-We monitor it with two checks.
+00:00:16.350 --> 00:00:19.400
+except range, safety, and warranties depend on it.
 
 6
-00:00:12.000 --> 00:00:15.020
-First, uncertainty quantification, or UQ.
+00:00:19.950 --> 00:00:22.460
+Because that model is a black box, we add two checks.
 
 7
-00:00:15.320 --> 00:00:20.120
-At 90 percent, we are 90 percent sure true battery health falls inside this band,
+00:00:22.950 --> 00:00:27.320
+First, uncertainty quantification, or UQ.
 
 8
-00:00:20.280 --> 00:00:22.460
-warning early before the 80 percent limit.
+00:00:27.450 --> 00:00:31.700
+At 90 percent, we expect true battery health inside this shaded band 9 out of 10 times,
 
 9
-00:00:22.860 --> 00:00:25.700
-Second, explainable AI, or XAI.
+00:00:31.820 --> 00:00:35.040
+warning early before the 80 percent warranty and safety limit.
 
 10
-00:00:25.950 --> 00:00:29.020
-It opens the black box to show which sensors drove a drop,
+00:00:35.500 --> 00:00:40.950
+Second, explainable AI, or XAI, opens the black box to show which sensors drove a drop.
 
 11
-00:00:29.100 --> 00:00:30.720
-with SHAP leading four methods.
+00:00:41.100 --> 00:00:42.700
+We compared four methods.
 
 12
-00:00:31.650 --> 00:00:33.200
-Trained on McMaster cells,
+00:00:43.050 --> 00:00:46.100
+SHAP scores how much each sensor pushed health up or down.
 
 13
-00:00:33.300 --> 00:00:35.420
-tested on unseen Oxford batteries,
+00:00:46.550 --> 00:00:49.550
+Integrated Gradients traces sensitivity from a healthy cell.
 
 14
-00:00:35.550 --> 00:00:37.680
-the band adapts without retraining.
+00:00:50.200 --> 00:00:52.750
+Counterfactuals show the smallest change to recover.
 
 15
-00:00:38.200 --> 00:00:40.550
-Two datasets, four explainability methods,
+00:00:53.250 --> 00:00:56.200
+And LIME fits a simple local rule around one reading.
 
 16
-00:00:40.650 --> 00:00:43.420
-published as first author in IEEE Xplore.
+00:00:56.750 --> 00:00:58.280
+SHAP ranked best overall.
 
 17
-00:00:43.800 --> 00:00:46.380
+00:00:58.800 --> 00:01:02.150
+We trained on McMaster University's public battery lab dataset,
+
+18
+00:01:02.350 --> 00:01:05.600
+then tested on completely unseen Oxford University batteries.
+
+19
+00:01:05.800 --> 00:01:07.880
+The band adapts without costly retraining.
+
+20
+00:01:08.400 --> 00:01:16.100
+What do those numbers mean? On average, the estimate stays within 1.2 percentage points of true health, so a real 81 percent battery reads 80 to 82.
+
+21
+00:01:16.850 --> 00:01:26.650
+On our 90 percent safety range, true health landed inside 91.2 percent of the time on McMaster cells, and 89.8 percent on unseen Oxford cells, right on our 9 in 10 promise,
+
+22
+00:01:26.800 --> 00:01:28.930
+published as first author in IEEE Xplore.
+
+23
+00:01:29.550 --> 00:01:32.110
 Battery health. Quantified and explained.
