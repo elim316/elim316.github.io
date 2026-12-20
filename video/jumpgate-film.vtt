@@ -5,49 +5,49 @@ WEBVTT
 Four to six weeks of setup
 
 2
-00:00:01.950 --> 00:00:03.550
-keep AI stuck in the pilot stage.
+00:00:01.950 --> 00:00:03.780
+keeps AI stuck in the pilot stage.
 
 3
-00:00:03.920 --> 00:00:04.720
+00:00:04.100 --> 00:00:04.850
 Meet Jumpgate.
 
 4
-00:00:05.020 --> 00:00:08.200
-A co-built agent vending machine and secure landing zone.
+00:00:05.050 --> 00:00:11.150
+A co-built agent vending machine that builds both the AI agent and its IM8-compliant cloud infrastructure.
 
 5
-00:00:08.500 --> 00:00:12.100
-Describe what you need. Jumpgate generates Python ADK code,
+00:00:11.550 --> 00:00:15.800
+Describe what you need. Jumpgate generates the Python ADK agent,
 
 6
-00:00:12.150 --> 00:00:15.650
-checks it with an LLM judge, and isolates its identity.
+00:00:15.900 --> 00:00:21.680
+checks it with an LLM judge, and provisions its IM8-compliant infrastructure and isolated identity automatically.
 
 7
-00:00:16.400 --> 00:00:18.700
-It lands in a dual-VPC network.
+00:00:22.000 --> 00:00:25.800
+It lands in a dual-VPC network behind Cloud Armor WAF.
 
 8
-00:00:18.800 --> 00:00:21.400
-Private Service Connect guards Gemini calls.
+00:00:25.900 --> 00:00:31.560
+Private Service Connect guards Gemini calls, while non-bypassable Secure Web Proxy blocks unapproved egress.
 
 9
-00:00:21.500 --> 00:00:25.050
-Secure Web Proxy blocks unapproved egress and bypasses.
+00:00:32.000 --> 00:00:36.200
+Mapped to Singapore's IM8 technical controls,
 
 10
-00:00:25.800 --> 00:00:28.450
-Mapped to Singapore's IM8 controls,
+00:00:36.300 --> 00:00:40.970
+36 automated checks and non-root pinned containers verify every guardrail before handover.
 
 11
-00:00:28.550 --> 00:00:31.700
-36 automated checks verify every guardrail before handover.
+00:00:41.450 --> 00:00:46.800
+Under three minutes to deploy, 36 checks passed, and $3.5M in deals,
 
 12
-00:00:32.050 --> 00:00:37.650
-Under three minutes to deploy, 36 checks passed, and $3.5M in deals.
+00:00:46.900 --> 00:00:50.970
+including $2.0M in annual recurring revenue across healthcare, transport, and hospitality.
 
 13
-00:00:37.920 --> 00:00:40.150
+00:00:51.500 --> 00:00:53.640
 Jumpgate. Safe by default.
