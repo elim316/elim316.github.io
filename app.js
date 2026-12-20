@@ -1560,10 +1560,10 @@
 
       const tracerTabMeta = {
         film: {
-          label: "AGENT TRACER PRODUCT FILM (0:42)",
-          readout: "0:42 narrated film",
+          label: "AGENT TRACER PRODUCT FILM (0:48)",
+          readout: "0:48 narrated film",
           story:
-            "Watch the 42-second product film right inside this card, then transition straight into the live interactive sandbox.",
+            "Watch the 48-second product film right inside this card, then transition straight into the live interactive sandbox.",
           nextLabel: "Next tab: Interactive sandbox \u2192",
         },
         sandbox: {
@@ -2388,10 +2388,10 @@
     if (fUq) {
       const uqTabMeta = {
         film: {
-          title: "BATTERY UQ & XAI KEYNOTE FILM (0:48)",
+          title: "BATTERY UQ & XAI KEYNOTE FILM (1:34)",
           readout: "APSIPA ASC 2025",
           story:
-            "Watch the 48-second overview film right inside this card, then explore the interactive battery digital twin.",
+            "Watch the 94-second overview film right inside this card, then explore the interactive battery digital twin.",
           nextLabel: "Next tab: Interactive lab \u2192",
         },
         sandbox: {
@@ -2897,7 +2897,7 @@
           nextLabel: "Next tab: Product film \u2192",
         },
         film: {
-          story: "Watch the 42-second Jumpgate film right inside this card, then return straight to the interactive dual-VPC topology.",
+          story: "Watch the 55-second Jumpgate film right inside this card, then return straight to the interactive dual-VPC topology.",
           nextLabel: "Next tab: 36/36 checks \u2192",
         },
         checks: {
@@ -3561,7 +3561,7 @@
           nextLabel: "Next tab: Product film \u2192",
         },
         film: {
-          story: "Watch the 42-second Algo Studio film right inside this card, then inspect the WebAssembly runtime and AST pipeline.",
+          story: "Watch the 50-second Algo Studio film right inside this card, then inspect the WebAssembly runtime and AST pipeline.",
           nextLabel: "Next tab: AST & runtime \u2192",
         },
         runtime: {
@@ -5499,26 +5499,26 @@
       },
       {
         title: "Watch Agent Tracer Launch Film",
-        sub: "Play the 0:42 Antigravity Agent Tracer keynote film with chapter jumps and live diff reveal",
-        badge: "0:42",
+        sub: "Play the 0:48 Antigravity Agent Tracer keynote film with chapter jumps, verbatim quotes, and 9 health rules",
+        badge: "0:48",
         action: () => openFilmModal("agent-tracer"),
       },
       {
         title: "Watch Jumpgate Launch Film",
-        sub: "Play the 0:42 Project Jumpgate keynote film covering the agent builder, dual-VPC network, and 36/36 IM8-mapped checks",
-        badge: "0:42",
+        sub: "Play the 0:55 Project Jumpgate keynote film covering the agent and IM8 infrastructure builder, dual-VPC WAF, and 36/36 checks",
+        badge: "0:55",
         action: () => openFilmModal("jumpgate"),
       },
       {
         title: "Watch Algo Studio Launch Film",
-        sub: "Play the 0:42 Algo Studio keynote film covering the Python Tutor step visualiser, hidden edge cases, Big-O plotting, and offline SQLite 3",
-        badge: "0:42",
+        sub: "Play the 0:50 Algo Studio keynote film covering the step visualiser, hidden edge cases, Big-O plotting, and $0-backend WebAssembly",
+        badge: "0:50",
         action: () => openFilmModal("algo-studio"),
       },
       {
         title: "Watch Battery Research Film",
-        sub: "Play the 0:48 Battery UQ and XAI keynote film covering black-box DNN monitoring, 90% confidence bands, SHAP explanations, and unseen Oxford cells",
-        badge: "0:48",
+        sub: "Play the 1:34 Battery UQ and XAI keynote film from phone 90% health to EV batteries, 4 XAI methods, and plain-English results",
+        badge: "1:34",
         action: () => openFilmModal("research"),
       },
       {
@@ -8897,12 +8897,12 @@
       "agent-tracer": {
         id: "agent-tracer",
         kicker: "AGENT TRACER LAUNCH FILM",
-        durationLabel: "0:42",
-        durationSec: 42.0,
+        durationLabel: "0:48",
+        durationSec: 48.0,
         title: "Antigravity Agent Tracer",
-        src: "video/agent-tracer-film.mp4?v=20261215f",
-        poster: "video/agent-tracer-film-poster.jpg?v=20261215f",
-        vtt: "video/agent-tracer-film.vtt?v=20261215f",
+        src: "video/agent-tracer-film.mp4?v=20261220a",
+        poster: "video/agent-tracer-film-poster.jpg?v=20261220a",
+        vtt: "video/agent-tracer-film.vtt?v=20261220a",
         resumeKey: "elias_tracer_film_resume_s",
         chapters: [
           {
@@ -8917,7 +8917,7 @@
           {
             id: "timeline",
             label: "Timeline",
-            start: 8.5,
+            start: 8.8,
             ctaLabel: "Try Agent Tracer Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/agent-tracer/index.html",
@@ -8926,7 +8926,7 @@
           {
             id: "diff",
             label: "Code diff",
-            start: 15.5,
+            start: 15.6,
             ctaLabel: "Try Agent Tracer Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/agent-tracer/index.html",
@@ -8935,7 +8935,7 @@
           {
             id: "views",
             label: "Three views",
-            start: 22.0,
+            start: 21.8,
             ctaLabel: "Try Agent Tracer Sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/agent-tracer/index.html",
@@ -8944,7 +8944,7 @@
           {
             id: "metrics",
             label: "Metrics",
-            start: 30.0,
+            start: 31.1,
             ctaLabel: "View Agent Tracer Repo",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/Antigravity-Agent-Tracer-Plugin",
@@ -8955,12 +8955,12 @@
       jumpgate: {
         id: "jumpgate",
         kicker: "JUMPGATE LAUNCH FILM",
-        durationLabel: "0:42",
-        durationSec: 42.0,
+        durationLabel: "0:55",
+        durationSec: 55.0,
         title: "Project Jumpgate",
-        src: "video/jumpgate-film.mp4?v=20261216b",
-        poster: "video/jumpgate-film-poster.jpg?v=20261216b",
-        vtt: "video/jumpgate-film.vtt?v=20261216b",
+        src: "video/jumpgate-film.mp4?v=20261220a",
+        poster: "video/jumpgate-film-poster.jpg?v=20261220a",
+        vtt: "video/jumpgate-film.vtt?v=20261220a",
         resumeKey: "elias_jumpgate_film_resume_s",
         chapters: [
           {
@@ -8974,8 +8974,8 @@
           },
           {
             id: "builder",
-            label: "Agent builder",
-            start: 7.4,
+            label: "Agent + IM8 builder",
+            start: 7.2,
             ctaLabel: "Architecture overview",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
@@ -8984,7 +8984,7 @@
           {
             id: "topology",
             label: "Dual-VPC",
-            start: 15.9,
+            start: 19.8,
             ctaLabel: "Architecture overview",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
@@ -8993,7 +8993,7 @@
           {
             id: "checks",
             label: "IM8 checks",
-            start: 25.9,
+            start: 31.6,
             ctaLabel: "Architecture overview",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
@@ -9002,7 +9002,7 @@
           {
             id: "outcomes",
             label: "Outcomes",
-            start: 31.8,
+            start: 42.5,
             ctaLabel: "Architecture overview",
             ctaArrow: "\u2197",
             ctaHref: "https://github.com/elim316/jumpgate-architecture-overview",
@@ -9013,12 +9013,12 @@
       "algo-studio": {
         id: "algo-studio",
         kicker: "ALGO STUDIO LAUNCH FILM",
-        durationLabel: "0:42",
-        durationSec: 42.0,
+        durationLabel: "0:50",
+        durationSec: 50.0,
         title: "Algo Studio",
-        src: "video/algo-studio-film.mp4?v=20261217a",
-        poster: "video/algo-studio-film-poster.jpg?v=20261217a",
-        vtt: "video/algo-studio-film.vtt?v=20261217a",
+        src: "video/algo-studio-film.mp4?v=20261220a",
+        poster: "video/algo-studio-film-poster.jpg?v=20261220a",
+        vtt: "video/algo-studio-film.vtt?v=20261220a",
         resumeKey: "elias_algo_film_resume_s",
         chapters: [
           {
@@ -9033,7 +9033,7 @@
           {
             id: "visualiser",
             label: "Visualiser",
-            start: 7.4,
+            start: 10.6,
             ctaLabel: "Launch live app",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
@@ -9042,7 +9042,7 @@
           {
             id: "edge-cases",
             label: "Edge cases",
-            start: 16.0,
+            start: 20.7,
             ctaLabel: "Launch live app",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
@@ -9051,7 +9051,7 @@
           {
             id: "tracks-sql",
             label: "Tracks & SQL",
-            start: 24.8,
+            start: 29.0,
             ctaLabel: "Launch live app",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
@@ -9060,7 +9060,7 @@
           {
             id: "metrics",
             label: "Metrics",
-            start: 31.6,
+            start: 38.4,
             ctaLabel: "Launch live app",
             ctaArrow: "\u2197",
             ctaHref: "https://elim316.github.io/algo-studio/",
@@ -9071,17 +9071,17 @@
       research: {
         id: "research",
         kicker: "RESEARCH LAUNCH FILM",
-        durationLabel: "0:48",
-        durationSec: 48.0,
+        durationLabel: "1:34",
+        durationSec: 94.0,
         title: "Battery UQ & XAI",
-        src: "video/research-film.mp4?v=20261217b",
-        poster: "video/research-film-poster.jpg?v=20261217b",
-        vtt: "video/research-film.vtt?v=20261217b",
+        src: "video/research-film.mp4?v=20261220a",
+        poster: "video/research-film-poster.jpg?v=20261220a",
+        vtt: "video/research-film.vtt?v=20261220a",
         resumeKey: "elias_research_film_resume_s",
         chapters: [
           {
             id: "overview",
-            label: "Overview",
+            label: "Phone to EV",
             start: 0,
             ctaLabel: "Open live sandbox",
             ctaArrow: "\u2197",
@@ -9091,7 +9091,7 @@
           {
             id: "uq-band",
             label: "UQ band",
-            start: 11.8,
+            start: 22.7,
             ctaLabel: "Open live sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
@@ -9099,8 +9099,8 @@
           },
           {
             id: "xai-explain",
-            label: "XAI explain",
-            start: 22.9,
+            label: "4 XAI methods",
+            start: 35.5,
             ctaLabel: "Open live sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
@@ -9108,8 +9108,8 @@
           },
           {
             id: "new-cells",
-            label: "New cells",
-            start: 31.7,
+            label: "University labs",
+            start: 58.7,
             ctaLabel: "Open live sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
@@ -9117,8 +9117,8 @@
           },
           {
             id: "summary",
-            label: "Summary",
-            start: 38.2,
+            label: "Plain results",
+            start: 69.5,
             ctaLabel: "Open live sandbox",
             ctaArrow: "\u2197",
             ctaHref: "sandbox/uq-battery/index.html",
