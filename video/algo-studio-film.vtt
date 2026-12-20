@@ -5,45 +5,49 @@ WEBVTT
 A test score tells you what failed.
 
 2
-00:00:02.050 --> 00:00:03.600
+00:00:02.050 --> 00:00:03.590
 Never the steps inside.
 
 3
-00:00:03.880 --> 00:00:05.350
+00:00:03.900 --> 00:00:05.370
 Meet Algo Studio.
 
 4
-00:00:05.550 --> 00:00:08.360
-An offline coding interview workbench in WebAssembly.
+00:00:05.600 --> 00:00:09.650
+An offline coding interview workbench running Python and SQLite in WebAssembly,
 
 5
-00:00:08.600 --> 00:00:11.450
-Write Python right in your browser.
+00:00:09.750 --> 00:00:12.730
+with zero backend servers or cold starts.
 
 6
-00:00:11.550 --> 00:00:15.600
-Step line by line as stack frames, heap pointers, and hash maps update live.
+00:00:13.100 --> 00:00:17.500
+Step line by line as stack frames, heap pointers, and hash maps update live,
 
 7
-00:00:16.050 --> 00:00:19.650
-Hidden edge cases catch tricky traps before you submit.
+00:00:17.600 --> 00:00:20.410
+so you see exactly why code breaks.
 
 8
-00:00:19.750 --> 00:00:24.350
-Then empirical Big-O plotting and a 20-criterion rubric grade your solution.
+00:00:20.800 --> 00:00:23.600
+Hidden edge cases catch subtle bugs,
 
 9
-00:00:24.900 --> 00:00:27.900
-Follow the 120-day track, switch across six curated lists,
+00:00:23.700 --> 00:00:28.790
+while empirical Big-O plotting and a 20-criterion rubric flag slow solutions early.
 
 10
-00:00:28.000 --> 00:00:31.400
-and run live SQLite queries offline.
+00:00:29.200 --> 00:00:32.950
+Follow the 120-day track across six curated lists, run SQLite queries offline,
 
 11
-00:00:31.800 --> 00:00:37.800
-286 problems, 596 hidden edge cases, and zero backend servers.
+00:00:33.050 --> 00:00:37.230
+and sync progress privately via GitHub Gist.
 
 12
-00:00:38.150 --> 00:00:40.650
+00:00:37.650 --> 00:00:44.940
+286 problems, 596 hidden edge cases, 60 passing verification tests, and zero server cost.
+
+13
+00:00:45.550 --> 00:00:48.030
 Algo Studio. Practice without waiting.
