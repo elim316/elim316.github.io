@@ -1676,6 +1676,7 @@
       let inlineHandoffOpen = false;
       let inlinePendingPlay = false;
       let inlinePendingWithSound = true;
+      let inlinePlayToken = 0;
       let inlineHandoffTimer = 0;
       let inlineExitTimer = 0;
 
@@ -1749,6 +1750,7 @@
       function pauseInlineFilmInternal() {
         if (!tInlineVideo) return;
         inlinePendingPlay = false;
+        releaseVideoPlayback(tInlineVideo);
         if (!tInlineVideo.paused) {
           tInlineVideo.pause();
         }
@@ -1756,6 +1758,9 @@
       }
 
       pauseTracerInlineFilm = pauseInlineFilmInternal;
+      if (tInlineVideo) {
+        registerVideoController(tInlineVideo, pauseInlineFilmInternal, { ambient: false });
+      }
 
       function startInlineFilm({ withSound = true, fromStart = false } = {}) {
         if (!tInlineVideo) return;
@@ -1774,28 +1779,27 @@
           tInlineVideo.setAttribute("muted", "");
         } else {
           tInlineVideo.removeAttribute("muted");
-          if (typeof stopSharedNarrationFn === "function") {
-            stopSharedNarrationFn();
-          }
-          if (typeof pauseJumpgateInlineFilm === "function") {
-            pauseJumpgateInlineFilm();
-          }
-          if (typeof pauseAlgoInlineFilm === "function") {
-            pauseAlgoInlineFilm();
-          }
-          if (typeof pauseUqInlineFilm === "function") {
-            pauseUqInlineFilm();
-          }
         }
+        const playToken = claimVideoPlayback(tInlineVideo, { stopNarration: withSound });
+        inlinePlayToken = playToken;
         inlinePendingPlay = false;
         inlinePendingWithSound = withSound;
         tInlineVideo.controls = true;
         const p = tInlineVideo.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
+            if (!isCurrentVideoToken(tInlineVideo, playToken)) {
+              if (!tInlineVideo.paused) tInlineVideo.pause();
+              updateInlineFilmUi();
+              return;
+            }
             inlinePendingPlay = false;
             updateInlineFilmUi();
           }).catch((err) => {
+            if (!isCurrentVideoToken(tInlineVideo, playToken)) {
+              updateInlineFilmUi();
+              return;
+            }
             const errName = err && err.name ? err.name : "";
             if (errName === "AbortError" && tTabOrder[tTabIdx] === "film" && !document.hidden) {
               inlinePendingPlay = true;
@@ -1805,8 +1809,13 @@
               tInlineVideo.muted = true;
               tInlineVideo.setAttribute("muted", "");
               const retry = tInlineVideo.play();
-              if (retry && typeof retry.catch === "function") {
-                retry.catch(() => {
+              if (retry && typeof retry.then === "function") {
+                retry.then(() => {
+                  if (!isCurrentVideoToken(tInlineVideo, playToken)) {
+                    if (!tInlineVideo.paused) tInlineVideo.pause();
+                  }
+                  updateInlineFilmUi();
+                }).catch(() => {
                   if (tInlineVideo.currentTime <= 0.25) tInlineVideo.controls = false;
                   updateInlineFilmUi();
                 });
@@ -2041,21 +2050,20 @@
       if (tInlineVideo) {
         tInlineVideo.addEventListener("loadedmetadata", hideInlineCaptionsByDefault);
         const retryPendingInlinePlay = () => {
-          if (!inlinePendingPlay || tTabOrder[tTabIdx] !== "film" || document.hidden) return;
+          if (!inlinePendingPlay || !isCurrentVideoToken(tInlineVideo, inlinePlayToken) || tTabOrder[tTabIdx] !== "film" || document.hidden) return;
           inlinePendingPlay = false;
           startInlineFilm({ withSound: inlinePendingWithSound, fromStart: false });
         };
         tInlineVideo.addEventListener("canplay", retryPendingInlinePlay);
         tInlineVideo.addEventListener("loadeddata", retryPendingInlinePlay);
         tInlineVideo.addEventListener("play", () => {
+          if (tInlineVideo.paused) {
+            updateInlineFilmUi();
+            return;
+          }
           inlinePendingPlay = false;
           tInlineVideo.controls = true;
-          if (!tInlineVideo.muted) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
-          }
+          pauseOtherVideos(tInlineVideo, { stopNarration: !tInlineVideo.muted });
           updateInlineFilmUi();
         });
         tInlineVideo.addEventListener("pause", () => {
@@ -2063,10 +2071,7 @@
         });
         tInlineVideo.addEventListener("volumechange", () => {
           if (!tInlineVideo.muted && !tInlineVideo.paused) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
+            pauseOtherVideos(tInlineVideo, { stopNarration: true });
           }
           updateInlineFilmUi();
         });
@@ -2488,6 +2493,7 @@
       let uHandoffOpen = false;
       let uPendingPlay = false;
       let uPendingWithSound = true;
+      let uPlayToken = 0;
       let uHandoffTimer = 0;
       let uExitTimer = 0;
 
@@ -2561,6 +2567,7 @@
       const pauseUqFilmInternal = () => {
         if (!uInlineVideo) return;
         uPendingPlay = false;
+        releaseVideoPlayback(uInlineVideo);
         if (!uInlineVideo.paused) {
           uInlineVideo.pause();
         }
@@ -2568,6 +2575,9 @@
       };
 
       pauseUqInlineFilm = pauseUqFilmInternal;
+      if (uInlineVideo) {
+        registerVideoController(uInlineVideo, pauseUqFilmInternal, { ambient: false });
+      }
 
       const startUqFilm = ({ withSound = true, fromStart = false } = {}) => {
         if (!uInlineVideo) return;
@@ -2586,20 +2596,27 @@
           uInlineVideo.setAttribute("muted", "");
         } else {
           uInlineVideo.removeAttribute("muted");
-          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
         }
+        const playToken = claimVideoPlayback(uInlineVideo, { stopNarration: withSound });
+        uPlayToken = playToken;
         uPendingPlay = false;
         uPendingWithSound = withSound;
         uInlineVideo.controls = true;
         const p = uInlineVideo.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
+            if (!isCurrentVideoToken(uInlineVideo, playToken)) {
+              if (!uInlineVideo.paused) uInlineVideo.pause();
+              updateUqFilmUi();
+              return;
+            }
             uPendingPlay = false;
             updateUqFilmUi();
           }).catch((err) => {
+            if (!isCurrentVideoToken(uInlineVideo, playToken)) {
+              updateUqFilmUi();
+              return;
+            }
             const errName = err && err.name ? err.name : "";
             if (errName === "AbortError" && uTabOrder[uTabIdx] === "film" && !document.hidden) {
               uPendingPlay = true;
@@ -2609,8 +2626,13 @@
               uInlineVideo.muted = true;
               uInlineVideo.setAttribute("muted", "");
               const retry = uInlineVideo.play();
-              if (retry && typeof retry.catch === "function") {
-                retry.catch(() => {
+              if (retry && typeof retry.then === "function") {
+                retry.then(() => {
+                  if (!isCurrentVideoToken(uInlineVideo, playToken)) {
+                    if (!uInlineVideo.paused) uInlineVideo.pause();
+                  }
+                  updateUqFilmUi();
+                }).catch(() => {
                   if (uInlineVideo.currentTime <= 0.25) uInlineVideo.controls = false;
                   updateUqFilmUi();
                 });
@@ -2764,30 +2786,26 @@
       if (uInlineVideo) {
         uInlineVideo.addEventListener("loadedmetadata", hideUqCaptionsByDefault);
         const retryPendingUqPlay = () => {
-          if (!uPendingPlay || uTabOrder[uTabIdx] !== "film" || document.hidden) return;
+          if (!uPendingPlay || !isCurrentVideoToken(uInlineVideo, uPlayToken) || uTabOrder[uTabIdx] !== "film" || document.hidden) return;
           uPendingPlay = false;
           startUqFilm({ withSound: uPendingWithSound, fromStart: false });
         };
         uInlineVideo.addEventListener("canplay", retryPendingUqPlay);
         uInlineVideo.addEventListener("loadeddata", retryPendingUqPlay);
         uInlineVideo.addEventListener("play", () => {
+          if (uInlineVideo.paused) {
+            updateUqFilmUi();
+            return;
+          }
           uPendingPlay = false;
           uInlineVideo.controls = true;
-          if (!uInlineVideo.muted) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-          }
+          pauseOtherVideos(uInlineVideo, { stopNarration: !uInlineVideo.muted });
           updateUqFilmUi();
         });
         uInlineVideo.addEventListener("pause", updateUqFilmUi);
         uInlineVideo.addEventListener("volumechange", () => {
           if (!uInlineVideo.muted && !uInlineVideo.paused) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
+            pauseOtherVideos(uInlineVideo, { stopNarration: true });
           }
           updateUqFilmUi();
         });
@@ -2928,6 +2946,7 @@
       let jgHandoffOpen = false;
       let jgPendingPlay = false;
       let jgPendingWithSound = true;
+      let jgPlayToken = 0;
       let jgHandoffTimer = 0;
       let jgExitTimer = 0;
 
@@ -3001,6 +3020,7 @@
       const pauseJgFilmInternal = () => {
         if (!jgInlineVideo) return;
         jgPendingPlay = false;
+        releaseVideoPlayback(jgInlineVideo);
         if (!jgInlineVideo.paused) {
           jgInlineVideo.pause();
         }
@@ -3008,6 +3028,9 @@
       };
 
       pauseJumpgateInlineFilm = pauseJgFilmInternal;
+      if (jgInlineVideo) {
+        registerVideoController(jgInlineVideo, pauseJgFilmInternal, { ambient: false });
+      }
 
       const startJgFilm = ({ withSound = true, fromStart = false } = {}) => {
         if (!jgInlineVideo) return;
@@ -3026,20 +3049,27 @@
           jgInlineVideo.setAttribute("muted", "");
         } else {
           jgInlineVideo.removeAttribute("muted");
-          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-          if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
         }
+        const playToken = claimVideoPlayback(jgInlineVideo, { stopNarration: withSound });
+        jgPlayToken = playToken;
         jgPendingPlay = false;
         jgPendingWithSound = withSound;
         jgInlineVideo.controls = true;
         const p = jgInlineVideo.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
+            if (!isCurrentVideoToken(jgInlineVideo, playToken)) {
+              if (!jgInlineVideo.paused) jgInlineVideo.pause();
+              updateJgFilmUi();
+              return;
+            }
             jgPendingPlay = false;
             updateJgFilmUi();
           }).catch((err) => {
+            if (!isCurrentVideoToken(jgInlineVideo, playToken)) {
+              updateJgFilmUi();
+              return;
+            }
             const errName = err && err.name ? err.name : "";
             if (errName === "AbortError" && jgTabOrder[jgIdx] === "film" && !document.hidden) {
               jgPendingPlay = true;
@@ -3049,8 +3079,13 @@
               jgInlineVideo.muted = true;
               jgInlineVideo.setAttribute("muted", "");
               const retry = jgInlineVideo.play();
-              if (retry && typeof retry.catch === "function") {
-                retry.catch(() => {
+              if (retry && typeof retry.then === "function") {
+                retry.then(() => {
+                  if (!isCurrentVideoToken(jgInlineVideo, playToken)) {
+                    if (!jgInlineVideo.paused) jgInlineVideo.pause();
+                  }
+                  updateJgFilmUi();
+                }).catch(() => {
                   if (jgInlineVideo.currentTime <= 0.25) jgInlineVideo.controls = false;
                   updateJgFilmUi();
                 });
@@ -3396,30 +3431,26 @@
       if (jgInlineVideo) {
         jgInlineVideo.addEventListener("loadedmetadata", hideJgCaptionsByDefault);
         const retryPendingJgPlay = () => {
-          if (!jgPendingPlay || jgTabOrder[jgIdx] !== "film" || document.hidden) return;
+          if (!jgPendingPlay || !isCurrentVideoToken(jgInlineVideo, jgPlayToken) || jgTabOrder[jgIdx] !== "film" || document.hidden) return;
           jgPendingPlay = false;
           startJgFilm({ withSound: jgPendingWithSound, fromStart: false });
         };
         jgInlineVideo.addEventListener("canplay", retryPendingJgPlay);
         jgInlineVideo.addEventListener("loadeddata", retryPendingJgPlay);
         jgInlineVideo.addEventListener("play", () => {
+          if (jgInlineVideo.paused) {
+            updateJgFilmUi();
+            return;
+          }
           jgPendingPlay = false;
           jgInlineVideo.controls = true;
-          if (!jgInlineVideo.muted) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
-          }
+          pauseOtherVideos(jgInlineVideo, { stopNarration: !jgInlineVideo.muted });
           updateJgFilmUi();
         });
         jgInlineVideo.addEventListener("pause", updateJgFilmUi);
         jgInlineVideo.addEventListener("volumechange", () => {
           if (!jgInlineVideo.muted && !jgInlineVideo.paused) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseAlgoInlineFilm === "function") pauseAlgoInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
+            pauseOtherVideos(jgInlineVideo, { stopNarration: true });
           }
           updateJgFilmUi();
         });
@@ -3553,6 +3584,7 @@
       let aHandoffOpen = false;
       let aPendingPlay = false;
       let aPendingWithSound = true;
+      let aPlayToken = 0;
       let aHandoffTimer = 0;
       let aExitTimer = 0;
       const aMeta = {
@@ -3644,6 +3676,7 @@
       const pauseAlgoFilmInternal = () => {
         if (!aInlineVideo) return;
         aPendingPlay = false;
+        releaseVideoPlayback(aInlineVideo);
         if (!aInlineVideo.paused) {
           aInlineVideo.pause();
         }
@@ -3651,6 +3684,9 @@
       };
 
       pauseAlgoInlineFilm = pauseAlgoFilmInternal;
+      if (aInlineVideo) {
+        registerVideoController(aInlineVideo, pauseAlgoFilmInternal, { ambient: false });
+      }
 
       const startAlgoFilm = ({ withSound = true, fromStart = false } = {}) => {
         if (!aInlineVideo) return;
@@ -3669,20 +3705,27 @@
           aInlineVideo.setAttribute("muted", "");
         } else {
           aInlineVideo.removeAttribute("muted");
-          if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-          if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-          if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-          if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
         }
+        const playToken = claimVideoPlayback(aInlineVideo, { stopNarration: withSound });
+        aPlayToken = playToken;
         aPendingPlay = false;
         aPendingWithSound = withSound;
         aInlineVideo.controls = true;
         const p = aInlineVideo.play();
         if (p && typeof p.then === "function") {
           p.then(() => {
+            if (!isCurrentVideoToken(aInlineVideo, playToken)) {
+              if (!aInlineVideo.paused) aInlineVideo.pause();
+              updateAlgoFilmUi();
+              return;
+            }
             aPendingPlay = false;
             updateAlgoFilmUi();
           }).catch((err) => {
+            if (!isCurrentVideoToken(aInlineVideo, playToken)) {
+              updateAlgoFilmUi();
+              return;
+            }
             const errName = err && err.name ? err.name : "";
             if (errName === "AbortError" && aTabOrder[aIdx] === "film" && !document.hidden) {
               aPendingPlay = true;
@@ -3692,8 +3735,13 @@
               aInlineVideo.muted = true;
               aInlineVideo.setAttribute("muted", "");
               const retry = aInlineVideo.play();
-              if (retry && typeof retry.catch === "function") {
-                retry.catch(() => {
+              if (retry && typeof retry.then === "function") {
+                retry.then(() => {
+                  if (!isCurrentVideoToken(aInlineVideo, playToken)) {
+                    if (!aInlineVideo.paused) aInlineVideo.pause();
+                  }
+                  updateAlgoFilmUi();
+                }).catch(() => {
                   if (aInlineVideo.currentTime <= 0.25) aInlineVideo.controls = false;
                   updateAlgoFilmUi();
                 });
@@ -3727,6 +3775,17 @@
         if (aToggleLabel) aToggleLabel.textContent = isPaused ? "Play" : "Pause";
       };
 
+      if (aVideo) {
+        registerVideoController(
+          aVideo,
+          () => {
+            if (!aVideo.paused) aVideo.pause();
+            syncAlgoToggleUi(true);
+          },
+          { ambient: true }
+        );
+      }
+
       const ensureAlgoVideoLoaded = () => {
         if (!aVideo || aLoaded) return;
         const srcEl = aVideo.querySelector("source[data-src]");
@@ -3738,20 +3797,39 @@
         }
       };
 
-      const syncAlgoVideo = () => {
+      const syncAlgoVideo = ({ userInitiated = false } = {}) => {
         if (!aVideo) return;
         const onDemo = aTabOrder[aIdx] === "demo";
-        const shouldPlay = onDemo && aInView && !aUserPaused && !document.hidden;
+        const modalOpen = Boolean(
+          document.getElementById("film-modal-backdrop")?.classList.contains("is-open")
+        );
+        const blockedByOther = !userInitiated && hasActiveNonAmbientVideo(aVideo);
+        const shouldPlay = onDemo && aInView && !aUserPaused && !document.hidden && !modalOpen && !blockedByOther;
         if (shouldPlay) {
           ensureAlgoVideoLoaded();
+          let playToken = 0;
+          if (userInitiated) {
+            playToken = claimVideoPlayback(aVideo, { stopNarration: false });
+          }
           aVideo.defaultMuted = true;
           aVideo.muted = true;
           const p = aVideo.play();
-          if (p && typeof p.catch === "function") {
-            p.catch(() => syncAlgoToggleUi(true));
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              if (userInitiated && !isCurrentVideoToken(aVideo, playToken)) {
+                if (!aVideo.paused) aVideo.pause();
+                syncAlgoToggleUi(true);
+                return;
+              }
+              syncAlgoToggleUi(false);
+            }).catch(() => syncAlgoToggleUi(true));
+          } else {
+            syncAlgoToggleUi(false);
           }
-          syncAlgoToggleUi(false);
         } else {
+          if (activeVideoEl === aVideo) {
+            releaseVideoPlayback(aVideo);
+          }
           if (!aVideo.paused) aVideo.pause();
           syncAlgoToggleUi(true);
         }
@@ -3759,9 +3837,15 @@
 
       if (aToggleBtn) {
         aToggleBtn.addEventListener("click", () => {
-          aUserPaused = !aUserPaused;
-          if (!aUserPaused) aInView = true;
-          syncAlgoVideo();
+          const currentlyPaused = aVideo ? aVideo.paused : aUserPaused;
+          if (currentlyPaused) {
+            aUserPaused = false;
+            aInView = true;
+            syncAlgoVideo({ userInitiated: true });
+          } else {
+            aUserPaused = true;
+            syncAlgoVideo({ userInitiated: false });
+          }
         });
       }
 
@@ -3872,31 +3956,26 @@
       if (aInlineVideo) {
         aInlineVideo.addEventListener("loadedmetadata", hideAlgoCaptionsByDefault);
         const retryPendingAlgoPlay = () => {
-          if (!aPendingPlay || aTabOrder[aIdx] !== "film" || document.hidden) return;
+          if (!aPendingPlay || !isCurrentVideoToken(aInlineVideo, aPlayToken) || aTabOrder[aIdx] !== "film" || document.hidden) return;
           aPendingPlay = false;
           startAlgoFilm({ withSound: aPendingWithSound, fromStart: false });
         };
         aInlineVideo.addEventListener("canplay", retryPendingAlgoPlay);
         aInlineVideo.addEventListener("loadeddata", retryPendingAlgoPlay);
         aInlineVideo.addEventListener("play", () => {
+          if (aInlineVideo.paused) {
+            updateAlgoFilmUi();
+            return;
+          }
           aPendingPlay = false;
           aInlineVideo.controls = true;
-          if (aVideo && !aVideo.paused) aVideo.pause();
-          if (!aInlineVideo.muted) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
-          }
+          pauseOtherVideos(aInlineVideo, { stopNarration: !aInlineVideo.muted });
           updateAlgoFilmUi();
         });
         aInlineVideo.addEventListener("pause", updateAlgoFilmUi);
         aInlineVideo.addEventListener("volumechange", () => {
           if (!aInlineVideo.muted && !aInlineVideo.paused) {
-            if (typeof stopSharedNarrationFn === "function") stopSharedNarrationFn();
-            if (typeof pauseTracerInlineFilm === "function") pauseTracerInlineFilm();
-            if (typeof pauseJumpgateInlineFilm === "function") pauseJumpgateInlineFilm();
-            if (typeof pauseUqInlineFilm === "function") pauseUqInlineFilm();
+            pauseOtherVideos(aInlineVideo, { stopNarration: true });
           }
           updateAlgoFilmUi();
         });
@@ -3940,7 +4019,7 @@
         );
         aObs.observe(aVideo);
       }
-      document.addEventListener("visibilitychange", syncAlgoVideo);
+      document.addEventListener("visibilitychange", () => syncAlgoVideo());
 
       const aStepBtns = Array.from(fAlgo.querySelectorAll("[data-algo-step]"));
       const aStepTitle = document.getElementById("algo-runtime-title");
@@ -4984,6 +5063,112 @@
   let pauseJumpgateInlineFilm = () => {};
   let pauseAlgoInlineFilm = () => {};
   let pauseUqInlineFilm = () => {};
+
+  const videoPauseHandlers = new Map();
+  let activeVideoEl = null;
+  let videoPlaySeq = 0;
+
+  function registerVideoController(videoEl, pauseFn, { ambient = false } = {}) {
+    if (!videoEl || typeof pauseFn !== "function") return;
+    videoPauseHandlers.set(videoEl, { pause: pauseFn, ambient: Boolean(ambient) });
+  }
+
+  function hasActiveNonAmbientVideo(excludeEl = null) {
+    if (document.getElementById("film-modal-backdrop")?.classList.contains("is-open")) {
+      return true;
+    }
+    const allVideos = document.querySelectorAll("video");
+    for (let i = 0; i < allVideos.length; i += 1) {
+      const v = allVideos[i];
+      if (v === excludeEl) continue;
+      if (v.paused || v.ended) continue;
+      const meta = videoPauseHandlers.get(v);
+      if (!meta || !meta.ambient || v === activeVideoEl) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function pauseOtherVideos(exceptEl = null, { stopNarration = false, includeAmbient = true } = {}) {
+    videoPauseHandlers.forEach((meta, videoEl) => {
+      if (videoEl === exceptEl) return;
+      if (!includeAmbient && meta.ambient && videoEl !== activeVideoEl) return;
+      try {
+        meta.pause();
+      } catch (_) {}
+    });
+    document.querySelectorAll("video").forEach((videoEl) => {
+      if (videoEl === exceptEl) return;
+      const meta = videoPauseHandlers.get(videoEl);
+      if (!includeAmbient && meta && meta.ambient && videoEl !== activeVideoEl) return;
+      if (!videoEl.paused) {
+        try {
+          videoEl.pause();
+        } catch (_) {}
+      }
+    });
+    if (stopNarration && typeof stopSharedNarrationFn === "function") {
+      stopSharedNarrationFn();
+    }
+  }
+
+  function claimVideoPlayback(videoEl, { stopNarration = false } = {}) {
+    videoPlaySeq += 1;
+    activeVideoEl = videoEl || null;
+    pauseOtherVideos(videoEl || null, { stopNarration, includeAmbient: true });
+    return videoPlaySeq;
+  }
+
+  function releaseVideoPlayback(videoEl) {
+    if (videoEl && activeVideoEl === videoEl) {
+      activeVideoEl = null;
+      videoPlaySeq += 1;
+    }
+  }
+
+  function isCurrentVideoToken(videoEl, token) {
+    return activeVideoEl === videoEl && videoPlaySeq === token;
+  }
+
+  function initGlobalVideoCoordinator() {
+    document.addEventListener(
+      "play",
+      (event) => {
+        const target = event.target;
+        if (!target || target.tagName !== "VIDEO") return;
+        if (target.paused || target.ended) return;
+        const meta = videoPauseHandlers.get(target);
+        if (meta && meta.ambient && target !== activeVideoEl) {
+          if (hasActiveNonAmbientVideo(target)) {
+            try {
+              meta.pause();
+            } catch (_) {
+              target.pause();
+            }
+            return;
+          }
+          pauseOtherVideos(target, { stopNarration: false, includeAmbient: true });
+          return;
+        }
+        if (target !== activeVideoEl) {
+          videoPlaySeq += 1;
+          activeVideoEl = target;
+        }
+        pauseOtherVideos(target, { stopNarration: !target.muted, includeAmbient: true });
+      },
+      true
+    );
+
+    const handleStop = (event) => {
+      const target = event.target;
+      if (!target || target.tagName !== "VIDEO") return;
+      if (target === activeVideoEl && (target.paused || target.ended)) {
+        activeVideoEl = null;
+      }
+    };
+    document.addEventListener("ended", handleStop, true);
+  }
 
   function applyTheme(theme) {
     const cleanTheme = theme === "dark" ? "dark" : "light";
@@ -6047,12 +6232,15 @@
     if (summaryEl) summaryEl.textContent = p.summary;
     if (visualEl) {
       const prevVideo = visualEl.querySelector("video");
-      if (prevVideo) prevVideo.pause();
+      if (prevVideo) {
+        releaseVideoPlayback(prevVideo);
+        prevVideo.pause();
+      }
       if (p.id === "algo-studio") {
         const prefersReduced =
           window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         visualEl.classList.add("has-demo-video");
-        visualEl.innerHTML = `<video class="closer-look-demo-video"${prefersReduced ? "" : " autoplay"} muted loop playsinline webkit-playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback preload="metadata" poster="thumb-algo-studio.jpg?v=20261214b" aria-label="Algo Studio workspace walkthrough preview"><source src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" /></video>`;
+        visualEl.innerHTML = `<video class="closer-look-demo-video" muted loop playsinline webkit-playsinline controlslist="nodownload noremoteplayback" disablepictureinpicture disableremoteplayback preload="metadata" poster="thumb-algo-studio.jpg?v=20261214b" aria-label="Algo Studio workspace walkthrough preview"><source src="video/algo-studio-demo.mp4?v=20261214b" type="video/mp4" /></video>`;
         const demoVideo = visualEl.querySelector("video");
         if (demoVideo) {
           demoVideo.defaultMuted = true;
@@ -6065,9 +6253,14 @@
           if (prefersReduced) {
             demoVideo.pause();
           } else {
+            const demoToken = claimVideoPlayback(demoVideo, { stopNarration: false });
             const p = demoVideo.play();
-            if (p && typeof p.catch === "function") {
-              p.catch(() => {});
+            if (p && typeof p.then === "function") {
+              p.then(() => {
+                if (!isCurrentVideoToken(demoVideo, demoToken) || !demoVideo.isConnected) {
+                  if (!demoVideo.paused) demoVideo.pause();
+                }
+              }).catch(() => {});
             }
           }
         }
@@ -6210,7 +6403,10 @@
 
     stopFoldRunViewer();
     const activeModalVideo = document.querySelector("#closer-look-visual video");
-    if (activeModalVideo) activeModalVideo.pause();
+    if (activeModalVideo) {
+      releaseVideoPlayback(activeModalVideo);
+      activeModalVideo.pause();
+    }
 
     if (typeof stopSharedNarrationFn === "function") {
       stopSharedNarrationFn();
@@ -6781,18 +6977,7 @@
         return;
       }
 
-      if (typeof pauseTracerInlineFilm === "function") {
-        pauseTracerInlineFilm();
-      }
-      if (typeof pauseJumpgateInlineFilm === "function") {
-        pauseJumpgateInlineFilm();
-      }
-      if (typeof pauseAlgoInlineFilm === "function") {
-        pauseAlgoInlineFilm();
-      }
-      if (typeof pauseUqInlineFilm === "function") {
-        pauseUqInlineFilm();
-      }
+      pauseOtherVideos(null, { stopNarration: false, includeAmbient: false });
 
       currentTrackDurationHint = Number(payload.durationSec) || 25;
       currentSentences = splitIntoSentences(payload.speechText || "");
@@ -9292,13 +9477,19 @@
         expiresAt: performance.now() + 2000,
       };
       applyChapterState(chapter);
+      const seekToken = claimVideoPlayback(videoEl, { stopNarration: true });
       const performSeek = () => {
+        if (!isCurrentVideoToken(videoEl, seekToken) || !backdrop.classList.contains("is-open")) return;
         videoEl.currentTime = chapter.start;
         videoEl.playbackRate = SPEED_STEPS[speedIndex];
         persistResumeTime(chapter.start);
         const playPromise = videoEl.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            if (!isCurrentVideoToken(videoEl, seekToken) || !backdrop.classList.contains("is-open")) {
+              if (!videoEl.paused) videoEl.pause();
+            }
+          }).catch(() => {});
         }
       };
 
@@ -9312,24 +9503,7 @@
 
     function open(filmId = "portfolio", originEl = null) {
       const film = Object.prototype.hasOwnProperty.call(FILMS, filmId) ? FILMS[filmId] : FILMS.portfolio;
-      if (typeof stopSharedNarrationFn === "function") {
-        stopSharedNarrationFn();
-      }
-      if (typeof pauseHeroAmbientReel === "function") {
-        pauseHeroAmbientReel();
-      }
-      if (typeof pauseTracerInlineFilm === "function") {
-        pauseTracerInlineFilm();
-      }
-      if (typeof pauseJumpgateInlineFilm === "function") {
-        pauseJumpgateInlineFilm();
-      }
-      if (typeof pauseAlgoInlineFilm === "function") {
-        pauseAlgoInlineFilm();
-      }
-      if (typeof pauseUqInlineFilm === "function") {
-        pauseUqInlineFilm();
-      }
+      const openToken = claimVideoPlayback(videoEl, { stopNarration: true });
       pendingSeekTarget = null;
       const defaultTrigger =
         film.id === "agent-tracer"
@@ -9361,6 +9535,7 @@
       }
 
       const startPlayback = () => {
+        if (!isCurrentVideoToken(videoEl, openToken) || !backdrop.classList.contains("is-open")) return;
         if (targetTime > 1.5) {
           const maxSeek = Number.isFinite(videoEl.duration) && videoEl.duration > 4
             ? Math.min(targetTime, videoEl.duration - 3)
@@ -9373,8 +9548,12 @@
         }
         videoEl.playbackRate = SPEED_STEPS[speedIndex];
         const playPromise = videoEl.play();
-        if (playPromise && typeof playPromise.catch === "function") {
-          playPromise.catch(() => {});
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            if (!isCurrentVideoToken(videoEl, openToken) || !backdrop.classList.contains("is-open")) {
+              if (!videoEl.paused) videoEl.pause();
+            }
+          }).catch(() => {});
         }
       };
 
@@ -9395,6 +9574,7 @@
       } else if (cur > 1.5) {
         persistResumeTime(cur);
       }
+      releaseVideoPlayback(videoEl);
       videoEl.pause();
       backdrop.classList.remove("is-open");
       backdrop.setAttribute("aria-hidden", "true");
@@ -9486,6 +9666,7 @@
         if (activeEl === videoEl) return;
         e.preventDefault();
         if (videoEl.paused) {
+          claimVideoPlayback(videoEl, { stopNarration: !videoEl.muted });
           const playPromise = videoEl.play();
           if (playPromise && typeof playPromise.catch === "function") {
             playPromise.catch(() => {});
@@ -9528,6 +9709,15 @@
         }
       }
     });
+
+    registerVideoController(
+      videoEl,
+      () => {
+        releaseVideoPlayback(videoEl);
+        if (!videoEl.paused) videoEl.pause();
+      },
+      { ambient: false }
+    );
 
     renderChapterButtons(FILMS.portfolio);
     applyChapterState(FILMS.portfolio.chapters[0]);
@@ -9579,7 +9769,12 @@
       const modalOpen = Boolean(
         document.getElementById("film-modal-backdrop")?.classList.contains("is-open")
       );
-      const shouldPlay = !playbackPaused && inViewport && !document.hidden && !modalOpen;
+      const shouldPlay =
+        !playbackPaused &&
+        inViewport &&
+        !document.hidden &&
+        !modalOpen &&
+        !hasActiveNonAmbientVideo(videoEl);
       if (shouldPlay) {
         videoEl.defaultMuted = true;
         videoEl.muted = true;
@@ -9587,7 +9782,14 @@
         const p = videoEl.play();
         if (p && typeof p.catch === "function") {
           p.catch((err) => {
-            if (err && err.name === "AbortError" && !playbackPaused && inViewport && !document.hidden) {
+            if (
+              err &&
+              err.name === "AbortError" &&
+              !playbackPaused &&
+              inViewport &&
+              !document.hidden &&
+              !hasActiveNonAmbientVideo(videoEl)
+            ) {
               videoEl.addEventListener("canplay", syncPlayback, { once: true });
             }
           });
@@ -9601,6 +9803,7 @@
       videoEl.pause();
     };
     syncHeroAmbientReel = syncPlayback;
+    registerVideoController(videoEl, pauseHeroAmbientReel, { ambient: true });
 
     function applyHeroTheme(theme) {
       const nextTheme = theme === "dark" ? "dark" : "light";
@@ -9662,6 +9865,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initTheme();
+    initGlobalVideoCoordinator();
     initModalFocusTrap();
     initPortraitAndMobilePolish();
     initHeroAmbientVideo();
